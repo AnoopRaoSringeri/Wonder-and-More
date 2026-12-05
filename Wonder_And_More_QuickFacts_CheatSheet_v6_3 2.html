@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Wonder &amp; More — Hook-First Quick Facts Cheat Sheet (v6.3 • Python/Colab v3.3)</title>
+<style>
+  :root {
+    --navy: #122857;
+    --navy-dark: #0b1938;
+    --navy-light: #1e3d7b;
+    --gold: #FFBC3D;
+    --gold-soft: #fff4d9;
+    --cream: #FDF3E7;
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --text: #1c2434;
+    --muted: #5a657a;
+    --border: #e2dcd0;
+    --green: #16803c;
+    --green-bg: #e7f7ed;
+    --amber-bg: #fff8e6;
+    --amber-border: #f0b429;
+    --radius: 14px;
+    --shadow: 0 3px 12px rgba(18, 40, 87, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 70px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+    color: var(--cream);
+    padding: 16px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-weight: 800;
+    font-size: 10.5px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .btn-hdr {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-hdr.gold-btn {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+  }
+  .btn-hdr:active { transform: scale(0.97); }
+
+  /* Clickable Progress Bar */
+  .progress-wrap {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 82px;
+    text-align: right;
+  }
+
+  /* Quick Jump Nav */
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 9px 0 2px;
+    scrollbar-width: none;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-pill:hover, .nav-pill:active {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 860px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Session Bar */
+  .session-card {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .session-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--gold);
+    margin: 0 0 8px;
+  }
+  .session-grid {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .session-grid { grid-template-columns: 1fr; }
+  }
+  .session-card label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(253, 243, 231, 0.8);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+  .session-card input {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .session-card input::placeholder { color: rgba(253, 243, 231, 0.45); }
+  .session-card input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Collapsible Grouped Progress Hub */
+  details.hub-card {
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 135px;
+  }
+  details.hub-card > summary {
+    list-style: none;
+    cursor: pointer;
+    background: var(--amber-bg);
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  details.hub-card > summary::-webkit-details-marker { display: none; }
+  .summary-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .summary-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .chevron {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    font-size: 13px;
+  }
+  details[open] > summary .chevron { transform: rotate(180deg); }
+
+  .hub-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  details.chk-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfaf7;
+    overflow: hidden;
+  }
+  details.chk-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #f7f4ee;
+  }
+  details.chk-group > summary::-webkit-details-marker { display: none; }
+  .grp-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8eef9;
+    color: var(--navy);
+  }
+  .grp-count.done {
+    background: var(--green);
+    color: #fff;
+  }
+  .chk-group-list {
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Checklists */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .check-item.checked {
+    background: var(--green-bg);
+    border-color: #b7e4c7;
+  }
+  .check-item.checked .check-text {
+    text-decoration: line-through;
+    color: #2f5e41;
+  }
+  .check-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 1px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-text {
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  /* Collapsible Reference Card */
+  details.ref-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 135px;
+  }
+  details.ref-card > summary {
+    list-style: none;
+    cursor: pointer;
+    background: #faf7f2;
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.ref-card > summary::-webkit-details-marker { display: none; }
+  .ref-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Phase Card */
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 135px;
+  }
+
+  .phase-header {
+    background: #faf7f2;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .phase-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .phase-num {
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  .phase-header h2, .ref-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .phase-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #efeae1;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .phase-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Compact Info & Hook Strips */
+  .callout {
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    border-left: 4px solid var(--navy);
+    background: #f1f5fb;
+  }
+  .callout.amber {
+    background: var(--amber-bg);
+    border-left-color: var(--amber-border);
+  }
+  .callout strong { color: var(--navy); }
+
+  .hook-check-line {
+    background: var(--navy);
+    color: var(--cream);
+    border-left: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .hook-check-line strong { color: var(--gold); }
+
+  /* Colab Launch Card */
+  .colab-banner {
+    background: linear-gradient(135deg, #0f2552 0%, #1d3c7a 100%);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1.5px solid var(--gold);
+  }
+  .colab-banner-text {
+    font-size: 13px;
+    flex: 1;
+    min-width: 220px;
+  }
+  .colab-banner-text strong {
+    color: var(--gold);
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .btn-colab {
+    background: var(--gold);
+    color: var(--navy-dark);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-colab:active { transform: scale(0.97); }
+
+  /* Collapsible Closer Reference */
+  details.mini-ref {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfaf7;
+    overflow: hidden;
+  }
+  details.mini-ref > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.mini-ref > summary::-webkit-details-marker { display: none; }
+  .closer-grid {
+    padding: 0 10px 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+  }
+  .closer-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .closer-card.default-locked {
+    background: var(--amber-bg);
+    border-color: var(--gold);
+  }
+  .closer-card.loop-card {
+    background: #f1f5fb;
+    border-color: #93b4e8;
+  }
+  .closer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .locked-pill {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .loop-pill {
+    background: #1e3d7b;
+    color: #fff;
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .closer-quote {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    border-left: 3px solid var(--gold);
+    padding-left: 7px;
+  }
+
+  /* Attachment Matrix Table */
+  .att-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table.att-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: #fff;
+  }
+  table.att-table th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+  }
+  table.att-table td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.att-table tr:nth-child(even) td { background: #fcfaf7; }
+
+  /* Prompt Builder Box */
+  .prompt-box {
+    border: 1.5px solid #d5dce8;
+    border-radius: 12px;
+    background: #fbfcfe;
+    overflow: hidden;
+  }
+  .prompt-box.highlight-new {
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(255, 188, 61, 0.14);
+  }
+
+  .prompt-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .prompt-label {
+    font-weight: 800;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .prompt-tag {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .prompt-where {
+    font-size: 11px;
+    color: rgba(253, 243, 231, 0.85);
+    font-weight: 600;
+  }
+
+  .att-strip {
+    background: #fff8e6;
+    border-bottom: 1px solid #f2dfb1;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #3a2b08;
+  }
+  .att-strip strong { color: var(--navy-dark); }
+
+  /* Inputs area inside prompt box */
+  .inputs-panel {
+    padding: 12px 14px;
+    background: #f4f7fc;
+    border-bottom: 1px solid #dde4f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .inputs-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 9px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .field-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .sync-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #e1e9f8;
+    color: var(--navy);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .field-actions { display: flex; gap: 5px; }
+
+  .mini-btn {
+    background: #fff;
+    border: 1px solid #c9d4e5;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mini-btn:active { background: #e8eef9; }
+
+  .field-group input[type="text"],
+  .field-group input[type="date"],
+  .field-group textarea,
+  .field-group select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+
+  .field-group textarea {
+    min-height: 70px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus,
+  .field-group select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(18, 40, 87, 0.12);
+  }
+
+  /* Live Prompt Preview */
+  .preview-wrap {
+    padding: 10px 14px 12px;
+    background: #fff;
+  }
+
+  .prompt-preview {
+    margin: 0;
+    padding: 10px 12px;
+    background: #f8f9fb;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1e293b;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .filled-val {
+    background: var(--gold-soft);
+    color: var(--navy-dark);
+    font-weight: 700;
+    padding: 0 3px;
+    border-radius: 3px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+  .empty-val {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 700;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  /* Copy Button */
+  .copy-bar {
+    margin-top: 9px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-copy {
+    flex: 1;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-copy:hover { background: var(--navy-light); }
+  .btn-copy:active { transform: scale(0.98); }
+  .btn-copy.copied { background: var(--green); color: #fff; }
+
+  /* Exclusion Grid */
+  .excl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 9px;
+  }
+  .excl-box {
+    background: #fcfaf7;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .excl-box h4 {
+    margin: 0 0 5px;
+    font-size: 12px;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+  .excl-box ul {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 12.5px;
+  }
+  .excl-box li { margin-bottom: 3px; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    transition: transform 0.25s ease;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <span class="brand-badge">Wonder &amp; More • v6.3 • Colab v3.3 Auto-Assembler</span>
+        <h1>Quick Facts Cheat Sheet</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-hdr gold-btn" onclick="openChecklistHub()">☑ Checklist</button>
+        <button class="btn-hdr" onclick="resetForNewShort()">↻ New Short</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" onclick="openChecklistHub()" title="Tap to open/close grouped checklist">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0/14 (0%)</div>
+    </div>
+
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">☑ Progress</a>
+      <a class="nav-pill" href="#phase0">0. Kit</a>
+      <a class="nav-pill" href="#phase1">1. Audit</a>
+      <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
+      <a class="nav-pill" href="#phase3">3. Visuals</a>
+      <a class="nav-pill" href="#phase4">4. Colab v3.3</a>
+      <a class="nav-pill" href="#phase5">5. Thumb &amp; Publish</a>
+      <a class="nav-pill" href="#phase6">6. Log</a>
+      <a class="nav-pill" href="#exclusions">Exclusions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ACTIVE SHORT SESSION BAR -->
+  <section class="session-card">
+    <div class="session-title">Active Short Session (Auto-Syncs Folder Name &amp; Prompts Across Phases 2–6)</div>
+    <div class="session-grid">
+      <div>
+        <label for="global_qf_id">QF ID</label>
+        <input type="text" id="global_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+      </div>
+      <div>
+        <label for="global_topic">Approved Topic / Title</label>
+        <input type="text" id="global_topic" data-sync="topic" placeholder="Paste approved topic once — auto-derives folder name & fills every prompt">
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLAPSIBLE GROUPED PROGRESS HUB -->
+  <details class="hub-card" id="checklistHub">
+    <summary>
+      <span class="summary-left">☑ Production Progress Checklist <span class="grp-count" id="hubTotalBadge">0/14 Done</span></span>
+      <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">▼</span></span>
+    </summary>
+    <div class="hub-body">
+
+      <details class="chk-group" data-group="g1" open>
+        <summary><span>Phase 1 — Topic Discovery &amp; Audit</span><span class="grp-count" id="cnt_g1">0/1</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p1_done" data-grp="g1"><span class="check-text">Picked 1 <strong>APPROVE</strong> topic (Level A/B, instant 0:00–0:03 hook, zero repeat) &amp; pasted into Session Bar.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g2" open>
+        <summary><span>Phase 2 — Hook-First Script, Auto Drive Folder &amp; Riko Voice</span><span class="grp-count" id="cnt_g2">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated verified script (~65–110w, zero filler, zero mid-video CTA, tight closer or &lt;30s loop) &amp; confirmed Gemini auto-created <code>episodes/&lt;EPISODE_FOLDER&gt;/assets/</code> in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Generated single-pass <strong>Riko</strong> audio (<code>gemini-3.8-flash-tts</code>, Temp 0.3) &amp; dropped raw <code>.wav</code> directly into Gemini chat (auto-renamed &amp; uploaded to Drive <code>assets/</code>).</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g3" open>
+        <summary><span>Phase 3 — Flow 2D Stills &amp; Hero Animations</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Generated 6–10 clean 9:16 2D stills (Shorts safe zones, no text, no Wonder) &amp; uploaded to Drive <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Animated selected Hero Clips via <strong>Video → Frames</strong> (max 2 tries; else Option C pure 2D stills).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>⚡ Visual Hook Check (0:00–0:03):</strong> Hero #1 (or SH01 brisk zoom) has <strong>immediate movement on Frame 1</strong>.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g4" open>
+        <summary><span>Phase 4 — Python / Colab v3.3 Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed Gemini uploaded <code>episode.json</code> directly into <code>episodes/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Confirmed all visual filenames in <code>assets/</code> match <code>episode.json</code> (stripped any Flow random suffix if needed).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Colab Renderer v3.3</strong> (leave <code>EPISODE_FOLDER</code> on <code>AUTO_LATEST</code>) &amp; ran with <code>REMOVE_WATERMARKS</code>, <code>AUTO_SYNC_WITH_WHISPER</code>, &amp; <code>SYNC_SHOT_CUTS</code> checked.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified smooth sub-pixel zoom, centered phrase-protected captions, clean corners, &amp; unclipped padded Fade to Black.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_5" data-grp="g4"><span class="check-text">Saved <code>*_FINAL.mp4</code> from Google Drive app to iPhone Photos.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g5">
+        <summary><span>Phase 5 — CTR Thumbnail &amp; YouTube Upload</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR Flow thumbnail (Wonder + Topic Name + required Fig 1A/1B/3 attachments).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Uploaded to <strong>Interesting Facts | Wonder &amp; More</strong> (Education / None, Made for Kids = No, Related Video &amp; Pinned Comment).</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g6">
+        <summary><span>Phase 6 — Anti-Repeat Tracker Sync</span><span class="grp-count" id="cnt_g6">0/1</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p6_done" data-grp="g6"><span class="check-text">Confirmed Gemini logged this Short into <strong>Wonder &amp; More — Interesting Facts Log</strong>.</span></label>
+        </div>
+      </details>
+
+      <details class="chk-group" data-group="g0">
+        <summary><span>Phase 0 — One-Time Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/5</span></summary>
+        <div class="chk-group-list">
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>Figure_1A</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>Wonder_And_More_AutoAssembler_v1/assemble_short.py</code> (v3.1) &amp; <code>watermark_mask/black_reference.png</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Colab Renderer v3.3</strong> (<code>Wonder_And_More_iPhone_Colab_Renderer_v3_3.ipynb</code>) on iPhone Home Screen.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Optional BGM/SFX uploaded to <code>shared_audio/bgm/</code> &amp; <code>shared_audio/sfx/</code> (safely skipped if empty).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_5" data-keep="1" data-grp="g0"><span class="check-text">Verified Google AI Studio preset: <code>gemini-3.8-flash-tts</code> | Voice: <strong>Riko</strong> | Temp: <strong>0.3</strong>.</span></label>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <!-- PHASE 0 (COLLAPSIBLE REFERENCE) -->
+  <details class="ref-card" id="phase0">
+    <summary>
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 0</span>
+        <span class="ref-title">Asset Attachment &amp; Drive Pipeline Reference (One-Time Kit)</span>
+      </div>
+      <span class="summary-right"><span class="phase-meta">Reference</span> <span class="chevron">▼</span></span>
+    </summary>
+    <div class="ref-body">
+      <div class="att-table-wrap">
+        <table class="att-table">
+          <thead>
+            <tr>
+              <th>Asset / Component</th>
+              <th>Where to Use</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Figure_1A</code> + <code>Figure_1B</code></td>
+              <td>Google Flow / AI Studio</td>
+              <td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (CTR Thumbnails). Never attach <code>Figure_1C</code> in Flow.</td>
+            </tr>
+            <tr>
+              <td><code>Figure_3</code></td>
+              <td>Google Flow / AI Studio</td>
+              <td>Attach for <strong>Option A (Full Branded CTR Thumbnail)</strong>; omit for <strong>Option B (Text-Free)</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>Figure_2</code></td>
+              <td>Google Flow / AI Studio</td>
+              <td>Attach ONLY if supporting <strong>Stickmen</strong> appear in the scene/thumbnail.</td>
+            </tr>
+            <tr>
+              <td><code>Colab v3.3</code> + <code>assemble_short.py</code> v3.1</td>
+              <td>Google Drive / iPhone Safari</td>
+              <td>1-Click Cloud Renderer: <code>AUTO_LATEST</code> episode detection, auto voiceover detection, OpenCV Inpaint watermark removal, Whisper word-level sync, sub-pixel smooth zoom, centered Fredoka captions, &amp; auto audio-end padding.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <!-- PHASE 1 -->
+  <section class="phase-card" id="phase1">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 1</span>
+        <h2>Hook-First Discovery &amp; Anti-Repeat Audit</h2>
+      </div>
+      <span class="phase-meta">~3 mins • Gemini + Notebook</span>
+    </div>
+    <div class="phase-body">
+      <!-- PROMPT 1A -->
+      <div class="prompt-box" id="box_p1a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 1A</span> Discover &amp; Audit 5 Hook-First Quick Facts</div>
+          <span class="prompt-where">Gemini + Notebook open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p1a_theme">Theme / Focus (Optional)</label>
+                <button type="button" class="mini-btn" onclick="clearField('p1a_theme')">Clear</button>
+              </div>
+              <input type="text" id="p1a_theme" data-field="p1a_theme" placeholder="Default: Balanced Indian + Global high-retention mix">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p1a_avoid">Extra Topics to Avoid (Optional)</label>
+                <button type="button" class="mini-btn" onclick="clearField('p1a_avoid')">Clear</button>
+              </div>
+              <input type="text" id="p1a_avoid" data-field="p1a_avoid" placeholder="Default: None beyond Master Exclusion List">
+            </div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p1a"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p1a', this)">📋 Copy Full Prompt 1A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 1B -->
+      <div class="prompt-box" id="box_p1b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 1B</span> Audit My Own Topic Idea</div>
+          <span class="prompt-where">Gemini + Notebook open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p1b_idea">Your Fact / Topic Idea</label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p1b_idea')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p1b_idea')">Clear</button>
+              </div>
+            </div>
+            <textarea id="p1b_idea" data-field="p1b_idea" placeholder="Paste or type your fact idea here..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p1b"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p1b', this)">📋 Copy Full Prompt 1B</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section class="phase-card" id="phase2">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 2</span>
+        <h2>Hook-First Script, Auto Drive Folder &amp; Riko Voice</h2>
+      </div>
+      <span class="phase-meta">Flexible ~25–45s • Auto-Creates Drive Folder</span>
+    </div>
+    <div class="phase-body">
+
+      <!-- Collapsible Closer Reference -->
+      <details class="mini-ref">
+        <summary>
+          <span>View All 5 Ending / Subscribe Closer Options (Default: Option 4 Flexible)</span>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="closer-grid">
+          <div class="closer-card default-locked">
+            <div class="closer-head"><span>4. Flexible / Topic-Tailored</span><span class="locked-pill">DEFAULT LOCKED</span></div>
+            <div class="closer-quote">Custom 10–14w topic-specific subscribe line always naming "Wonder and More"</div>
+          </div>
+          <div class="closer-card">
+            <div class="closer-head"><span>1. Fact-Focused</span></div>
+            <div class="closer-quote">"Subscribe to Wonder and More for hidden facts you walk past every day."</div>
+          </div>
+          <div class="closer-card">
+            <div class="closer-head"><span>2. Story-Focused</span></div>
+            <div class="closer-quote">"Subscribe to Wonder and More for the hidden stories behind everyday things."</div>
+          </div>
+          <div class="closer-card">
+            <div class="closer-head"><span>3. Shortest &amp; Punchiest</span></div>
+            <div class="closer-quote">"Subscribe to Wonder and More—there’s a hidden story behind almost everything."</div>
+          </div>
+          <div class="closer-card loop-card">
+            <div class="closer-head"><span>5. Pure Seamless Loop</span><span class="loop-pill">BEST FOR &lt;30s</span></div>
+            <div class="closer-quote">Grammatical lead-in looping straight into Frame 1 (NO "Subscribe" cue, NO outro card)</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PROMPT 2A -->
+      <div class="prompt-box highlight-new" id="box_p2a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Write Script, Riko TTS &amp; Auto-Create Drive Folder</div>
+          <span class="prompt-where">Paste in Gemini (Auto-creates Drive folder)</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p2a_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p2a_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p2a_folder">Drive Episode Folder <span class="sync-badge">Auto from ID + Title</span></label>
+                <button type="button" class="mini-btn" onclick="clearField('p2a_folder')">Auto</button>
+              </div>
+              <input type="text" id="p2a_folder" data-sync="folder" placeholder="Auto-derived from QF ID + Topic (editable)">
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p2a_topic">Approved Topic / Title <span class="sync-badge">Synced</span></label>
+              <button type="button" class="mini-btn" onclick="pasteInto('p2a_topic')">Paste</button>
+            </div>
+            <input type="text" id="p2a_topic" data-sync="topic" placeholder="Paste approved topic here...">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="p2a_closer">Ending / Subscribe Closer Mode (Default: Option 4 Flexible)</label></div>
+            <select id="p2a_closer" data-field="p2a_closer">
+              <option value='DEFAULT (LOCKED) — Option 4 Flexible / Topic-Tailored (Tight Zero-Gap Transition): Write a custom 10–14 word subscribe closer tailored to this topic that always names "Wonder and More" (no "&" symbol).'>Option 4 (DEFAULT LOCKED): Flexible / Topic-Tailored — custom line naming Wonder and More</option>
+              <option value='Option 1 — Fact-Focused (Tight Zero-Gap Transition): "Subscribe to Wonder and More for hidden facts you walk past every day."'>Option 1: Fact-Focused — "hidden facts you walk past every day"</option>
+              <option value='Option 2 — Story-Focused (Tight Zero-Gap Transition): "Subscribe to Wonder and More for the hidden stories behind everyday things."'>Option 2: Story-Focused — "hidden stories behind everyday things"</option>
+              <option value='Option 3 — Shortest & Punchiest (Tight Zero-Gap Transition): "Subscribe to Wonder and More—there’s a hidden story behind almost everything."'>Option 3: Shortest &amp; Punchiest — "hidden story behind almost everything"</option>
+              <option value='Option 5 — Pure Seamless Loop (RECOMMENDED FOR PUNCHY <30s FACTS): NO spoken subscribe line and NO visual outro card — end on a crisp grammatical lead-in that loops straight back into the 0:00 hook so replays drive algorithm reach.'>Option 5: Pure Seamless Loop (Best for punchy &lt;30s facts — zero swipe trigger)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p2a_notes">Angle / Fact-Check Notes (Optional)</label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p2a_notes')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p2a_notes')">Clear</button>
+              </div>
+            </div>
+            <textarea id="p2a_notes" data-field="p2a_notes" placeholder="Optional: specific angle, twist, or source note from Phase 1..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p2a"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p2a', this)">📋 Copy Full Prompt 2A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 2B -->
+      <div class="prompt-box" id="box_p2b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 2B</span> Locked Riko Style Prompt</div>
+          <span class="prompt-where">AI Studio → Style Box ONLY (Temp 0.3)</span>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p2b"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p2b', this)">📋 Copy Riko Style Prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section class="phase-card" id="phase3">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 3</span>
+        <h2>Auto-Upload Riko .wav + 2D Stills &amp; Hero Animations</h2>
+      </div>
+      <span class="phase-meta">~6–8 mins • Drop .wav in Gemini + Google Flow</span>
+    </div>
+    <div class="phase-body">
+      <div class="hook-check-line">
+        <strong>⚡ Visual Hook Check (0:00–0:03):</strong> Hero Clip #1 MUST have <strong>immediate movement on Frame 1</strong> (never a slow fade-in or static hold). <em>Option C Fallback: 0 Hero Clips (Pure 2D Stills) works great with Colab v3.3's silky sub-pixel zoom.</em>
+      </div>
+
+      <!-- PROMPT 3A -->
+      <div class="prompt-box highlight-new" id="box_p3a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 3A</span> Upload Raw .wav + 1-Batch 2D Stills &amp; Hero Prompts</div>
+          <span class="prompt-where">Attach raw Riko .wav + Paste in Gemini</span>
+        </div>
+        <div class="att-strip">
+          <strong>Attach in Gemini Chat:</strong> Raw Riko <code>.wav</code> downloaded from AI Studio (no renaming needed) — <em>Gemini auto-renames it to <code>&lt;QF_ID&gt;_Narration_v1_APPROVED.wav</code>, uploads it to Drive <code>assets/</code>, and reads exact duration automatically.</em>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p3a_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p3a_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p3a_dur">Audio Duration (Optional if .wav attached) <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p3a_dur" data-sync="dur" placeholder="Auto-read from .wav, or e.g., 0:45">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p3a_hero_count">Hero Animation Count <span class="sync-badge">Synced</span></label></div>
+              <select id="p3a_hero_count" data-sync="hero_count">
+                <option value="0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)">0 Hero Clips (Pure 2D Stills Only — Fast &amp; Smooth)</option>
+                <option value="Auto — Match Narration Beats (Recommend 1–4 Hero Clips based on script pacing & visual complexity; always include Hero #1 at 0:00–0:03)">Auto — Match Narration Beats (1–4 Hero Clips)</option>
+                <option value="1 Hero Clip ONLY (0:00–0:03 Instant Scroll-Stopper — ultra-fast <30s Short)">1 Hero Clip (0:00–0:03 Hook Only)</option>
+                <option value="2 Hero Clips (0:00–0:03 Scroll-Stopper + Mid-Mechanism / Twist)">2 Hero Clips (Hook + Mid-Twist)</option>
+                <option value="3 Hero Clips (0:00–0:03 Hook + Key Mechanism + Payoff Reveal)">3 Hero Clips (Hook + Mechanism + Payoff)</option>
+                <option value="4+ Hero Clips (High-motion visual explainer matched to major narration beats)">4+ Hero Clips (High-Motion Explainer)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="p3a_stickmen">Supporting Stickmen?</label></div>
+            <select id="p3a_stickmen" data-field="p3a_stickmen">
+              <option value="Optional — include simple Stickmen (Figure 2) only if they clarify the fact">Optional (if helpful — Attach Fig 2)</option>
+              <option value="NO Stickmen — Environments, Objects, Nature & Diagrams ONLY (no attachments needed)">No Stickmen (Objects/Diagrams ONLY)</option>
+              <option value="YES — include Supporting Stickmen (Attach Figure 2)">Yes — Include Stickmen (Attach Fig 2)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p3a_script">Locked Script <span class="sync-badge">Synced to Ph 4 &amp; 5</span></label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p3a_script')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p3a_script')">Clear</button>
+              </div>
+            </div>
+            <textarea id="p3a_script" data-sync="script" placeholder="Paste finalized script from Phase 2..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p3a"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p3a', this)">📋 Copy Full Prompt 3A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 3B -->
+      <div class="prompt-box" id="box_p3b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 3B</span> Flow 2D Animation Lock Line (If Using Hero Clips)</div>
+          <span class="prompt-where">Google Flow → Video → Frames (4s/6s)</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p3b_motion">ONE Simple Motion + Camera Move (Optional)</label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p3b_motion')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p3b_motion')">Clear</button>
+              </div>
+            </div>
+            <input type="text" id="p3b_motion" data-field="p3b_motion" placeholder="e.g., Immediate Frame-1 motion: golden airflow arrows rush through the bleed hole. Static camera.">
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p3b"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p3b', this)">📋 Copy Full Prompt 3B</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 4: PYTHON / COLAB AUTO-ASSEMBLER v3.3 -->
+  <section class="phase-card" id="phase4">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 4</span>
+        <h2>Python / Colab v3.3 Auto-Assembly (1-Click Render)</h2>
+      </div>
+      <span class="phase-meta">~2 mins • Google Drive + Colab v3.3 (AUTO_LATEST)</span>
+    </div>
+    <div class="phase-body">
+
+      <!-- Direct Colab Launch Banner -->
+      <div class="colab-banner">
+        <div class="colab-banner-text">
+          <strong>🚀 Colab Renderer v3.3 (AUTO_LATEST) + assemble_short.py v3.1</strong>
+          Auto-picks newest episode folder • Auto voiceover detection • OpenCV Inpaint watermark removal • Whisper word-level caption &amp; shot sync • Silky sub-pixel zoom • Centered Fredoka captions.
+        </div>
+        <a class="btn-colab" href="https://colab.research.google.com/drive/1cgiSa6PpzubESy_tOpN3khWUk6xyb8SM?ouid=107554365776648332414" target="_blank" rel="noopener">▶ Open Colab v3.3</a>
+      </div>
+
+      <div class="callout amber">
+        <strong>Zero-Typing iPhone Render:</strong> Gemini auto-creates <code>episodes/&lt;EPISODE_FOLDER&gt;/assets/</code> in <strong>Prompt 2A</strong>, auto-renames &amp; uploads your raw Riko <code>.wav</code> in <strong>Prompt 3A</strong>, and uploads <code>episode.json</code> in <strong>Prompt 4A</strong>—just drop your Flow visuals into <code>assets/</code>, open <strong>Colab v3.3</strong>, leave <code>EPISODE_FOLDER</code> on <code>AUTO_LATEST</code>, and tap Play!
+      </div>
+
+      <!-- PROMPT 4A: Generate episode.json -->
+      <div class="prompt-box highlight-new" id="box_p4a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Generate <code>episode.json</code> for Colab Auto-Assembler v3.3</div>
+          <span class="prompt-where">Paste in Gemini → Auto-Saves to Drive</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p4a_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p4a_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p4a_dur">Audio Duration <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p4a_dur" data-sync="dur" placeholder="e.g., 0:45">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p4a_folder">Drive Episode Folder <span class="sync-badge">Auto from ID + Title</span></label>
+                <button type="button" class="mini-btn" onclick="clearField('p4a_folder')">Auto</button>
+              </div>
+              <input type="text" id="p4a_folder" data-sync="folder" placeholder="Auto-derived from QF ID + Topic">
+            </div>
+          </div>
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p4a_outro">Ending Mode (<code>ending_mode</code>)</label></div>
+              <select id="p4a_outro" data-field="p4a_outro">
+                <option value="outro_fade (Spoken Subscribe-First Closer + auto +0.5s audio-end padding + 0.4s Fade to Black) [DEFAULT]">outro_fade — Subscribe Closer + 0.4s Fade (DEFAULT)</option>
+                <option value="seamless_loop (Best for punchy <30s facts — exact audio-length hard cut looping back to 0:00)">seamless_loop — Pure Seamless Loop (&lt;30s)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p4a_assets">Visual Assets Ready (Optional)</label>
+                <button type="button" class="mini-btn" onclick="clearField('p4a_assets')">Clear</button>
+              </div>
+              <input type="text" id="p4a_assets" data-field="p4a_assets" placeholder="e.g., 10 stills (0 Hero clips) — leave blank to sync Ph 3">
+            </div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p4a"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p4a', this)">📋 Copy Full Prompt 4A (episode.json)</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASE 5: THUMBNAIL FIRST (5A), THEN PUBLISHING PACKAGE (5B) -->
+  <section class="phase-card" id="phase5">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 5</span>
+        <h2>Google Flow CTR Thumbnail (5A) &amp; Publishing Metadata (5B)</h2>
+      </div>
+      <span class="phase-meta">~5 mins • Flow + Gemini + YT Studio</span>
+    </div>
+    <div class="phase-body">
+
+      <!-- PROMPT 5A (REORDERED FIRST): Google Flow High-CTR Thumbnail -->
+      <div class="prompt-box highlight-new" id="box_p5a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 5A</span> Google Flow High-CTR Thumbnail (Wonder + Topic)</div>
+          <span class="prompt-where">Gemini → Paste in Google Flow</span>
+        </div>
+        <div class="att-strip" id="att_strip_5a"></div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5a_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p5a_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5a_mode">Branding Mode</label></div>
+              <select id="p5a_mode" data-field="p5b_mode">
+                <option value="Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)">Option A: Full Branded (Fig 1A + 1B + 3)</option>
+                <option value="Option B — Text-Free Base-Art (Attach Figure_1A + Figure_1B + optional Figure_2; NO Figure_3)">Option B: Text-Free Base-Art (No Fig 3)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5a_aspect">Aspect Ratio</label></div>
+              <select id="p5a_aspect" data-field="p5b_aspect">
+                <option value="9:16">9:16 (Vertical Shorts Cover)</option>
+                <option value="16:9">16:9 (Widescreen / Playlist)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p5a_topic_name">Topic Name / Headline <span class="sync-badge">Synced</span></label>
+                <button type="button" class="mini-btn" onclick="pasteInto('p5a_topic_name')">Paste</button>
+              </div>
+              <input type="text" id="p5a_topic_name" data-sync="topic" placeholder="e.g., WHY AIRPLANE WINDOWS HAVE A TINY HOLE">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5a_stickmen">Include Stickmen?</label></div>
+              <select id="p5a_stickmen" data-field="p5b_stickmen">
+                <option value="No stickmen needed (Wonder + scene/diagram only)">No Stickmen (Wonder + Scene)</option>
+                <option value="Yes — include simple Stickmen (Attach Figure_2)">Yes — Include Stickmen (Fig 2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p5a_hook">CTR Visual Paradox / Wonder Pose (Optional)</label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p5a_hook')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p5a_hook')">Clear</button>
+              </div>
+            </div>
+            <textarea id="p5a_hook" data-field="p5b_hook" placeholder="Optional: leave blank for auto CTR framing..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p5a"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p5a', this)">📋 Copy Full Thumbnail Prompt 5A</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT 5B (AFTER THUMBNAIL): Publishing Package & Flagship Funnel -->
+      <div class="prompt-box" id="box_p5b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Publishing Package &amp; Flagship Funnel</div>
+          <span class="prompt-where">Paste in Gemini</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5b_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p5b_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5b_topic">Approved Topic <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p5b_topic" data-sync="topic" placeholder="Auto-filled from Session Bar">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p5b_related">Flagship Related Video</label></div>
+              <select id="p5b_related" data-field="p5_related">
+                <option value="Auto-pick the best thematic match from published S01/S02 episodes">Auto-pick best S01/S02 match</option>
+                <option value="S02_EP01 — How Meghalaya's Tree Bridges Outlast Modern Steel & Concrete (EB1GxGX0MKk)">S02_EP01 — Meghalaya Tree Bridges</option>
+                <option value="S01_EP01 — The Human Ruler That Measured Mount Everest (sQPwERuol-k)">S01_EP01 — Mount Everest Human Ruler</option>
+                <option value="S01_EP02 — The Spy Who Mapped Forbidden Tibet Using Prayer Beads (kkIoMebZczQ)">S01_EP02 — Spy Who Mapped Tibet</option>
+                <option value="S01_EP03 — The Tailor Who Solved the Brahmaputra Mystery (wJEMpMV-nLA)">S01_EP03 — Brahmaputra Mystery</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p5b_script">Final Script (Synced)</label>
+              <button type="button" class="mini-btn" onclick="pasteInto('p5b_script')">Paste</button>
+            </div>
+            <textarea id="p5b_script" data-sync="script" placeholder="Auto-filled from Phase 3..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p5b"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p5b', this)">📋 Copy Full Publishing Prompt 5B</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHASE 6 -->
+  <section class="phase-card" id="phase6">
+    <div class="phase-header">
+      <div class="phase-title-wrap">
+        <span class="phase-num">PHASE 6</span>
+        <h2>Anti-Repeat Registry Sync</h2>
+      </div>
+      <span class="phase-meta">~1 min • Gemini + Notebook</span>
+    </div>
+    <div class="phase-body">
+      <div class="prompt-box" id="box_p6">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 6</span> Log Quick Fact to Anti-Repeat Tracker</div>
+          <span class="prompt-where">Gemini + Notebook open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p6_qf_id">QF ID <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p6_qf_id" data-sync="qf_id" placeholder="e.g., QF04">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p6_date">Publish Date</label></div>
+              <input type="date" id="p6_date" data-field="p6_date">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="p6_mode">Visual Mode Used</label></div>
+              <select id="p6_mode" data-field="p6_mode">
+                <option value="Option C (Pure 2D Stills — Colab v3.3 Sub-Pixel Zoom)">Option C (Pure 2D Stills — Colab v3.3)</option>
+                <option value="Hybrid Hero (Narration-Matched Veo Clips + 2D Stills — Colab v3.3)">Hybrid Hero (Veo Clips + Stills — Colab v3.3)</option>
+                <option value="Hybrid Hero (1 Veo Clip + 2D Stills)">Hybrid Hero (1 Veo Clip + Stills)</option>
+                <option value="Hybrid Hero (2 Veo Clips + 2D Stills)">Hybrid Hero (2 Veo Clips + Stills)</option>
+                <option value="Hybrid Hero (3+ Veo Clips + 2D Stills)">Hybrid Hero (3+ Veo Clips + Stills)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="p6_title">Published YouTube Title</label>
+              <div class="field-actions">
+                <button type="button" class="mini-btn" onclick="pasteInto('p6_title')">Paste</button>
+                <button type="button" class="mini-btn" onclick="clearField('p6_title')">Clear</button>
+              </div>
+            </div>
+            <input type="text" id="p6_title" data-field="p6_title" placeholder="Paste live YouTube title...">
+          </div>
+
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="p6_keywords">Core Topic &amp; Keywords <span class="sync-badge">Synced</span></label></div>
+              <input type="text" id="p6_keywords" data-sync="topic" placeholder="Auto-filled from Approved Topic">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="p6_url">Live YouTube URL / Video ID</label>
+                <button type="button" class="mini-btn" onclick="pasteInto('p6_url')">Paste</button>
+              </div>
+              <input type="text" id="p6_url" data-field="p6_url" placeholder="https://youtube.com/shorts/...">
+            </div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p6"></pre>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" onclick="copyPrompt('p6', this)">📋 Copy Full Prompt 6</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER EXCLUSION LIST (COLLAPSIBLE) -->
+  <details class="ref-card" id="exclusions">
+    <summary>
+      <div class="phase-title-wrap">
+        <span class="phase-num">PROTECTED</span>
+        <span class="ref-title">Master Exclusion List (Auto-Included in Prompts 1A &amp; 1B)</span>
+      </div>
+      <span class="summary-right"><span class="phase-meta">Blocked Topics</span> <span class="chevron">▼</span></span>
+    </summary>
+    <div class="ref-body">
+      <div class="excl-grid">
+        <div class="excl-box">
+          <h4>Season 1 — Secret Mapmakers</h4>
+          <ul>
+            <li>Great Trigonometrical Survey / Radhanath Sikdar / Mt. Everest</li>
+            <li>Nain Singh Rawat / Pundit spies / Tibet prayer beads (1865)</li>
+            <li>Kintup / Tsangpo Gorge / Brahmaputra River mystery (1880)</li>
+          </ul>
+        </div>
+        <div class="excl-box">
+          <h4>Season 2 — Nature's Impossible Engineers</h4>
+          <ul>
+            <li>Meghalaya Khasi &amp; Jaintia Living Root Bridges (<em>Ficus elastica</em>)</li>
+            <li>Termite Mounds &amp; Harare Eastgate Centre (Mick Pearce)</li>
+            <li>Slime Mold (<em>Physarum polycephalum</em>) &amp; Tokyo rail network</li>
+          </ul>
+        </div>
+        <div class="excl-box">
+          <h4>Reserved Future Series</h4>
+          <ul>
+            <li><strong>Plant Heists</strong> (botanical smuggling / stolen crops)</li>
+            <li><strong>Impossible Borders</strong> (enclaves, exclaves, bizarre borders)</li>
+            <li><strong>Ancient Engineers</strong> (ancient megastructures / lost tech)</li>
+            <li><strong>Phantom Networks</strong> (secret underground / comms networks)</li>
+          </ul>
+        </div>
+        <div class="excl-box">
+          <h4>Dynamic Quick-Fact Log</h4>
+          <ul>
+            <li>All published <strong>QF01, QF02, …</strong> entries in <strong>Wonder &amp; More — Interesting Facts Log</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</main>
+
+<div id="toast">Copied to clipboard!</div>
+
+<script>
+const STORAGE_KEY = 'wm_quickfacts_v6_3_state';
+const LEGACY_KEYS = ['wm_quickfacts_v6_2_state', 'wm_quickfacts_v6_1_state', 'wm_quickfacts_v6_state', 'wm_quickfacts_v5_state', 'wm_quickfacts_v4_1_state', 'wm_quickfacts_v4_state'];
+
+const DEFAULT_CLOSER = 'DEFAULT (LOCKED) — Option 4 Flexible / Topic-Tailored (Tight Zero-Gap Transition): Write a custom 10–14 word subscribe closer tailored to this topic that always names "Wonder and More" (no "&" symbol).';
+const DEFAULT_OUTRO = 'outro_fade (Spoken Subscribe-First Closer + auto +0.5s audio-end padding + 0.4s Fade to Black) [DEFAULT]';
+const DEFAULT_HERO_COUNT = '0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)';
+
+const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
+
+const FLOW_2D_LOCK = `Smooth 2D storybook illustration animation. Preserve the exact hand-drawn line art, flat shading, and Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette of the start frame. No morphing, no style shift, no extra objects, no on-screen text, no music.`;
+
+const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (Figure_1A_Wonder_Master_Sheet.png) and face close-up reference (Figure_1B_Wonder_Face_CloseUp.png) as the definitive identity reference for Wonder. Reproduce the same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
+FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
+
+const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (Figure_2_Stickmen_Reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
+
+const EXCLUSION_BLOCK = `- Season 1 (Secret Mapmakers: Everest measurement / Radhanath Sikdar, Nain Singh Rawat / Tibet prayer beads, Kintup / Tsangpo-Brahmaputra)
+- Season 2 (Nature's Impossible Engineers: Meghalaya Living Root Bridges, Termite Mounds / Harare Eastgate Centre, Slime Mold / Tokyo rail system)
+- Reserved Future Series (Plant Heists, Impossible Borders, Ancient Engineers, Phantom Networks)
+- Any topic already logged in "Wonder & More — Interesting Facts Log" inside this Notebook`;
+
+let state = {
+  sync: {
+    qf_id: '',
+    topic: '',
+    folder: '',
+    script: '',
+    dur: '',
+    hero_count: DEFAULT_HERO_COUNT
+  },
+  fields: {
+    p1a_theme: '',
+    p1a_avoid: '',
+    p1b_idea: '',
+    p2a_closer: DEFAULT_CLOSER,
+    p2a_notes: '',
+    p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
+    p3b_motion: '',
+    p4a_outro: DEFAULT_OUTRO,
+    p4a_assets: '',
+    p5_related: 'Auto-pick the best thematic match from published S01/S02 episodes',
+    p5b_mode: 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)',
+    p5b_aspect: '9:16',
+    p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)',
+    p5b_hook: '',
+    p6_date: new Date().toISOString().slice(0, 10),
+    p6_mode: 'Option C (Pure 2D Stills — Colab v3.3 Sub-Pixel Zoom)',
+    p6_title: '',
+    p6_url: ''
+  },
+  folderManual: false,
+  checks: {}
+};
+
+function deriveFolderFallback(qfRaw, topicRaw) {
+  const qf = (qfRaw || 'QF04').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'QF04';
+  const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'with', 'from', 'by', 'that', 'this', 'how', 'why']);
+  const rawWords = (topicRaw || '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-zA-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const significant = rawWords.filter(w => !stopWords.has(w.toLowerCase()));
+  const chosen = (significant.length >= 2 ? significant : rawWords).slice(0, 4);
+  const slug = chosen
+    .map(w => w.length <= 2 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join('_');
+  return slug ? `${qf}_${slug}` : `${qf}_Episode`;
+}
+
+function autoSyncDerivedFolder() {
+  if (state.folderManual) return;
+  const hasInputs = (state.sync.qf_id || '').trim() || (state.sync.topic || '').trim();
+  const derived = hasInputs ? deriveFolderFallback(state.sync.qf_id, state.sync.topic) : '';
+  state.sync.folder = derived;
+  document.querySelectorAll('[data-sync="folder"]').forEach(el => {
+    if (el.value !== derived) el.value = derived;
+  });
+}
+
+function loadState() {
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    let migrated = false;
+    if (!raw) {
+      for (const k of LEGACY_KEYS) {
+        const v = localStorage.getItem(k);
+        if (v) { raw = v; migrated = true; break; }
+      }
+    }
+    const saved = raw ? JSON.parse(raw) : null;
+    if (saved) {
+      state.sync = { ...state.sync, ...(saved.sync || {}) };
+      state.folderManual = !!saved.folderManual;
+      if (!state.sync.folder && saved.fields && saved.fields.p4a_folder) {
+        state.sync.folder = saved.fields.p4a_folder;
+      }
+      if (!state.folderManual && ((state.sync.qf_id || '').trim() || (state.sync.topic || '').trim())) {
+        state.sync.folder = deriveFolderFallback(state.sync.qf_id, state.sync.topic);
+      }
+      if (!state.sync.hero_count) state.sync.hero_count = DEFAULT_HERO_COUNT;
+      state.fields = { ...state.fields, ...(saved.fields || {}) };
+      if (migrated || !state.fields.p4a_outro || !state.fields.p4a_outro.includes('outro_fade')) {
+        state.fields.p4a_outro = DEFAULT_OUTRO;
+      }
+      state.checks = { ...(saved.checks || {}) };
+    }
+  } catch (e) {}
+  if (!state.fields.p6_date) {
+    state.fields.p6_date = new Date().toISOString().slice(0, 10);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function fmtVal(val, fallback, isRequired = false) {
+  const trimmed = (val || '').trim();
+  if (trimmed) {
+    return { raw: trimmed, html: `<span class="filled-val">${escHtml(trimmed)}</span>` };
+  }
+  return {
+    raw: fallback,
+    html: isRequired
+      ? `<span class="empty-val">${escHtml(fallback)}</span>`
+      : `<span class="filled-val">${escHtml(fallback)}</span>`
+  };
+}
+
+function openChecklistHub() {
+  const hub = document.getElementById('checklistHub');
+  if (!hub) return;
+  hub.open = !hub.open;
+  if (hub.open) {
+    hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function updateAttachmentStrip5A() {
+  const strip = document.getElementById('att_strip_5a');
+  if (!strip) return;
+  const isOptionB = (state.fields.p5b_mode || '').startsWith('Option B');
+  const hasStickmen = (state.fields.p5b_stickmen || '').startsWith('Yes');
+
+  let files = ['<code>Figure_1A_Wonder_Master_Sheet.png</code>', '<code>Figure_1B_Wonder_Face_CloseUp.png</code>'];
+  if (hasStickmen) files.push('<code>Figure_2_Stickmen_Reference.png</code>');
+  if (!isOptionB) files.push('<code>Figure_3_Typography_Reference.png</code>');
+
+  const excluded = isOptionB
+    ? 'Do NOT attach <code>Figure_3</code> or <code>Figure_1C</code> in Google Flow.'
+    : 'Never attach <code>Figure_1C</code> in Google Flow.';
+
+  strip.innerHTML = `<strong>Attach in Google Flow:</strong> ${files.join(' + ')} — <em>${excluded}</em>`;
+}
+
+function buildPrompt(id) {
+  const s = state.sync;
+  const f = state.fields;
+
+  if (id === 'p1a') {
+    const theme = fmtVal(f.p1a_theme, 'Balanced mix of Indian + Global high-retention facts');
+    const avoid = fmtVal(f.p1a_avoid, 'None beyond Master Exclusion List');
+    return {
+      raw: `DISCOVER & AUDIT 5 HOOK-FIRST QUICK FACTS (Retention & Subscribe-First Shorts — "Interesting Facts | Wonder & More")
+
+Focus / Theme: ${theme.raw}
+Extra Topics to Avoid: ${avoid.raw}
+Primary Goal: Maximum 0:00–0:03 scroll-stop hook, zero-drop retention, and subscribe conversion.
+Runtime Rule: Flexible (~25–45s | ~65–110 spoken words) — zero padding.
+
+MANDATORY ANTI-REPEAT CHECK:
+Before suggesting any topic, check my Wonder And More Notebook and STRICTLY EXCLUDE:
+${EXCLUSION_BLOCK}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES:
+1. Every candidate MUST have an instant 0:00–0:03 pattern-interrupt / misconception hook (something viewers see or assume every day, flipped on its head) and 1 clear mechanism/payoff with zero padding.
+2. Evidence Level A or B ONLY (cite authoritative sources — zero viral myths or unverified trivia).
+3. High 2D visual/diagram potential (clean objects, nature, cutaways, or simple stickmen — no Wonder host required in body visuals).
+4. Give each candidate a verdict (APPROVE / REJECT), Evidence Level, 1-sentence 0:00 misconception hook, Visual Hook idea (0:00–0:03), and recommend the #1 strongest pick to produce first.`,
+      html: `DISCOVER &amp; AUDIT 5 HOOK-FIRST QUICK FACTS (Retention &amp; Subscribe-First Shorts — "Interesting Facts | Wonder &amp; More")
+
+Focus / Theme: ${theme.html}
+Extra Topics to Avoid: ${avoid.html}
+Primary Goal: Maximum 0:00–0:03 scroll-stop hook, zero-drop retention, and subscribe conversion.
+Runtime Rule: Flexible (~25–45s | ~65–110 spoken words) — zero padding.
+
+MANDATORY ANTI-REPEAT CHECK:
+Before suggesting any topic, check my Wonder And More Notebook and STRICTLY EXCLUDE:
+${escHtml(EXCLUSION_BLOCK)}
+
+REQUIREMENTS FOR ALL 5 CANDIDATES:
+1. Every candidate MUST have an instant 0:00–0:03 pattern-interrupt / misconception hook (something viewers see or assume every day, flipped on its head) and 1 clear mechanism/payoff with zero padding.
+2. Evidence Level A or B ONLY (cite authoritative sources — zero viral myths or unverified trivia).
+3. High 2D visual/diagram potential (clean objects, nature, cutaways, or simple stickmen — no Wonder host required in body visuals).
+4. Give each candidate a verdict (APPROVE / REJECT), Evidence Level, 1-sentence 0:00 misconception hook, Visual Hook idea (0:00–0:03), and recommend the #1 strongest pick to produce first.`
+    };
+  }
+
+  if (id === 'p1b') {
+    const idea = fmtVal(f.p1b_idea, '[PASTE YOUR TOPIC IDEA ABOVE]', true);
+    return {
+      raw: `AUDIT HOOK-FIRST QUICK FACT IDEA (Retention & Subscribe-First Short — "Interesting Facts | Wonder & More")
+
+Candidate Topic / Fact:
+${idea.raw}
+
+MANDATORY CHECKS:
+1. Anti-Repeat Check: Cross-check my Wonder And More Notebook and confirm zero overlap with:
+${EXCLUSION_BLOCK}
+2. Fact Verification: Verify the core claim against authoritative sources and assign Evidence Level (A/B/C/D). Flag any nuance or overstatement that could invite "well, actually" comments.
+3. Hook & Retention Fit (Flexible ~25–45s | ~65–110 words — zero padding): Confirm whether it supports an instant 0:00–0:03 pattern-interrupt / misconception hook, clear 2D visual progression, and a tight payoff.
+4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Evidence Level + source, and a punchy, factually airtight 0:00–0:03 hook suggestion.`,
+      html: `AUDIT HOOK-FIRST QUICK FACT IDEA (Retention &amp; Subscribe-First Short — "Interesting Facts | Wonder &amp; More")
+
+Candidate Topic / Fact:
+${idea.html}
+
+MANDATORY CHECKS:
+1. Anti-Repeat Check: Cross-check my Wonder And More Notebook and confirm zero overlap with:
+${escHtml(EXCLUSION_BLOCK)}
+2. Fact Verification: Verify the core claim against authoritative sources and assign Evidence Level (A/B/C/D). Flag any nuance or overstatement that could invite "well, actually" comments.
+3. Hook &amp; Retention Fit (Flexible ~25–45s | ~65–110 words — zero padding): Confirm whether it supports an instant 0:00–0:03 pattern-interrupt / misconception hook, clear 2D visual progression, and a tight payoff.
+4. Output: Verdict (APPROVE / REVISE ANGLE / REJECT), Evidence Level + source, and a punchy, factually airtight 0:00–0:03 hook suggestion.`
+    };
+  }
+
+  if (id === 'p2a') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
+    const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const closer = fmtVal(f.p2a_closer, DEFAULT_CLOSER);
+    const notes = fmtVal(f.p2a_notes, 'None');
+    return {
+      raw: `WRITE HOOK-FIRST QUICK FACT SCRIPT & RIKO TTS BLOCK
+
+Quick Fact ID: ${qf.raw}
+Approved Topic: ${topic.raw}
+Drive Episode Folder: ${folder.raw}
+Ending / Subscribe Closer: ${closer.raw}
+Angle / Notes: ${notes.raw}
+
+RETENTION-FIRST SCRIPT ARCHITECTURE (FLEXIBLE ~25–45s | ~65–110 SPOKEN WORDS — ZERO PADDING):
+- 0:00–0:03 (Pattern-Interrupt / Misconception Hook): 1 bold, factually airtight sentence that shatters a common assumption or creates instant high-stakes curiosity. STRICTLY NO filler lead-ins ("Here's what's actually happening", "Did you know", "Today we're looking at").
+- Mechanism & Visual Progression: 2–4 razor-sharp, plain-English sentences where every line advances the physical/scientific/historical mechanism so visuals keep moving every 2–3 seconds.
+- Payoff / Twist (NO Mid-Video CTA): Deliver the surprising consequence or hidden safety/design payoff cleanly. STRICTLY NO mid-video engagement prompts ("Comment YES", "Pause and guess") that cause early swipe-aways.
+- Tight Outro Transition / Loop Rule:
+  * If using a Spoken Subscribe Closer: transition straight from the payoff into the subscribe line with ZERO wind-up pause.
+  * If using Pure Seamless Loop (best for punchy <30s facts): omit any spoken subscribe cue and end on a crisp grammatical lead-in that loops straight back into the 0:00 hook.
+
+OUTPUT REQUIRED:
+1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns; avoid any overstatements).
+2. Word count & estimated runtime at ~145 WPM.
+3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes for tricky terms.
+4. Auto-Create Drive Folder: Automatically create Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/ and its assets/ subfolder in my Google Drive right now (if not already present) so it is ready for my Riko .wav and Flow visuals — and automatically picked up by AUTO_LATEST in Colab v3.3.`,
+      html: `WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK
+
+Quick Fact ID: ${qf.html}
+Approved Topic: ${topic.html}
+Drive Episode Folder: ${folder.html}
+Ending / Subscribe Closer: ${closer.html}
+Angle / Notes: ${notes.html}
+
+RETENTION-FIRST SCRIPT ARCHITECTURE (FLEXIBLE ~25–45s | ~65–110 SPOKEN WORDS — ZERO PADDING):
+- 0:00–0:03 (Pattern-Interrupt / Misconception Hook): 1 bold, factually airtight sentence that shatters a common assumption or creates instant high-stakes curiosity. STRICTLY NO filler lead-ins ("Here's what's actually happening", "Did you know", "Today we're looking at").
+- Mechanism &amp; Visual Progression: 2–4 razor-sharp, plain-English sentences where every line advances the physical/scientific/historical mechanism so visuals keep moving every 2–3 seconds.
+- Payoff / Twist (NO Mid-Video CTA): Deliver the surprising consequence or hidden safety/design payoff cleanly. STRICTLY NO mid-video engagement prompts ("Comment YES", "Pause and guess") that cause early swipe-aways.
+- Tight Outro Transition / Loop Rule:
+  * If using a Spoken Subscribe Closer: transition straight from the payoff into the subscribe line with ZERO wind-up pause.
+  * If using Pure Seamless Loop (best for punchy &lt;30s facts): omit any spoken subscribe cue and end on a crisp grammatical lead-in that loops straight back into the 0:00 hook.
+
+OUTPUT REQUIRED:
+1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns; avoid any overstatements).
+2. Word count &amp; estimated runtime at ~145 WPM.
+3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&amp;", plus phonetic notes for tricky terms.
+4. Auto-Create Drive Folder: Automatically create Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/ and its assets/ subfolder in my Google Drive right now (if not already present) so it is ready for my Riko .wav and Flow visuals — and automatically picked up by AUTO_LATEST in Colab v3.3.`
+    };
+  }
+
+  if (id === 'p2b') {
+    return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
+  }
+
+  if (id === 'p3a') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
+    const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const dur = fmtVal(s.dur, 'Auto-detect from attached raw Riko .wav');
+    const heroCount = fmtVal(s.hero_count, DEFAULT_HERO_COUNT);
+    const stick = fmtVal(f.p3a_stickmen, 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact');
+    const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
+    return {
+      raw: `GENERATE 1-BATCH 2D STILLS + CONFIGURABLE HERO ANIMATION PROMPTS (Hook-First Quick Fact Short)
+
+Quick Fact ID: ${qf.raw}
+Topic: ${topic.raw}
+Drive Episode Folder: ${folder.raw}
+Locked Riko Audio Duration: ${dur.raw}
+Hero Animation Setting: ${heroCount.raw}
+Supporting Stickmen Setting: ${stick.raw}
+
+Locked Script / Verbatim Transcript:
+${script.raw}
+
+DELIVERABLES REQUIRED:
+0. Auto-Handle Attached Raw Riko .wav (if attached to this message): Automatically rename it to ${qf.raw}_Narration_v1_APPROVED.wav, upload it directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/assets/ in Google Drive (creating the folder if needed), and read/confirm its exact duration (M:SS) before syncing the beat sheet.
+1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (fast 2–3s visual beats in the first 10 seconds to lock hook retention; include exact verbatim narration per shot for Colab Whisper sync + 2–3 SFX spots).
+2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills:
+   - Brand Palette Lock: Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7).
+   - Shorts UI Safe-Zone Framing Lock (keep key subjects centered and clear of top 15%, right 18%, bottom 25% Shorts UI safe zones).
+   - NO Wonder host character. Strictly text-free ("No text, no watermarks").
+   - Exact target filenames (${qf.raw}_SH01_9x16_..._APPROVED.png, etc.).
+3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting above (skip if 0 Hero Clips selected):
+   - VISUAL HOOK CHECK (0:00–0:03): Hero Clip #1 MUST start with immediate movement on Frame 1.
+   - Append the verbatim 2D Lock Line to each:
+     "${FLOW_2D_LOCK}"`,
+      html: `GENERATE 1-BATCH 2D STILLS + CONFIGURABLE HERO ANIMATION PROMPTS (Hook-First Quick Fact Short)
+
+Quick Fact ID: ${qf.html}
+Topic: ${topic.html}
+Drive Episode Folder: ${folder.html}
+Locked Riko Audio Duration: ${dur.html}
+Hero Animation Setting: ${heroCount.html}
+Supporting Stickmen Setting: ${stick.html}
+
+Locked Script / Verbatim Transcript:
+${script.html}
+
+DELIVERABLES REQUIRED:
+0. Auto-Handle Attached Raw Riko .wav (if attached to this message): Automatically rename it to ${qf.html}_Narration_v1_APPROVED.wav, upload it directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/assets/ in Google Drive (creating the folder if needed), and read/confirm its exact duration (M:SS) before syncing the beat sheet.
+1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (fast 2–3s visual beats in the first 10 seconds to lock hook retention; include exact verbatim narration per shot for Colab Whisper sync + 2–3 SFX spots).
+2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills:
+   - Brand Palette Lock: Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7).
+   - Shorts UI Safe-Zone Framing Lock (keep key subjects centered and clear of top 15%, right 18%, bottom 25% Shorts UI safe zones).
+   - NO Wonder host character. Strictly text-free ("No text, no watermarks").
+   - Exact target filenames (${qf.html}_SH01_9x16_..._APPROVED.png, etc.).
+3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting above (skip if 0 Hero Clips selected):
+   - VISUAL HOOK CHECK (0:00–0:03): Hero Clip #1 MUST start with immediate movement on Frame 1.
+   - Append the verbatim 2D Lock Line to each:
+     "${escHtml(FLOW_2D_LOCK)}"`
+    };
+  }
+
+  if (id === 'p3b') {
+    const motion = (f.p3b_motion || '').trim();
+    if (motion) {
+      return { raw: `${motion} ${FLOW_2D_LOCK}`, html: `<span class="filled-val">${escHtml(motion)}</span> ${escHtml(FLOW_2D_LOCK)}` };
+    }
+    return { raw: FLOW_2D_LOCK, html: escHtml(FLOW_2D_LOCK) };
+  }
+
+  if (id === 'p4a') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
+    const dur = fmtVal(s.dur, '0:45');
+    const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const defaultAssets = `Stills + Hero Clips matching Phase 3 (${s.hero_count || DEFAULT_HERO_COUNT})`;
+    const assets = fmtVal(f.p4a_assets, defaultAssets);
+    const outro = fmtVal(f.p4a_outro, DEFAULT_OUTRO);
+    const script = (s.script || '').trim();
+    const scriptBlockRaw = script ? `\nLocked Script:\n${script}\n` : '';
+    const scriptBlockHtml = script ? `\nLocked Script:\n<span class="filled-val">${escHtml(script)}</span>\n` : '';
+
+    return {
+      raw: `GENERATE episode.json FOR PYTHON / COLAB AUTO-ASSEMBLER v3.3 (Phase 4)
+
+Quick Fact ID: ${qf.raw}
+Topic: ${topic.raw}
+Drive Episode Folder: ${folder.raw}
+Locked Riko Audio Duration: ${dur.raw}
+Visual Assets Ready: ${assets.raw}
+Ending Mode: ${outro.raw}${scriptBlockRaw}
+REQUIREMENTS FOR episode.json (Compatible with Colab v3.3 AUTO_LATEST + assemble_short.py v3.1):
+1. Output a downloadable episode.json file and upload it directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/ in my Google Drive (creating the folder and assets/ subfolder first if not already created in Phase 2).
+2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.raw}_Narration_v1_APPROVED.wav).
+3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder & More" in captions) so Colab v3.3 Whisper Word-Level Sync locks every caption chunk and shot cut automatically.
+4. Set alternating "zoom_in" / "zoom_out" motion (rendered with OpenCV sub-pixel affine zoom — zero jitter), "crop_watermark": false on stills (cleaned via OpenCV Telea Inpaint in Colab v3.3), and centered Fredoka captions ("font": "Fredoka", "font_size": 64, "margin_v": 470, plus key multi-word "highlight_words" including "Wonder & More").
+5. Include optional shared_audio BGM + 2–3 Spot SFX cues (safely skipped if not uploaded yet) and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`,
+      html: `GENERATE episode.json FOR PYTHON / COLAB AUTO-ASSEMBLER v3.3 (Phase 4)
+
+Quick Fact ID: ${qf.html}
+Topic: ${topic.html}
+Drive Episode Folder: ${folder.html}
+Locked Riko Audio Duration: ${dur.html}
+Visual Assets Ready: ${assets.html}
+Ending Mode: ${outro.html}${scriptBlockHtml}
+REQUIREMENTS FOR episode.json (Compatible with Colab v3.3 AUTO_LATEST + assemble_short.py v3.1):
+1. Output a downloadable episode.json file and upload it directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/ in my Google Drive (creating the folder and assets/ subfolder first if not already created in Phase 2).
+2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.html}_Narration_v1_APPROVED.wav).
+3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder &amp; More" in captions) so Colab v3.3 Whisper Word-Level Sync locks every caption chunk and shot cut automatically.
+4. Set alternating "zoom_in" / "zoom_out" motion (rendered with OpenCV sub-pixel affine zoom — zero jitter), "crop_watermark": false on stills (cleaned via OpenCV Telea Inpaint in Colab v3.3), and centered Fredoka captions ("font": "Fredoka", "font_size": 64, "margin_v": 470, plus key multi-word "highlight_words" including "Wonder &amp; More").
+5. Include optional shared_audio BGM + 2–3 Spot SFX cues (safely skipped if not uploaded yet) and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`
+    };
+  }
+
+  // PROMPT 5A = CTR THUMBNAIL (Reordered BEFORE Publishing Package!)
+  if (id === 'p5a') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const topicName = fmtVal(s.topic, '[PASTE TOPIC NAME / HEADLINE ABOVE]', true);
+    const modeRaw = (f.p5b_mode || '').startsWith('Option B')
+      ? 'Option B — Text-Free Base-Art (Attach Figure_1A + Figure_1B + optional Figure_2; NO Figure_3)'
+      : 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)';
+    const aspect = fmtVal(f.p5b_aspect, '9:16');
+    const stick = fmtVal(f.p5b_stickmen, 'No stickmen needed (Wonder + scene/diagram only)');
+    const hook = fmtVal(f.p5b_hook, 'Create a high-CTR visual paradox / dramatic scale or curiosity contrast around Wonder and the topic');
+
+    const isOptionB = (f.p5b_mode || '').startsWith('Option B');
+    const hasStickmen = (f.p5b_stickmen || '').startsWith('Yes');
+
+    const stickBlockRaw = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n${STICKMAN_IDENTITY_LOCK}` : '';
+    const stickBlockHtml = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n${escHtml(STICKMAN_IDENTITY_LOCK)}` : '';
+
+    const brandingBlockRaw = isOptionB
+      ? `TEXT-FREE BASE-ART MODE (NO Figure_3 — For Canva/Figma Layer 1 Template):
+- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder & More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for the Topic Name headline: "${topicName.raw}").
+- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.
+- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach Figure_3_Typography_Reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing for crisp contrast.
+- TOPIC NAME / HEADLINE (bold, high-contrast, mobile-legible, clear of bottom-right timestamp): Display the Topic Name "${topicName.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+
+    const brandingBlockHtml = isOptionB
+      ? `TEXT-FREE BASE-ART MODE (NO Figure_3 — For Canva/Figma Layer 1 Template):
+- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder &amp; More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for the Topic Name headline: "${topicName.html}").
+- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.
+- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach Figure_3_Typography_Reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing for crisp contrast.
+- TOPIC NAME / HEADLINE (bold, high-contrast, mobile-legible, clear of bottom-right timestamp): Display the Topic Name "${topicName.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+
+    return {
+      raw: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT (Hook-First Quick Fact Short)
+
+Quick Fact ID: ${qf.raw}
+Topic Name / Headline: ${topicName.raw}
+Mode: ${modeRaw}
+Aspect Ratio: ${aspect.raw}
+Supporting Stickmen: ${stick.raw}
+CTR Hook / Wonder & Scene Direction: ${hook.raw}
+
+OUTPUT A SINGLE COPY-PASTEABLE GOOGLE FLOW THUMBNAIL PROMPT THAT INCLUDES:
+1. Target Filename: ${qf.raw}_Thumbnail_${aspect.raw.replace(':', 'x')}_CTR_APPROVED.png
+2. Mandatory Wonder Identity & Facial Hair Lock (Attach Figure_1A + Figure_1B):
+${WONDER_IDENTITY_LOCK}${stickBlockRaw}
+3. High-CTR Scene & Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently in frame alongside the core visual hook for "${topicName.raw}" (${hook.raw}), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette in polished 2D storybook-documentary illustration style.
+4. ${brandingBlockRaw}
+5. Aspect ratio: ${aspect.raw}. Clean bottom-right corner, zero garbled text.`,
+      html: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT (Hook-First Quick Fact Short)
+
+Quick Fact ID: ${qf.html}
+Topic Name / Headline: ${topicName.html}
+Mode: <span class="filled-val">${escHtml(modeRaw)}</span>
+Aspect Ratio: ${aspect.html}
+Supporting Stickmen: ${stick.html}
+CTR Hook / Wonder &amp; Scene Direction: ${hook.html}
+
+OUTPUT A SINGLE COPY-PASTEABLE GOOGLE FLOW THUMBNAIL PROMPT THAT INCLUDES:
+1. Target Filename: <span class="filled-val">${escHtml(qf.raw)}_Thumbnail_${escHtml(aspect.raw.replace(':', 'x'))}_CTR_APPROVED.png</span>
+2. Mandatory Wonder Identity &amp; Facial Hair Lock (Attach Figure_1A + Figure_1B):
+${escHtml(WONDER_IDENTITY_LOCK)}${stickBlockHtml}
+3. High-CTR Scene &amp; Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently in frame alongside the core visual hook for "${topicName.html}" (${hook.html}), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette in polished 2D storybook-documentary illustration style.
+4. ${brandingBlockHtml}
+5. Aspect ratio: ${aspect.html}. Clean bottom-right corner, zero garbled text.`
+    };
+  }
+
+  // PROMPT 5B = PUBLISHING PACKAGE & FLAGSHIP FUNNEL
+  if (id === 'p5b') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
+    const related = fmtVal(f.p5_related, 'Auto-pick the best thematic match from published S01/S02 episodes');
+    const script = (s.script || '').trim();
+    const scriptBlockRaw = script ? `\nFinal Script:\n${script}\n` : '';
+    const scriptBlockHtml = script ? `\nFinal Script:\n<span class="filled-val">${escHtml(script)}</span>\n` : '';
+
+    return {
+      raw: `GENERATE QUICK FACT PUBLISHING PACKAGE & FLAGSHIP FUNNEL
+
+Quick Fact ID: ${qf.raw}
+Topic: ${topic.raw}
+Target Flagship Related Video: ${related.raw}${scriptBlockRaw}
+DELIVERABLES REQUIRED:
+1. 5 standalone, curiosity-driven YouTube Shorts titles (NO "${qf.raw}" or "Ep." clutter) + highlight #1 best pick.
+2. Concise YouTube Description (2–3 lines) + 3–5 relevant Hashtags (#Shorts + topic tags).
+3. Engaging Pinned Comment designed to spark post-watch replies (since mid-video comment CTAs are removed for retention) and funnel viewers to our flagship 2:30 series.
+4. Best Flagship Related Video recommendation (with 1-line reason why viewers of this Quick Fact will binge it).
+5. Quick Upload Settings reminder: Playlist = "Interesting Facts | Wonder & More" | Category = Education (sub-fields: None) | Made for Kids = No.`,
+      html: `GENERATE QUICK FACT PUBLISHING PACKAGE &amp; FLAGSHIP FUNNEL
+
+Quick Fact ID: ${qf.html}
+Topic: ${topic.html}
+Target Flagship Related Video: ${related.html}${scriptBlockHtml}
+DELIVERABLES REQUIRED:
+1. 5 standalone, curiosity-driven YouTube Shorts titles (NO "${qf.html}" or "Ep." clutter) + highlight #1 best pick.
+2. Concise YouTube Description (2–3 lines) + 3–5 relevant Hashtags (#Shorts + topic tags).
+3. Engaging Pinned Comment designed to spark post-watch replies (since mid-video comment CTAs are removed for retention) and funnel viewers to our flagship 2:30 series.
+4. Best Flagship Related Video recommendation (with 1-line reason why viewers of this Quick Fact will binge it).
+5. Quick Upload Settings reminder: Playlist = "Interesting Facts | Wonder &amp; More" | Category = Education (sub-fields: None) | Made for Kids = No.`
+    };
+  }
+
+  if (id === 'p6') {
+    const qf = fmtVal(s.qf_id, 'QF04');
+    const title = fmtVal(f.p6_title, '[PASTE PUBLISHED YOUTUBE TITLE ABOVE]', true);
+    const keywords = fmtVal(s.topic, '[PASTE CORE TOPIC & KEYWORDS ABOVE]', true);
+    const url = fmtVal(f.p6_url, '[PASTE LIVE YOUTUBE URL ABOVE]', true);
+    const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
+    const mode = fmtVal(f.p6_mode, 'Option C (Pure 2D Stills — Colab v3.3 Sub-Pixel Zoom)');
+
+    return {
+      raw: `LOG QUICK FACT TO TRACKER
+
+Please add this published Short to "Wonder & More — Interesting Facts Log" inside my Wonder And More Notebook (creating the source if it doesn't exist yet) so this topic is permanently blocked from future repeats:
+
+- Quick Fact ID: ${qf.raw}
+- Published Title: ${title.raw}
+- Core Topic & Blocked Keywords: ${keywords.raw}
+- Live YouTube URL / Video ID: ${url.raw}
+- Publish Date: ${dt.raw}
+- Visual Mode Used: ${mode.raw}
+- Playlist: Interesting Facts | Wonder & More
+
+Confirm once saved to the Notebook.`,
+      html: `LOG QUICK FACT TO TRACKER
+
+Please add this published Short to "Wonder &amp; More — Interesting Facts Log" inside my Wonder And More Notebook (creating the source if it doesn't exist yet) so this topic is permanently blocked from future repeats:
+
+- Quick Fact ID: ${qf.html}
+- Published Title: ${title.html}
+- Core Topic &amp; Blocked Keywords: ${keywords.html}
+- Live YouTube URL / Video ID: ${url.html}
+- Publish Date: ${dt.html}
+- Visual Mode Used: ${mode.html}
+- Playlist: Interesting Facts | Wonder &amp; More
+
+Confirm once saved to the Notebook.`
+    };
+  }
+
+  return { raw: '', html: '' };
+}
+
+function renderAllPrompts() {
+  updateAttachmentStrip5A();
+  ['p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'p4a', 'p5a', 'p5b', 'p6'].forEach(id => {
+    const el = document.getElementById('preview_' + id);
+    if (el) el.innerHTML = buildPrompt(id).html;
+  });
+}
+
+function syncUI() {
+  document.querySelectorAll('[data-sync]').forEach(el => {
+    const key = el.getAttribute('data-sync');
+    if (el.value !== (state.sync[key] || '')) el.value = state.sync[key] || '';
+  });
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const key = el.getAttribute('data-field');
+    if (el.value !== (state.fields[key] || '')) el.value = state.fields[key] || '';
+  });
+  document.querySelectorAll('[data-check]').forEach(cb => {
+    const key = cb.getAttribute('data-check');
+    cb.checked = !!state.checks[key];
+    cb.closest('.check-item').classList.toggle('checked', cb.checked);
+  });
+  updateProgress();
+  renderAllPrompts();
+}
+
+function updateProgress() {
+  const cbs = Array.from(document.querySelectorAll('[data-check]:not([data-keep="1"])'));
+  const total = cbs.length;
+  const done = cbs.filter(c => c.checked).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${done}/${total} (${pct}%)`;
+
+  const hubBadge = document.getElementById('hubTotalBadge');
+  if (hubBadge) {
+    hubBadge.textContent = `${done}/${total} Done`;
+    hubBadge.classList.toggle('done', total > 0 && done === total);
+  }
+
+  ['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'].forEach(grp => {
+    const gcbs = Array.from(document.querySelectorAll(`[data-grp="${grp}"]`));
+    const gdone = gcbs.filter(c => c.checked).length;
+    const badge = document.getElementById('cnt_' + grp);
+    if (badge) {
+      badge.textContent = `${gdone}/${gcbs.length}`;
+      badge.classList.toggle('done', gcbs.length > 0 && gdone === gcbs.length);
+    }
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function copyPrompt(id, btn) {
+  const text = buildPrompt(id).raw;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  const orig = btn.innerHTML;
+  btn.classList.add('copied');
+  btn.innerHTML = '✅ Copied Full Prompt!';
+  showToast('Full prompt copied!');
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.innerHTML = orig;
+  }, 1800);
+}
+
+async function pasteInto(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  try {
+    const clip = await navigator.clipboard.readText();
+    if (clip) {
+      el.value = clip;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      showToast('Pasted from clipboard!');
+    } else {
+      el.focus();
+      showToast('Tap inside box & paste');
+    }
+  } catch (e) {
+    el.focus();
+    showToast('Tap inside box to paste (iOS permission)');
+  }
+}
+
+function clearField(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (el.getAttribute('data-sync') === 'folder') {
+    state.folderManual = false;
+    autoSyncDerivedFolder();
+    saveState();
+    renderAllPrompts();
+    showToast('Folder reset to auto-derived name!');
+    return;
+  }
+  el.value = '';
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function resetForNewShort() {
+  if (!confirm('Start a new Quick Fact Short? This clears all prompt inputs and Phases 1–6 checkboxes (Phase 0 one-time kit stays checked).')) {
+    return;
+  }
+  let nextQf = '';
+  const m = (state.sync.qf_id || '').trim().match(/^(QF)(\d+)$/i);
+  if (m) {
+    const num = parseInt(m[2], 10) + 1;
+    nextQf = 'QF' + String(num).padStart(2, '0');
+  }
+
+  state.folderManual = false;
+  state.sync = { qf_id: nextQf, topic: '', folder: nextQf ? deriveFolderFallback(nextQf, '') : '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT };
+  state.fields = {
+    p1a_theme: '',
+    p1a_avoid: '',
+    p1b_idea: '',
+    p2a_closer: DEFAULT_CLOSER,
+    p2a_notes: '',
+    p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
+    p3b_motion: '',
+    p4a_outro: DEFAULT_OUTRO,
+    p4a_assets: '',
+    p5_related: 'Auto-pick the best thematic match from published S01/S02 episodes',
+    p5b_mode: 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)',
+    p5b_aspect: '9:16',
+    p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)',
+    p5b_hook: '',
+    p6_date: new Date().toISOString().slice(0, 10),
+    p6_mode: 'Option C (Pure 2D Stills — Colab v3.3 Sub-Pixel Zoom)',
+    p6_title: '',
+    p6_url: ''
+  };
+  document.querySelectorAll('[data-check]:not([data-keep="1"])').forEach(cb => {
+    delete state.checks[cb.getAttribute('data-check')];
+  });
+  saveState();
+  syncUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(nextQf ? `Ready for ${nextQf}!` : 'Cleared for new Short!');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+
+  document.querySelectorAll('[data-sync]').forEach(el => {
+    const handler = () => {
+      const key = el.getAttribute('data-sync');
+      state.sync[key] = el.value;
+      if (key === 'folder') {
+        state.folderManual = el.value.trim().length > 0;
+      }
+      document.querySelectorAll(`[data-sync="${key}"]`).forEach(other => {
+        if (other !== el) other.value = el.value;
+      });
+      if (key === 'qf_id' || key === 'topic') {
+        autoSyncDerivedFolder();
+      }
+      saveState();
+      renderAllPrompts();
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const handler = () => {
+      const key = el.getAttribute('data-field');
+      state.fields[key] = el.value;
+      saveState();
+      renderAllPrompts();
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+
+  document.querySelectorAll('[data-check]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const key = cb.getAttribute('data-check');
+      state.checks[key] = cb.checked;
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      saveState();
+      updateProgress();
+    });
+  });
+
+  syncUI();
+});
+</script>
+</body>
+</html>
