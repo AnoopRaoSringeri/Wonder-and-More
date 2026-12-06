@@ -5,277 +5,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Wonder &amp; More — Production Cheat Sheets Hub</title>
 <style>
-  :root {
-    --navy: #122857;
-    --navy-dark: #0b1938;
-    --navy-light: #1e3d7b;
-    --gold: #FFBC3D;
-    --gold-soft: #fff4d9;
-    --cream: #FDF3E7;
-    --bg: #f6f3ee;
-    --card: #ffffff;
-    --text: #1c2434;
-    --muted: #5a657a;
-    --border: #e2dcd0;
-    --radius: 16px;
-    --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
-  }
+ :root {
+ --navy: #122857;
+ --navy-dark: #0b1938;
+ --navy-light: #1e3d7b;
+ --gold: #FFBC3D;
+ --gold-soft: #fff4d9;
+ --cream: #FDF3E7;
+ --bg: #f6f3ee;
+ --card: #ffffff;
+ --text: #1c2434;
+ --muted: #5a657a;
+ --border: #e2dcd0;
+ --radius: 16px;
+ --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+ }
 
-  * { box-sizing: border-box; }
+ * { box-sizing: border-box; }
 
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
+ body {
+ margin: 0;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.5;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ -webkit-font-smoothing: antialiased;
+ }
 
-  header {
-    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
-    color: var(--cream);
-    padding: 28px 16px 24px;
-    box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
-  }
+ header {
+ background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+ color: var(--cream);
+ padding: 28px 16px 24px;
+ box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+ }
 
-  .header-inner {
-    max-width: 820px;
-    margin: 0 auto;
-  }
+ .header-inner {
+ max-width: 820px;
+ margin: 0 auto;
+ }
 
-  .brand-badge {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--navy-dark);
-    font-weight: 800;
-    font-size: 11px;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
+ .brand-badge {
+ display: inline-block;
+ background: var(--gold);
+ color: var(--navy-dark);
+ font-weight: 800;
+ font-size: 11px;
+ letter-spacing: 0.7px;
+ text-transform: uppercase;
+ padding: 3px 10px;
+ border-radius: 999px;
+ margin-bottom: 8px;
+ }
 
-  h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
-    color: #fff;
-    line-height: 1.25;
-  }
+ h1 {
+ margin: 0;
+ font-size: 24px;
+ font-weight: 800;
+ color: #fff;
+ line-height: 1.25;
+ }
 
-  .tagline {
-    margin: 6px 0 0;
-    font-size: 13.5px;
-    color: rgba(253, 243, 231, 0.82);
-    font-weight: 500;
-  }
+ .tagline {
+ margin: 6px 0 0;
+ font-size: 13.5px;
+ color: rgba(253, 243, 231, 0.82);
+ font-weight: 500;
+ }
 
-  main {
-    max-width: 820px;
-    width: 100%;
-    margin: 24px auto;
-    padding: 0 16px;
-    flex: 1;
-  }
+ main {
+ max-width: 820px;
+ width: 100%;
+ margin: 24px auto;
+ padding: 0 16px;
+ flex: 1;
+ }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
+ .grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 18px;
+ }
 
-  @media (max-width: 640px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
+ @media (max-width: 640px) {
+ .grid {
+ grid-template-columns: 1fr;
+ }
+ }
 
-  .card {
-    display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 20px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: var(--shadow);
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  }
+ .card {
+ display: flex;
+ flex-direction: column;
+ background: var(--card);
+ border: 1.5px solid var(--border);
+ border-radius: var(--radius);
+ padding: 22px 20px;
+ text-decoration: none;
+ color: inherit;
+ box-shadow: var(--shadow);
+ transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+ }
 
-  .card:hover, .card:focus-visible {
-    transform: translateY(-3px);
-    border-color: var(--gold);
-    box-shadow: 0 8px 24px rgba(18, 40, 87, 0.14);
-    outline: none;
-  }
+ .card:hover, .card:focus-visible {
+ transform: translateY(-3px);
+ border-color: var(--gold);
+ box-shadow: 0 8px 24px rgba(18, 40, 87, 0.14);
+ outline: none;
+ }
 
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
+ .card-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ margin-bottom: 12px;
+ }
 
-  .pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
+ .pill {
+ display: inline-block;
+ font-size: 11px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ padding: 3px 9px;
+ border-radius: 999px;
+ }
 
-  .pill-shorts {
-    background: var(--gold-soft);
-    color: var(--navy-dark);
-    border: 1px solid #f0c96a;
-  }
+ .pill-shorts {
+ background: var(--gold-soft);
+ color: var(--navy-dark);
+ border: 1px solid #f0c96a;
+ }
 
-  .pill-longform {
-    background: #e9effb;
-    color: var(--navy);
-    border: 1px solid #c6d6f5;
-  }
+ .pill-longform {
+ background: #e9effb;
+ color: var(--navy);
+ border: 1px solid #c6d6f5;
+ }
 
-  .version {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+ .version {
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--muted);
+ }
 
-  .card h2 {
-    margin: 0 0 8px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.3;
-  }
+ .card h2 {
+ margin: 0 0 8px;
+ font-size: 18px;
+ font-weight: 800;
+ color: var(--navy);
+ line-height: 1.3;
+ }
 
-  .card p {
-    margin: 0 0 16px;
-    font-size: 14px;
-    color: var(--muted);
-    flex: 1;
-  }
+ .card p {
+ margin: 0 0 16px;
+ font-size: 14px;
+ color: var(--muted);
+ flex: 1;
+ }
 
-  .meta-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+ .meta-list {
+ list-style: none;
+ padding: 0;
+ margin: 0 0 18px;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
 
-  .meta-list li {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    background: var(--bg);
-    padding: 4px 9px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
+ .meta-list li {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text);
+ background: var(--bg);
+ padding: 4px 9px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ }
 
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: var(--navy);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
+ .cta {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ padding: 11px 14px;
+ border-radius: 10px;
+ background: var(--navy);
+ color: #fff;
+ font-size: 14px;
+ font-weight: 700;
+ transition: background 0.15s ease, color 0.15s ease;
+ }
 
-  .card:hover .cta {
-    background: var(--gold);
-    color: var(--navy-dark);
-  }
+ .card:hover .cta {
+ background: var(--gold);
+ color: var(--navy-dark);
+ }
 
-  .tip-box {
-    margin-top: 22px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 13px;
-    color: var(--muted);
-  }
+ .tip-box {
+ margin-top: 22px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-left: 4px solid var(--gold);
+ border-radius: 12px;
+ padding: 14px 16px;
+ font-size: 13px;
+ color: var(--muted);
+ }
 
-  .tip-box strong {
-    color: var(--navy);
-  }
+ .tip-box strong {
+ color: var(--navy);
+ }
 
-  footer {
-    text-align: center;
-    padding: 18px 16px 28px;
-    font-size: 12px;
-    color: var(--muted);
-  }
+ footer {
+ text-align: center;
+ padding: 18px 16px 28px;
+ font-size: 12px;
+ color: var(--muted);
+ }
 </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand-badge">Wonder &amp; More</div>
-      <h1>Production Cheat Sheets Hub</h1>
-      <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Select a workflow to launch</p>
-    </div>
-  </header>
+ <header>
+ <div class="header-inner">
+ <div class="brand-badge">Wonder &amp; More</div>
+ <h1>Production Cheat Sheets Hub</h1>
+ <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Select a workflow to launch</p>
+ </div>
+ </header>
 
-  <main>
-    <div class="grid">
-      <a class="card" href="./quick-facts.html">
-        <div class="card-top">
-          <span class="pill pill-shorts">9:16 Shorts</span>
-          <span class="version">v6.3 &bull; Colab v3.3</span>
-        </div>
-        <h2>Hook-First Quick Facts Cheat Sheet</h2>
-        <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, and automated Colab rendering.</p>
-        <ul class="meta-list">
-          <li>~25&ndash;45s Runtime</li>
-          <li>Python / Colab v3.3</li>
-          <li>Interactive Checklist</li>
-        </ul>
-        <span class="cta">Open Quick Facts &rarr;</span>
-      </a>
+ <main>
+ <div class="grid">
+ <a class="card" href="./quick-facts.html">
+ <div class="card-top">
+ <span class="pill pill-shorts">9:16 Shorts</span>
+ <span class="version">v6.3 &bull; Colab v3.3</span>
+ </div>
+ <h2>Hook-First Quick Facts Cheat Sheet</h2>
+ <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, and automated Colab rendering.</p>
+ <ul class="meta-list">
+ <li>~25&ndash;45s Runtime</li>
+ <li>Python / Colab v3.3</li>
+ <li>Interactive Checklist</li>
+ </ul>
+ <span class="cta">Open Quick Facts &rarr;</span>
+ </a>
 
-      <a class="card" href="./longform.html">
-        <div class="card-top">
-          <span class="pill pill-longform">16:9 Documentary</span>
-          <span class="version">v1.0 &bull; Colab v1.0</span>
-        </div>
-        <h2>Long-Form 16:9 Documentary Cheat Sheet</h2>
-        <p>Full-length widescreen documentary workflow with session tracking, prompts, visual batching, and Colab v1.0 assembly.</p>
-        <ul class="meta-list">
-          <li>16:9 Widescreen</li>
-          <li>Colab v1.0</li>
-          <li>Interactive Checklist</li>
-        </ul>
-        <span class="cta">Open Long-Form &rarr;</span>
-      </a>
-    </div>
+ <a class="card" href="./longform.html">
+ <div class="card-top">
+ <span class="pill pill-longform">16:9 Documentary</span>
+ <span class="version">v1.5 &bull; Colab v1.5</span>
+ </div>
+ <h2>Long-Form 16:9 Documentary Cheat Sheet</h2>
+ <p>Full-length widescreen documentary workflow with session tracking, prompts, visual batching, and Colab v1.5 Whisper-synced assembly.</p>
+ <ul class="meta-list">
+ <li>16:9 Widescreen</li>
+ <li>Colab v1.5 (Synced)</li>
+ <li>Interactive Checklist</li>
+ </ul>
+ <span class="cta">Open Long-Form &rarr;</span>
+ </a>
+ </div>
 
-    <div class="tip-box">
-      <strong>GitHub Pages Ready:</strong> Both cheat sheets keep all existing prompts, scripts, and browser progress intact. Bookmark this hub on desktop or add it to your iPhone Home Screen for one-tap access.
-    </div>
-  </main>
+ <div class="tip-box">
+ <strong>GitHub Pages Ready:</strong> Both cheat sheets keep all existing prompts, scripts, and browser progress intact. Bookmark this hub on desktop or add it to your iPhone Home Screen for one-tap access.
+ </div>
+ </main>
 
-  <footer>
-    Wonder &amp; More &bull; Production Workflow Portal
-  </footer>
+ <footer>
+ Wonder &amp; More &bull; Production Workflow Portal
+ </footer>
 </body>
 </html>
