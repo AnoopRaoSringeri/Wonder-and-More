@@ -43,7 +43,7 @@
  }
 
  .header-inner {
- max-width: 820px;
+ max-width: 840px;
  margin: 0 auto;
  }
 
@@ -76,11 +76,14 @@
  }
 
  main {
- max-width: 820px;
+ max-width: 840px;
  width: 100%;
  margin: 24px auto;
  padding: 0 16px;
  flex: 1;
+ display: flex;
+ flex-direction: column;
+ gap: 18px;
  }
 
  .grid {
@@ -204,19 +207,39 @@
  color: var(--navy-dark);
  }
 
- .tip-box {
- margin-top: 22px;
+ .guide-card {
  background: var(--card);
- border: 1px solid var(--border);
- border-left: 4px solid var(--gold);
- border-radius: 12px;
- padding: 14px 16px;
- font-size: 13px;
- color: var(--muted);
+ border: 1.5px solid var(--border);
+ border-left: 5px solid var(--gold);
+ border-radius: 14px;
+ padding: 18px 20px;
+ box-shadow: var(--shadow);
  }
 
- .tip-box strong {
+ .guide-card h3 {
+ margin: 0 0 10px;
+ font-size: 15.5px;
+ font-weight: 800;
  color: var(--navy);
+ }
+
+ .guide-steps {
+ margin: 0;
+ padding-left: 20px;
+ font-size: 13.5px;
+ color: var(--text);
+ }
+
+ .guide-steps li {
+ margin-bottom: 7px;
+ }
+
+ .guide-steps code {
+ background: #f1f4f9;
+ color: var(--navy);
+ padding: 1px 6px;
+ border-radius: 5px;
+ font-size: 12.5px;
  }
 
  footer {
@@ -232,7 +255,7 @@
  <div class="header-inner">
  <div class="brand-badge">Wonder &amp; More</div>
  <h1>Production Cheat Sheets Hub</h1>
- <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Select a workflow to launch</p>
+ <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Unified Shared Config &amp; Static Fredoka Bold (700)</p>
  </div>
  </header>
 
@@ -244,7 +267,7 @@
  <span class="version">v6.4 &bull; Colab v3.4</span>
  </div>
  <h2>Hook-First Quick Facts Cheat Sheet</h2>
- <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, Static Fredoka Bold captions, and Colab v3.4 rendering.</p>
+ <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, Static Fredoka Bold (700) captions, and Colab v3.4 rendering.</p>
  <ul class="meta-list">
  <li>~25&ndash;45s Runtime</li>
  <li>Colab v3.4 (Shared Config)</li>
@@ -259,7 +282,7 @@
  <span class="version">v1.7 &bull; Colab v1.7</span>
  </div>
  <h2>Long-Form 16:9 Documentary Cheat Sheet</h2>
- <p>Full-length widescreen documentary workflow with session tracking, prompts, visual batching, Static Fredoka Bold captions, and Colab v1.7 Whisper-synced assembly.</p>
+ <p>Full-length widescreen documentary workflow with session tracking, prompts, visual batching, Static Fredoka Bold (700) captions, and Colab v1.7 Whisper-synced assembly.</p>
  <ul class="meta-list">
  <li>16:9 Widescreen</li>
  <li>Colab v1.7 (Shared Config)</li>
@@ -269,9 +292,14 @@
  </a>
  </div>
 
- <div class="tip-box">
- <strong>Single-Source Shared Config:</strong> Both workflows share <code>wonder_more_config.json</code> (Static Fredoka Bold 700, brand colors, LUFS, BGM &amp; Whisper settings) and keep all browser progress intact.
- </div>
+ <section class="guide-card">
+ <h3>Single-Place Shared Configuration &amp; Quick Start</h3>
+ <ol class="guide-steps">
+ <li><strong>Unified Typography &amp; Palette:</strong> Both Colab v3.4 (Shorts) and Colab v1.7 (Long-Form) load <code>Wonder And More/wonder_more_config.json</code> and cache static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and thumbnails match identically.</li>
+ <li><strong>One-Off Colab Overrides:</strong> Open <strong>Cell 2</strong> in either Colab notebook to tweak font size, margins, colors, BGM/SFX volume, LUFS, or Whisper model for that single render (leave <code>SAVE_AS_SHARED_DEFAULT = False</code>).</li>
+ <li><strong>Update Both Pipelines Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of either Colab notebook (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future Shorts and Long-Form episodes at once.</li>
+ </ol>
+ </section>
  </main>
 
  <footer>
