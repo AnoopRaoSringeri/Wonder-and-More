@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Wonder &amp; More — Production Cheat Sheets Hub</title>
+<style>
+ :root {
+ --navy: #122857;
+ --navy-dark: #0b1938;
+ --navy-light: #1e3d7b;
+ --gold: #FFBC3D;
+ --gold-soft: #fff4d9;
+ --cream: #FDF3E7;
+ --bg: #f6f3ee;
+ --card: #ffffff;
+ --text: #1c2434;
+ --muted: #5a657a;
+ --border: #e2dcd0;
+ --radius: 16px;
+ --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
+ }
+
+ * { box-sizing: border-box; }
+
+ body {
+ margin: 0;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.5;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ header {
+ background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+ color: var(--cream);
+ padding: 28px 16px 24px;
+ box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
+ }
+
+ .header-inner {
+ max-width: 840px;
+ margin: 0 auto;
+ }
+
+ .brand-badge {
+ display: inline-block;
+ background: var(--gold);
+ color: var(--navy-dark);
+ font-weight: 800;
+ font-size: 11px;
+ letter-spacing: 0.7px;
+ text-transform: uppercase;
+ padding: 3px 10px;
+ border-radius: 999px;
+ margin-bottom: 8px;
+ }
+
+ h1 {
+ margin: 0;
+ font-size: 24px;
+ font-weight: 800;
+ color: #fff;
+ line-height: 1.25;
+ }
+
+ .tagline {
+ margin: 6px 0 0;
+ font-size: 13.5px;
+ color: rgba(253, 243, 231, 0.82);
+ font-weight: 500;
+ }
+
+ main {
+ max-width: 840px;
+ width: 100%;
+ margin: 24px auto;
+ padding: 0 16px;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ gap: 18px;
+ }
+
+ .grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 18px;
+ }
+
+ @media (max-width: 640px) {
+ .grid {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ .card {
+ display: flex;
+ flex-direction: column;
+ background: var(--card);
+ border: 1.5px solid var(--border);
+ border-radius: var(--radius);
+ padding: 22px 20px;
+ text-decoration: none;
+ color: inherit;
+ box-shadow: var(--shadow);
+ transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+ }
+
+ .card:hover, .card:focus-visible {
+ transform: translateY(-3px);
+ border-color: var(--gold);
+ box-shadow: 0 8px 24px rgba(18, 40, 87, 0.14);
+ outline: none;
+ }
+
+ .card-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ margin-bottom: 12px;
+ }
+
+ .pill {
+ display: inline-block;
+ font-size: 11px;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ padding: 3px 9px;
+ border-radius: 999px;
+ }
+
+ .pill-shorts {
+ background: var(--gold-soft);
+ color: var(--navy-dark);
+ border: 1px solid #f0c96a;
+ }
+
+ .pill-longform {
+ background: #e9effb;
+ color: var(--navy);
+ border: 1px solid #c6d6f5;
+ }
+
+ .version {
+ font-size: 11.5px;
+ font-weight: 700;
+ color: var(--muted);
+ }
+
+ .card h2 {
+ margin: 0 0 8px;
+ font-size: 18px;
+ font-weight: 800;
+ color: var(--navy);
+ line-height: 1.3;
+ }
+
+ .card p {
+ margin: 0 0 16px;
+ font-size: 14px;
+ color: var(--muted);
+ flex: 1;
+ }
+
+ .meta-list {
+ list-style: none;
+ padding: 0;
+ margin: 0 0 18px;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+
+ .meta-list li {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text);
+ background: var(--bg);
+ padding: 4px 9px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ }
+
+ .cta {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ padding: 11px 14px;
+ border-radius: 10px;
+ background: var(--navy);
+ color: #fff;
+ font-size: 14px;
+ font-weight: 700;
+ transition: background 0.15s ease, color 0.15s ease;
+ }
+
+ .card:hover .cta {
+ background: var(--gold);
+ color: var(--navy-dark);
+ }
+
+ .guide-card {
+ background: var(--card);
+ border: 1.5px solid var(--border);
+ border-left: 5px solid var(--gold);
+ border-radius: 14px;
+ padding: 18px 20px;
+ box-shadow: var(--shadow);
+ }
+
+ .guide-card h3 {
+ margin: 0 0 10px;
+ font-size: 15.5px;
+ font-weight: 800;
+ color: var(--navy);
+ }
+
+ .guide-steps {
+ margin: 0;
+ padding-left: 20px;
+ font-size: 13.5px;
+ color: var(--text);
+ }
+
+ .guide-steps li {
+ margin-bottom: 7px;
+ }
+
+ .guide-steps code {
+ background: #f1f4f9;
+ color: var(--navy);
+ padding: 1px 6px;
+ border-radius: 5px;
+ font-size: 12.5px;
+ }
+
+ footer {
+ text-align: center;
+ padding: 18px 16px 28px;
+ font-size: 12px;
+ color: var(--muted);
+ }
+</style>
+</head>
+<body>
+ <header>
+ <div class="header-inner">
+ <div class="brand-badge">Wonder &amp; More</div>
+ <h1>Production Cheat Sheets Hub</h1>
+ <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Unified Shared Config &amp; Static Fredoka Bold (700)</p>
+ </div>
+ </header>
+
+ <main>
+ <div class="grid">
+ <a class="card" href="./quick-facts.html">
+ <div class="card-top">
+ <span class="pill pill-shorts">9:16 Shorts</span>
+ <span class="version">v6.4 &bull; Colab v3.4</span>
+ </div>
+ <h2>Hook-First Quick Facts Cheat Sheet</h2>
+ <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, Static Fredoka Bold (700) captions, and Colab v3.4 rendering.</p>
+ <ul class="meta-list">
+ <li>~25&ndash;45s Runtime</li>
+ <li>Colab v3.4 (Shared Config)</li>
+ <li>Interactive Checklist</li>
+ </ul>
+ <span class="cta">Open Quick Facts &rarr;</span>
+ </a>
+
+ <a class="card" href="./longform.html">
+ <div class="card-top">
+ <span class="pill pill-longform">16:9 Documentary</span>
+ <span class="version">v1.7 &bull; Colab v1.7</span>
+ </div>
+ <h2>Long-Form 16:9 Documentary Cheat Sheet</h2>
+ <p>Full-length widescreen documentary workflow with session tracking, prompts, visual batching, Static Fredoka Bold (700) captions, and Colab v1.7 Whisper-synced assembly.</p>
+ <ul class="meta-list">
+ <li>16:9 Widescreen</li>
+ <li>Colab v1.7 (Shared Config)</li>
+ <li>Interactive Checklist</li>
+ </ul>
+ <span class="cta">Open Long-Form &rarr;</span>
+ </a>
+ </div>
+
+ <section class="guide-card">
+ <h3>Single-Place Shared Configuration &amp; Quick Start</h3>
+ <ol class="guide-steps">
+ <li><strong>Unified Typography &amp; Palette:</strong> Both Colab v3.4 (Shorts) and Colab v1.7 (Long-Form) load <code>Wonder And More/wonder_more_config.json</code> and cache static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and thumbnails match identically.</li>
+ <li><strong>One-Off Colab Overrides:</strong> Open <strong>Cell 2</strong> in either Colab notebook to tweak font size, margins, colors, BGM/SFX volume, LUFS, or Whisper model for that single render (leave <code>SAVE_AS_SHARED_DEFAULT = False</code>).</li>
+ <li><strong>Update Both Pipelines Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of either Colab notebook (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future Shorts and Long-Form episodes at once.</li>
+ </ol>
+ </section>
+ </main>
+
+ <footer>
+ Wonder &amp; More &bull; Production Workflow Portal
+ </footer>
+</body>
+</html>
