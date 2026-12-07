@@ -199,6 +199,50 @@
  }
  .callout.amber { background: var(--amber-bg); border-left-color: var(--amber-border); }
  .callout strong { color: var(--navy); }
+
+ .steps-card {
+ background: #f8fafd;
+ border: 1.5px solid #d5e0f2;
+ border-radius: 11px;
+ padding: 12px 14px;
+ }
+ .steps-card h4 {
+ margin: 0 0 8px;
+ font-size: 12.5px;
+ font-weight: 800;
+ color: var(--navy);
+ text-transform: uppercase;
+ letter-spacing: 0.4px;
+ }
+ .steps-list {
+ margin: 0;
+ padding-left: 20px;
+ font-size: 13px;
+ color: var(--text);
+ }
+ .steps-list li { margin-bottom: 6px; }
+ .steps-list li:last-child { margin-bottom: 0; }
+ .steps-list code {
+ background: #e9eff9;
+ color: var(--navy-dark);
+ padding: 1px 5px;
+ border-radius: 4px;
+ font-size: 12px;
+ }
+ .tree-box {
+ margin: 8px 0 0;
+ padding: 10px 12px;
+ background: #0f2147;
+ color: #FDF3E7;
+ border-radius: 9px;
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ font-size: 11.5px;
+ line-height: 1.5;
+ white-space: pre;
+ overflow-x: auto;
+ }
+ .tree-box .hl { color: #FFBC3D; font-weight: 700; }
+
  .hook-check-line {
  background: var(--navy); color: var(--cream); border-left: 5px solid var(--gold);
  border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 600;
@@ -300,7 +344,7 @@
  </div>
  <nav class="nav-pills">
  <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">☑ Progress</a>
- <a class="nav-pill" href="#phase0">0. 16:9 Kit</a>
+ <a class="nav-pill" href="#phase0">0. Kit &amp; Config</a>
  <a class="nav-pill" href="#phase1">1. Audit &amp; Arc</a>
  <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
  <a class="nav-pill" href="#phase3">3. 16:9 Visuals</a>
@@ -412,7 +456,7 @@
  <summary>
  <div class="phase-title-wrap">
  <span class="phase-num">PHASE 0</span>
- <span class="ref-title">16:9 Long-Form Architecture &amp; Drive Pipeline Reference</span>
+ <span class="ref-title">16:9 Long-Form Architecture &amp; Shared Drive Config</span>
  </div>
  <span class="summary-right"><span class="phase-meta">Specs</span> <span class="chevron">▼</span></span>
  </summary>
@@ -428,6 +472,22 @@
  <tr><td><strong>Logging &amp; Maintenance</strong></td><td><code>logs/longform_production_log.csv</code></td><td>Auto-logs every render (duration, shots, size, status, YouTube URL) + missing-asset preflight audit.</td></tr>
  </tbody>
  </table>
+ </div>
+
+ <div class="steps-card">
+ <h4>Shared Drive Folder Architecture (Single-Place Config)</h4>
+ <pre class="tree-box">Wonder And More/
+├── <span class="hl">wonder_more_config.json</span>   &larr; Edit once here (or via Colab Cell 2) for BOTH Long-Form &amp; Shorts
+├── <span class="hl">wonder_more_shared.py</span>     &larr; Shared Static Fredoka Bold (700) font, captions &amp; Whisper engine
+├── References/
+│   ├── Figure_1A, Figure_1B, Figure_1C, Figure_2, Figure_3
+│   └── <span class="hl">Fredoka-Bold.ttf</span>      &larr; Auto-cached static 700-weight font (Chapter Cards + Captions)
+└── Wonder_And_More_LongForm_Assembler_v1/
+    ├── <span class="hl">assemble_longform.py</span>  &larr; v1.7 16:9 engine (1920&times;1080 @ 30fps)
+    ├── watermark_mask/       &larr; Shared OpenCV Telea Inpaint corner masks
+    ├── shared_audio/bgm/     &larr; Copyright-safe documentary BGM tracks
+    ├── logs/                 &larr; longform_production_log.csv &amp; longform_registry.json
+    └── episodes/&lt;LF_FOLDER&gt;/ &larr; episode_16x9.json + assets/ &rarr; *_16x9_FINAL.mp4, .srt, _CHAPTERS.txt</pre>
  </div>
  </div>
  </details>
@@ -614,8 +674,15 @@
  <a class="btn-colab" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">▶ Open Long-Form Colab v1.7</a>
  </div>
 
- <div class="callout amber">
- <strong>Preflight Tip:</strong> Before rendering an 8–10 min video, run <strong>Cell 3 → <code>AUDIT_MISSING_ASSETS</code></strong> in Colab to verify all 75–95 filenames in <code>assets/</code> and <code>narration</code> anchors in <code>episode_16x9.json</code> match cleanly.
+ <div class="steps-card">
+ <h4>Step-by-Step: How to Render &amp; Configure in Long-Form Colab v1.7</h4>
+ <ol class="steps-list">
+ <li><strong>Upload Assets &amp; JSON:</strong> Ensure your Riko chapter <code>.wav</code> files and all 75&ndash;95 16:9 visuals (plus any Hero <code>.mp4</code> clips) are inside <code>Wonder_And_More_LongForm_Assembler_v1/episodes/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
+ <li><strong>Preflight Audit (Cell 3):</strong> Open <strong>Long-Form Colab v1.7</strong>, run <strong>Cell 1</strong> (installs <code>faster-whisper</code> &amp; <code>fonttools</code>), then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> to verify zero missing files before rendering.</li>
+ <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>. Set <code>BURN_CAPTIONS = True</code> if you want Static <strong>Fredoka Bold (700)</strong> captions burned into the MP4 (matching Shorts), or leave <code>False</code> for clean video + YouTube <code>.srt</code> soft captions.</li>
+ <li><strong>Customize Shared Defaults (Optional):</strong> Expand <em>Shared Typography, Captions &amp; Audio Overrides</em> in Cell 2 to adjust <code>FONT_SIZE</code> (default <code>56</code>), <code>MARGIN_V</code> (<code>75</code>), <code>MAX_WORDS</code> (<code>4</code>), brand colors, <code>BGM_VOLUME</code> (<code>0.12</code>), <code>TARGET_LUFS</code> (<code>-16.0</code>), or <code>WHISPER_MODEL</code> (<code>base</code>). Check <code>SAVE_AS_SHARED_DEFAULT = True</code> only if you want to persist changes into <code>wonder_more_config.json</code>.</li>
+ <li><strong>Collect Outputs:</strong> Colab exports <code>&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>&lt;LF_ID&gt;_SUBTITLES.srt</code>, and <code>&lt;LF_ID&gt;_CHAPTERS.txt</code> directly into your Drive episode folder and logs the render in <code>logs/</code>.</li>
+ </ol>
  </div>
 
  <div class="prompt-box highlight-new" id="box_p4a">

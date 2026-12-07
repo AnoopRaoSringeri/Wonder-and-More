@@ -436,6 +436,49 @@
  }
  .callout strong { color: var(--navy); }
 
+ .steps-card {
+ background: #f8fafd;
+ border: 1.5px solid #d5e0f2;
+ border-radius: 11px;
+ padding: 12px 14px;
+ }
+ .steps-card h4 {
+ margin: 0 0 8px;
+ font-size: 12.5px;
+ font-weight: 800;
+ color: var(--navy);
+ text-transform: uppercase;
+ letter-spacing: 0.4px;
+ }
+ .steps-list {
+ margin: 0;
+ padding-left: 20px;
+ font-size: 13px;
+ color: var(--text);
+ }
+ .steps-list li { margin-bottom: 6px; }
+ .steps-list li:last-child { margin-bottom: 0; }
+ .steps-list code {
+ background: #e9eff9;
+ color: var(--navy-dark);
+ padding: 1px 5px;
+ border-radius: 4px;
+ font-size: 12px;
+ }
+ .tree-box {
+ margin: 8px 0 0;
+ padding: 10px 12px;
+ background: #0f2147;
+ color: #FDF3E7;
+ border-radius: 9px;
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ font-size: 11.5px;
+ line-height: 1.5;
+ white-space: pre;
+ overflow-x: auto;
+ }
+ .tree-box .hl { color: #FFBC3D; font-weight: 700; }
+
  .hook-check-line {
  background: var(--navy);
  color: var(--cream);
@@ -849,7 +892,7 @@
 
  <nav class="nav-pills">
  <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">☑ Progress</a>
- <a class="nav-pill" href="#phase0">0. Kit</a>
+ <a class="nav-pill" href="#phase0">0. Kit &amp; Config</a>
  <a class="nav-pill" href="#phase1">1. Audit</a>
  <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
  <a class="nav-pill" href="#phase3">3. Visuals</a>
@@ -955,7 +998,7 @@
  <summary>
  <div class="phase-title-wrap">
  <span class="phase-num">PHASE 0</span>
- <span class="ref-title">Asset Attachment &amp; Drive Pipeline Reference (One-Time Kit)</span>
+ <span class="ref-title">Asset Attachment, Shared Config &amp; Drive Architecture</span>
  </div>
  <span class="summary-right"><span class="phase-meta">Reference</span> <span class="chevron">▼</span></span>
  </summary>
@@ -992,6 +1035,21 @@
  </tr>
  </tbody>
  </table>
+ </div>
+
+ <div class="steps-card">
+ <h4>Shared Drive Folder Architecture (Single-Place Config)</h4>
+ <pre class="tree-box">Wonder And More/
+├── <span class="hl">wonder_more_config.json</span>   &larr; Edit once here (or via Colab Cell 2) for BOTH Shorts &amp; Long-Form
+├── <span class="hl">wonder_more_shared.py</span>     &larr; Shared Static Fredoka Bold (700) font, captions &amp; Whisper engine
+├── References/
+│   ├── Figure_1A_Wonder_Master_Sheet.png, Figure_1B_Wonder_Face_CloseUp.png, Figure_1C, Figure_2, Figure_3
+│   └── <span class="hl">Fredoka-Bold.ttf</span>      &larr; Auto-cached static 700-weight font for FFmpeg libass
+└── Wonder_And_More_AutoAssembler_v1/
+    ├── <span class="hl">assemble_short.py</span>     &larr; v3.4 Shorts engine (1080&times;1920 @ 30fps)
+    ├── watermark_mask/       &larr; Shared OpenCV Telea Inpaint corner masks
+    ├── shared_audio/         &larr; Optional bgm/ &amp; sfx/ tracks
+    └── episodes/&lt;QF_FOLDER&gt;/ &larr; episode.json + assets/ (Riko .wav + Flow visuals) &rarr; *_FINAL.mp4</pre>
  </div>
  </div>
  </details>
@@ -1298,8 +1356,15 @@
  <a class="btn-colab" href="https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414" target="_blank" rel="noopener">▶ Open Colab v3.4</a>
  </div>
 
- <div class="callout amber">
- <strong>Zero-Typing iPhone Render:</strong> Gemini auto-creates <code>episodes/&lt;EPISODE_FOLDER&gt;/assets/</code> in <strong>Prompt 2A</strong>, auto-renames &amp; uploads your raw Riko <code>.wav</code> in <strong>Prompt 3A</strong>, and uploads <code>episode.json</code> in <strong>Prompt 4A</strong>—just drop your Flow visuals into <code>assets/</code>, open <strong>Colab v3.4</strong>, leave <code>EPISODE_FOLDER</code> on <code>AUTO_LATEST</code>, and tap Play!
+ <div class="steps-card">
+ <h4>Step-by-Step: How to Render &amp; Configure in Colab v3.4</h4>
+ <ol class="steps-list">
+ <li><strong>Prepare Episode Assets:</strong> Run <strong>Prompt 2A</strong> (creates Drive folder), attach raw Riko <code>.wav</code> in <strong>Prompt 3A</strong> (auto-uploads to <code>assets/</code>), upload your 6&ndash;10 Google Flow visuals into <code>episodes/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> (auto-saves <code>episode.json</code>).</li>
+ <li><strong>Launch Colab v3.4:</strong> Tap <strong>Open Colab v3.4</strong> above (on iPhone Safari, tap <em>Runtime &rarr; Run all</em> or tap Play on Cell 1 &rarr; Cell 2). Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code> to automatically pick your newest episode.</li>
+ <li><strong>Verify Default Switches (Cell 2):</strong> Keep <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, and <code>SYNC_SHOT_CUTS = True</code> checked. Static <strong>Fredoka Bold (700)</strong> is applied automatically.</li>
+ <li><strong>Customize Settings (Optional):</strong> Expand <em>Shared Typography, Captions &amp; Audio Overrides</em> in Cell 2 to adjust <code>FONT_SIZE</code> (default <code>64</code>), <code>MARGIN_V</code> (<code>470</code>), <code>MAX_WORDS</code> (<code>4</code>), colors, <code>BGM_VOLUME</code> (<code>0.12</code>), <code>SFX_VOLUME</code> (<code>0.25</code>), or <code>TARGET_LUFS</code> (<code>-16.0</code>). Check <code>SAVE_AS_SHARED_DEFAULT = True</code> only if you want to save those new defaults permanently into <code>wonder_more_config.json</code>.</li>
+ <li><strong>Save to iPhone Photos:</strong> Once <code>[DONE] Exported</code> prints (~1&ndash;2 mins), open the Google Drive app &rarr; <code>episodes/&lt;FOLDER&gt;/&lt;QF_ID&gt;_FINAL.mp4</code> &rarr; <strong>Send a copy &rarr; Save Video</strong>.</li>
+ </ol>
  </div>
 
  <!-- PROMPT 4A: Generate episode.json -->
