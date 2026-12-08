@@ -616,7 +616,7 @@
         <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
       </div>
       <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Verify that all HTML portals, Colab notebooks, Python scripts, skills, SOP docs, Drive paths, and Notebook tracker sources agree on current versions and URLs before deploying or starting a new batch.
+        Verify that all HTML portals, Colab notebooks, Python scripts, skills, SOP docs, Drive paths, centralized main <code>Archive/</code> rules, and Notebook tracker sources agree on current versions and URLs before deploying or starting a new batch.
       </p>
 
       <div class="audit-table-wrap">
@@ -640,9 +640,9 @@
               <td>Duplicated rendering logic, renamed functions/arguments, or drift in shared config keys</td>
             </tr>
             <tr>
-              <td><strong>Drive Paths &amp; Output Trees</strong><br><code>Short_funnels/&lt;LF_ID&gt;/</code>, <code>episodes/&lt;FOLDER&gt;/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
-              <td>Funnel suggestions saved to <code>Short_funnels/&lt;LF_ID&gt;/&lt;LF_ID&gt;_Funnel_Suggestions.md</code>; funnel folders under <code>Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/</code></td>
-              <td>Stale folder names, duplicate <code>_OLD.html</code> files left in live folders, or missing output subfolders</td>
+              <td><strong>Drive Paths, Archive Rule &amp; Output Trees</strong><br><code>Archive/&lt;Subfolder&gt;/</code>, <code>Short_funnels/&lt;LF_ID&gt;/</code>, <code>episodes/&lt;FOLDER&gt;/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
+              <td>Archived files live only inside subfolders of the main <code>Archive/</code> folder (never per-directory <code>Archive/</code>); funnel suggestions in <code>Short_funnels/&lt;LF_ID&gt;/&lt;LF_ID&gt;_Funnel_Suggestions.md</code></td>
+              <td>Extra <code>Archive/</code> folders inside subdirectories, stale folder names, duplicate <code>_OLD.html</code> files in active folders, or missing subfolders</td>
             </tr>
             <tr>
               <td><strong>Skills, SOPs &amp; Notebook</strong><br>Production &amp; Topic Audit skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, Master Guide, Wonder And More Notebook</td>
@@ -663,7 +663,7 @@
             <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Version Badges:</strong> Checked <code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> for matching version numbers and zero stale version tags.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the latest notebooks.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts &amp; Shared Config:</strong> Confirmed <code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, and <code>assemble_short.py</code> imports, function names, and config keys match.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Drive Paths &amp; Repo Cleanliness:</strong> Verified <code>Short_funnels/&lt;LF_ID&gt;/</code> paths, output folders, and no stray duplicate files in <code>Wonder_And_More_GitHub_Pages_Repo</code>.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of main <code>Archive/</code> (no per-directory <code>Archive/</code> folders), <code>Short_funnels/&lt;LF_ID&gt;/</code> paths exist, and active folders have no stray duplicates.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Skills &amp; Reference Docs:</strong> Checked production/topic skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and Master Guide against current paths and rules.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Notebook Tracker Sync:</strong> Confirmed recent episodes, funnel suggestions, and published URLs are logged in the <strong>Wonder And More</strong> Notebook.</span></label>
           </div>
@@ -676,15 +676,15 @@
 
         <div class="sub-panel">
           <h4><span>Copy-Paste Full Project Sync Audit Prompt</span></h4>
-          <p>Paste this prompt with your project files or <strong>Wonder And More</strong> Notebook to audit cross-file consistency across scripts, cheat sheets, skills, Drive paths, and tracker entries.</p>
+          <p>Paste this prompt with your project files or <strong>Wonder And More</strong> Notebook to audit cross-file consistency across scripts, cheat sheets, skills, Drive paths, archive rules, and tracker entries.</p>
           <div class="prompt-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code id="auditPromptCode">AUDIT ALL PROJECT REFERENCES &amp; CROSS-FILE SYNC FOR WONDER &amp; MORE
 
-Check every file, script, cheat sheet, Colab link, skill, reference doc, Drive path, and Wonder And More Notebook source in scope for consistency and drift.
+Check every file, script, cheat sheet, Colab link, skill, reference doc, Drive path, archive rule, and Wonder And More Notebook source in scope for consistency and drift.
 
 Verify and report on:
 1. HTML Cheat Sheets (index.html, longform.html, shorts-funnel.html, quick-facts.html): version badges, titles, localStorage keys, and Colab URLs.
 2. Python Scripts &amp; Colab Runners (wonder_more_shared.py, assemble_longform.py, assemble_short.py, and active .ipynb notebooks): imports, function/parameter names, shared config usage, and path conventions.
-3. Drive &amp; Folder References: Short_funnels/&lt;LF_ID&gt;/, Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/, episodes/&lt;FOLDER&gt;/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
+3. Drive, Archive Rule &amp; Folder References: old files grouped in subfolders under main Archive/ only (no per-directory Archive/ folders), Short_funnels/&lt;LF_ID&gt;/, Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/, episodes/&lt;FOLDER&gt;/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
 4. Skills, Handover &amp; SOP Docs: SKILL.md files, README.md, AI_AGENT_HANDOVER.md, Master Guide, and cheat sheet instructions.
 5. Wonder And More Notebook Tracker: confirm recent episodes, funnel suggestions, and published URLs are logged with matching IDs and versions.
 
