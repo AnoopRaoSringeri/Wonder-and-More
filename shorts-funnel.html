@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.4 • Colab v1.4)</title>
+<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v2.0 • Colab v2.0)</title>
 <style>
   :root {
     --navy: #122857;
@@ -291,7 +291,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.4 &bull; Colab v1.4</span>
+        <span class="brand-badge">Wonder &amp; More &bull; Funnel v2.0 &bull; Colab v2.0</span>
         <h1>Long-Form to Shorts Funnel Cheat Sheet (35&ndash;45s)</h1>
       </div>
       <div class="header-actions">
@@ -309,7 +309,7 @@
       <a class="nav-pill" href="#phase0">0. Folder Tree</a>
       <a class="nav-pill" href="#phase1">1. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase2">2. 9:16 Visual Prompts</a>
-      <a class="nav-pill" href="#phase3">3. Colab v1.4 Render</a>
+      <a class="nav-pill" href="#phase3">3. Colab v2.0 Render</a>
       <a class="nav-pill" href="#phase4">4. SEO &amp; Log</a>
     </nav>
   </div>
@@ -345,7 +345,7 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles from the Long-Form video (90&ndash;105 words each, 0:00&ndash;0:03 Cold Hook + Funnel Closer).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Generated both ~40s <strong>Riko</strong> audio clips in Google AI Studio (<code>gemini-3.8-flash-tts</code>, Temp 0.3, locked Style Prompt).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Ran Colab v1.4 Cell 2 to auto-create <code>Short_funnels/&lt;LF_ID&gt;/&lt;SF_FOLDER&gt;/assets/</code> and copy matching Riko WAVs.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) and ran Colab v2.0 Cell 2.</span></label>
         </div>
       </details>
 
@@ -353,15 +353,15 @@
         <summary><span>Phase 2 &amp; 3 &mdash; New 9:16 Visuals &amp; Shared Auto-Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated fresh <code>9:16</code> vertical stills in Google Flow (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's dedicated <code>Short_funnels/&lt;LF_ID&gt;/&lt;SF_FOLDER&gt;/assets/</code> folder.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v1.4 Cell 3 (reuses <code>assemble_short.py</code> directly with zero duplicated caption/audio/watermark logic).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/assets/</code> folder.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v2.0 Cell 3 (inherits <code>wonder_more_shared.py</code> + <code>wonder_more_config.json</code> &amp; calls <code>assemble_short.py</code> directly).</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g3" open>
         <summary><span>Phase 4 &mdash; YouTube Studio Upload, Related Video &amp; Log</span><span class="grp-count" id="cnt_g3">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Logged both published Funnel Shorts in the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
@@ -371,8 +371,8 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab v1.4</strong> (<code>Wonder_And_More_Shorts_Funnel_Colab_v1_4.ipynb</code>) in Drive.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>wonder_more_shared.py</code>, <code>assemble_short.py</code> &amp; <code>Fredoka-Bold.ttf</code> exist in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab v2.0</strong> (<code>Wonder_And_More_Shorts_Funnel_Colab_v2_0.ipynb</code>) in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>wonder_more_shared.py</code>, <code>wonder_more_config.json</code>, <code>assemble_short.py</code> &amp; <code>Fredoka-Bold.ttf</code> exist in Drive.</span></label>
         </div>
       </details>
     </div>
@@ -383,26 +383,30 @@
     <summary>
       <div class="phase-title-wrap">
         <span class="phase-num">PHASE 0</span>
-        <span class="ref-title">Dedicated Short_funnels/ Path &amp; Separate Per-Funnel Folders</span>
+        <span class="ref-title">Nested Long-Form Funnel_Shorts/ Path &amp; Shared Base Config</span>
       </div>
-      <span class="summary-right"><span class="phase-meta">Auto-Created</span> <span class="chevron">&#9660;</span></span>
+      <span class="summary-right"><span class="phase-meta">Auto-Discovered</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="ref-body">
       <div class="steps-card">
-        <h4>Per-Funnel Folder Layout (Mirrors Quick Facts &amp; Auto-Setup in Colab v1.4)</h4>
+        <h4>Nested Episode Folder Layout (Matches Quick Facts &amp; Auto-Scanned in Colab v2.0)</h4>
         <pre class="tree-box">Wonder And More/
-├── wonder_more_shared.py &larr; Shared config, Whisper spelling, Fredoka &amp; watermark helpers
+├── wonder_more_shared.py &larr; Base shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
+├── wonder_more_config.json &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
 ├── Wonder_And_More_AutoAssembler_v1/assemble_short.py &larr; Reused directly (zero duplicated logic)
-└── <span class="hl">Short_funnels/</span>
-    └── <span class="hl">&lt;LF_ID&gt;/</span>                         # e.g., Short_funnels/LF01/
-        ├── <span class="hl">&lt;LF_ID&gt;_SF01_&lt;Slug&gt;/</span>     # Separate folder for Funnel #1
-        │   ├── assets/              # &lt;LF_ID&gt;_SF01_Riko.wav + dedicated 9:16 PNGs
-        │   ├── prompts/             # Saved 9:16 Flow prompt for SF01
-        │   └── episode.json         # Auto-generated config for assemble_short.py
-        └── <span class="hl">&lt;LF_ID&gt;_SF02_&lt;Slug&gt;/</span>     # Separate folder for Funnel #2
-            ├── assets/              # &lt;LF_ID&gt;_SF02_Riko.wav + dedicated 9:16 PNGs
-            ├── prompts/             # Saved 9:16 Flow prompt for SF02
-            └── episode.json         # Auto-generated config for assemble_short.py</pre>
+└── Wonder_And_More_LongForm_Assembler_v1/episodes/
+    └── <span class="hl">&lt;LF_FOLDER&gt;/</span> # e.g., LF01_Plant_Heists_Built_Empires/
+        └── <span class="hl">Funnel_Shorts/</span>
+            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
+            │   ├── assets/ # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+            │   ├── prompts/ # Saved 9:16 Flow prompt for FN01
+            │   ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4
+            │   └── episode.json # Auto-generated config inheriting wonder_more_shared.py
+            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
+                ├── assets/ # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                ├── prompts/ # Saved 9:16 Flow prompt for FN02
+                ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4
+                └── episode.json # Auto-generated config inheriting wonder_more_shared.py</pre>
       </div>
     </div>
   </details>
@@ -439,7 +443,7 @@
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p2a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Dedicated 9:16 Google Flow Prompts + Colab v1.4 Config</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Dedicated 9:16 Google Flow Prompts + Colab v2.0 Setup</div>
           <span class="prompt-where">Paste in Gemini</span>
         </div>
         <div class="inputs-panel">
@@ -448,8 +452,8 @@
             <div class="field-group"><label for="p2a_folder">Source LF Folder <span class="sync-badge">Synced</span></label><input type="text" id="p2a_folder" data-sync="folder" placeholder="LF01_Plant_Heists_Built_Empires"></div>
           </div>
           <div class="field-group">
-            <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (SF01 &amp; SF02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
-            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt and separate Short_funnels/<LF_ID>/<SF_FOLDER>/ folder..."></textarea>
+            <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (FN01 &amp; FN02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
+            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt inside episodes/<LF_FOLDER>/Funnel_Shorts/<LF_ID>_FN0X/assets/..."></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -460,27 +464,27 @@
     </div>
   </section>
 
-  <!-- PHASE 3: COLAB v1.4 AUTO-SETUP & SHARED RENDERER -->
+  <!-- PHASE 3: COLAB v2.0 AUTO-SETUP & SHARED RENDERER -->
   <section class="phase-card" id="phase3">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v1.4 (Auto-Folders + Zero Duplicated Logic)</h2></div>
-      <span class="phase-meta">Reuses assemble_short.py</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v2.0 (Nested LF Path + Base Shared Config)</h2></div>
+      <span class="phase-meta">Inherits wonder_more_shared.py</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Shorts-Funnel Colab v1.4</strong>
-          Auto-creates <code>Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/assets/</code> &amp; <code>prompts/</code>, copies matching Riko audio, and calls <code>assemble_short.assemble_episode()</code> directly—reusing your existing caption, Whisper, watermark, and audio mix pipeline with zero duplicated code.
+          <strong>&#128640; Shorts-Funnel Colab v2.0</strong>
+          Resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code> inside the parent Long-Form episode folder, inherits fonts, captions, safe zones, and LUFS from <code>wonder_more_shared.py</code> / <code>wonder_more_config.json</code>, and calls <code>assemble_short.assemble_episode()</code> directly with zero duplicated code.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1llMWRNQcWkd2vfBe8GLdfmeH4dUOV2s2?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v1.4</a>
+        <a class="btn-colab" href="https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v2.0</a>
       </div>
 
       <div class="steps-card">
         <h4>Automated 3-Step Run</h4>
         <ol class="steps-list">
-          <li><strong>Run Cell 1 &amp; Cell 2:</strong> Auto-creates <code>Short_funnels/&lt;LF_ID&gt;/&lt;SF01_FOLDER&gt;/</code> and <code>Short_funnels/&lt;LF_ID&gt;/&lt;SF02_FOLDER&gt;/</code>, saves each funnel's 9:16 Flow prompt under <code>prompts/</code>, and auto-copies matching Riko WAVs.</li>
+          <li><strong>Run Cell 1 &amp; Cell 2:</strong> Loads base shared config (<code>wonder_more_shared.py</code> + <code>wonder_more_config.json</code>), resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, scaffolds <code>&lt;LF_ID&gt;_FN01/</code> &amp; <code>&lt;LF_ID&gt;_FN02/</code> (<code>assets/</code>, <code>prompts/</code>, <code>05_Final/</code>), and locates matching Riko WAVs.</li>
           <li><strong>Generate 9:16 Stills in Google Flow:</strong> Paste each funnel's 9:16 prompt (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear) and drop the PNGs into that funnel's <code>assets/</code> folder.</li>
-          <li><strong>Run Cell 3:</strong> Auto-builds <code>episode.json</code> and runs <code>assemble_short.assemble_episode()</code> directly.</li>
+          <li><strong>Run Cell 3:</strong> Auto-builds <code>episode.json</code> from shared defaults (with optional per-funnel overrides) and runs <code>assemble_short.assemble_episode()</code> directly into <code>05_Final/</code>.</li>
         </ol>
       </div>
     </div>
@@ -533,7 +537,7 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_shorts_funnel_v1_4_state';
+const STORAGE_KEY = 'wm_shorts_funnel_v2_0_state';
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
@@ -552,7 +556,7 @@ let state = {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wm_shorts_funnel_v1_3_state') || localStorage.getItem('wm_shorts_funnel_v1_2_state');
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wm_shorts_funnel_v1_4_state') || localStorage.getItem('wm_shorts_funnel_v1_3_state') || localStorage.getItem('wm_shorts_funnel_v1_2_state');
     if (raw) {
       const saved = JSON.parse(raw);
       state.sync = { ...state.sync, ...(saved.sync || {}) };
@@ -580,31 +584,34 @@ function openChecklistHub() {
 function buildPrompt(id) {
   const s = state.sync, f = state.fields;
   const lf = fmtVal(s.lf_id, 'LF01');
+  const folder = fmtVal(s.folder, 'LF01_Plant_Heists_Built_Empires');
   const lfUrl = fmtVal(s.lf_url, '[PASTE LIVE LONG-FORM URL]', true);
 
   if (id === 'p2a') {
     const angles = fmtVal(f.p2a_angles, '[PASTE 2 FUNNEL SCRIPTS / ANGLES ABOVE]', true);
     return {
-      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v1.4 CELL 2 CONFIG
+      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v2.0 CONFIG
 
 Source Long-Form ID: ${lf.raw}
-Target Base Path: Short_funnels/${lf.raw}/<FUNNEL_FOLDER>/assets/
+Source Long-Form Folder: ${folder.raw}
+Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.raw}/Funnel_Shorts/${lf.raw}_FN0X/assets/
 Funnel Scripts & Angles:
 ${angles.raw}
 
 DELIVERABLES REQUIRED:
-1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (SF01, SF02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Copy-paste Python Cell 2 block for Shorts-Funnel Colab v1.4 defining LF_ID and FUNNELS (each with its own folder_name, output_name, audio, highlight_words, and shots list) so Cell 2 auto-creates each funnel's folder and Cell 3 calls assemble_short.py directly with zero duplicated logic.`,
-      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v1.4 CELL 2 CONFIG
+1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
+2. Copy-paste Python override / shot-list block for Shorts-Funnel Colab v2.0 (inheriting base shared typography/captions/audio defaults from wonder_more_shared.py & wonder_more_config.json) so Cell 2 scaffolds each funnel inside episodes/${folder.raw}/Funnel_Shorts/ and Cell 3 calls assemble_short.py directly.`,
+      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v2.0 CONFIG
 
 Source Long-Form ID: ${lf.html}
-Target Base Path: Short_funnels/${lf.html}/&lt;FUNNEL_FOLDER&gt;/assets/
+Source Long-Form Folder: ${folder.html}
+Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.html}/Funnel_Shorts/${lf.html}_FN0X/assets/
 Funnel Scripts &amp; Angles:
 ${angles.html}
 
 DELIVERABLES REQUIRED:
-1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (SF01, SF02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Copy-paste Python Cell 2 block for Shorts-Funnel Colab v1.4 defining LF_ID and FUNNELS (each with its own folder_name, output_name, audio, highlight_words, and shots list) so Cell 2 auto-creates each funnel's folder and Cell 3 calls assemble_short.py directly with zero duplicated logic.`
+1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
+2. Copy-paste Python override / shot-list block for Shorts-Funnel Colab v2.0 (inheriting base shared typography/captions/audio defaults from wonder_more_shared.py &amp; wonder_more_config.json) so Cell 2 scaffolds each funnel inside episodes/${folder.html}/Funnel_Shorts/ and Cell 3 calls assemble_short.py directly.`
     };
   }
 
@@ -612,22 +619,22 @@ DELIVERABLES REQUIRED:
 
   if (id === 'p3a') {
     return {
-      raw: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (SF01 & SF02)
+      raw: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 & FN02)
 
 Source Long-Form ID: ${lf.raw}
 Target Related Video URL: ${lfUrl.raw}
 
-For BOTH Funnel Shorts (${lf.raw}_SF01 and ${lf.raw}_SF02), provide:
+For BOTH Funnel Shorts (${lf.raw}_FN01 and ${lf.raw}_FN02), provide:
 1. 5 standalone curiosity-gap Shorts titles (under 60 chars, no "Part 1" clutter) + #1 Pick.
 2. 2-3 line Shorts description pointing to the full documentary (${lfUrl.raw}) + 3-5 hashtags incl. #WonderAndMore.
 3. 1 engaging Pinned Comment per Short that invites debate and nudges viewers to watch the full documentary.
 4. Confirm Studio settings: Category = Education (sub-fields None) | Made for Kids = No | Related Video = ${lf.raw}.`,
-      html: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (SF01 &amp; SF02)
+      html: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 &amp; FN02)
 
 Source Long-Form ID: ${lf.html}
 Target Related Video URL: ${lfUrl.html}
 
-For BOTH Funnel Shorts (${lf.html}_SF01 and ${lf.html}_SF02), provide:
+For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
 1. 5 standalone curiosity-gap Shorts titles (under 60 chars, no "Part 1" clutter) + #1 Pick.
 2. 2-3 line Shorts description pointing to the full documentary (${lfUrl.html}) + 3-5 hashtags incl. #WonderAndMore.
 3. 1 engaging Pinned Comment per Short that invites debate and nudges viewers to watch the full documentary.
@@ -636,23 +643,23 @@ For BOTH Funnel Shorts (${lf.html}_SF01 and ${lf.html}_SF02), provide:
   }
 
   if (id === 'p4') {
-    const u1 = fmtVal(f.p4_sf1_url, '[PASTE SF01 LIVE SHORTS URL]', true);
-    const u2 = fmtVal(f.p4_sf2_url, '[PASTE SF02 LIVE SHORTS URL]', true);
+    const u1 = fmtVal(f.p4_sf1_url, '[PASTE FN01 LIVE SHORTS URL]', true);
+    const u2 = fmtVal(f.p4_sf2_url, '[PASTE FN02 LIVE SHORTS URL]', true);
     return {
       raw: `UPDATE TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.raw}
 
 Please log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
-- ${lf.raw}_SF01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
-- ${lf.raw}_SF02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
-- Renderer: Shorts-Funnel Colab v1.4 (Dedicated 9:16 Stills + Short_funnels/${lf.raw}/ + assemble_short.py)
+- ${lf.raw}_FN01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
+- ${lf.raw}_FN02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
+- Renderer: Shorts-Funnel Colab v2.0 (Shared Base Config + episodes/${folder.raw}/Funnel_Shorts/ + assemble_short.py)
 
 Confirm once permanently saved to the Notebook.`,
       html: `UPDATE TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
 
 Please log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
-- ${lf.html}_SF01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
-- ${lf.html}_SF02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
-- Renderer: Shorts-Funnel Colab v1.4 (Dedicated 9:16 Stills + Short_funnels/${lf.html}/ + assemble_short.py)
+- ${lf.html}_FN01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
+- ${lf.html}_FN02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
+- Renderer: Shorts-Funnel Colab v2.0 (Shared Base Config + episodes/${folder.html}/Funnel_Shorts/ + assemble_short.py)
 
 Confirm once permanently saved to the Notebook.`
     };

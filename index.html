@@ -583,14 +583,14 @@
       <a class="card" href="./shorts-funnel.html">
         <div class="card-top">
           <span class="pill pill-funnel">16:9 &rarr; 9:16 Funnel</span>
-          <span class="version">v1.4 &bull; Colab v1.4</span>
+          <span class="version">v2.0 &bull; Colab v2.0</span>
         </div>
         <h2>LF-to-Shorts Funnel Cheat Sheet</h2>
-        <p>Repurpose existing 16:9 Long-Form stills into 35&ndash;45s vertical Shorts with dedicated 9:16 prompts, per-funnel folders under <code>Short_funnels/&lt;LF_ID&gt;/</code>, direct <code>assemble_short.py</code> reuse, and a vector CTA pill.</p>
+        <p>Build 35&ndash;45s vertical Funnel Shorts inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, inheriting shared typography, captions, and audio rules from <code>wonder_more_shared.py</code> with direct <code>assemble_short.py</code> reuse.</p>
         <ul class="meta-list">
           <li>35&ndash;45s Funnel Cut</li>
-          <li>Short_funnels/&lt;LF_ID&gt;/</li>
-          <li>Colab v1.4 (Shared Engine)</li>
+          <li>episodes/&lt;LF&gt;/Funnel_Shorts/</li>
+          <li>Colab v2.0 (Shared Engine)</li>
         </ul>
         <span class="cta">Open Shorts Funnel &rarr;</span>
       </a>
@@ -599,12 +599,12 @@
     <section class="guide-card">
       <h3>Single-Place Shared Configuration &amp; Direct Colab Launchers</h3>
       <ol class="guide-steps">
-        <li><strong>Unified Typography &amp; Palette:</strong> Colab v3.8 (Quick Facts), Colab v1.10 (Long-Form), and Shorts-Funnel Colab v1.4 all use <code>wonder_more_shared.py</code> and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and funnel badges match identically.</li>
+        <li><strong>Unified Typography &amp; Palette:</strong> Colab v3.8 (Quick Facts), Colab v1.10 (Long-Form), and Shorts-Funnel Colab v2.0 all use <code>wonder_more_shared.py</code>, <code>wonder_more_config.json</code>, and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and funnel badges match identically.</li>
         <li><strong>One-Off Colab Overrides:</strong> Open <strong>Cell 2</strong> in any Colab notebook to tweak font size, margins, colors, BGM/SFX volume, LUFS, or Whisper model for that single render.</li>
         <li><strong>Update Pipelines Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of Colab v3.8 / v1.10 (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future videos at once.</li>
       </ol>
       <div class="quick-links">
-        <a class="ql-btn gold" href="https://colab.research.google.com/drive/1llMWRNQcWkd2vfBe8GLdfmeH4dUOV2s2?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Launch Shorts-Funnel Colab v1.4</a>
+        <a class="ql-btn gold" href="https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Launch Shorts-Funnel Colab v2.0</a>
         <a class="ql-btn" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab v1.10</a>
         <a class="ql-btn" href="https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Quick Facts Colab v3.8</a>
       </div>
@@ -631,17 +631,17 @@
           <tbody>
             <tr>
               <td><strong>Hub &amp; Cheat Sheets</strong><br><code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, <code>quick-facts.html</code></td>
-              <td>Hub links to Long-Form <code>v1.9 / Colab v1.10</code>, Shorts Funnel <code>v1.4 / Colab v1.4</code>, Quick Facts <code>v6.4 / Colab v3.8</code></td>
+              <td>Hub links to Long-Form <code>v1.9 / Colab v1.10</code>, Shorts Funnel <code>v2.0 / Colab v2.0</code>, Quick Facts <code>v6.4 / Colab v3.8</code></td>
               <td>Leftover older version labels or outdated Colab links in badges, buttons, or <code>localStorage</code> keys</td>
             </tr>
             <tr>
               <td><strong>Python Assemblers &amp; Shared Lib</strong><br><code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code></td>
-              <td>Shared config &amp; static <code>Fredoka-Bold.ttf</code> (700); Colab v1.4 imports <code>wonder_more_shared.py</code> and calls <code>assemble_short.assemble_episode()</code></td>
+              <td>Shared config &amp; static <code>Fredoka-Bold.ttf</code> (700); Colab v2.0 imports <code>wonder_more_shared.py</code> and calls <code>assemble_short.assemble_episode()</code></td>
               <td>Duplicated rendering logic, renamed functions/arguments, or drift in shared config keys</td>
             </tr>
             <tr>
-              <td><strong>Drive Paths, Archive Rule &amp; Output Trees</strong><br><code>Archive/&lt;Subfolder&gt;/</code>, <code>Short_funnels/&lt;LF_ID&gt;/</code>, <code>episodes/&lt;FOLDER&gt;/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
-              <td>Archived files live only inside subfolders of the main <code>Archive/</code> folder (never per-directory <code>Archive/</code>); funnel suggestions in <code>Short_funnels/&lt;LF_ID&gt;/&lt;LF_ID&gt;_Funnel_Suggestions.md</code></td>
+              <td><strong>Drive Paths, Archive Rule &amp; Output Trees</strong><br><code>Archive/&lt;Subfolder&gt;/</code>, <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
+              <td>Archived files live only inside subfolders of the main <code>Archive/</code> folder (never per-directory <code>Archive/</code>); funnel folders live inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code></td>
               <td>Extra <code>Archive/</code> folders inside subdirectories, stale folder names, duplicate <code>_OLD.html</code> files in active folders, or missing subfolders</td>
             </tr>
             <tr>
@@ -663,7 +663,7 @@
             <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Version Badges:</strong> Checked <code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> for matching version numbers and zero stale version tags.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the latest notebooks.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts &amp; Shared Config:</strong> Confirmed <code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, and <code>assemble_short.py</code> imports, function names, and config keys match.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of main <code>Archive/</code> (no per-directory <code>Archive/</code> folders), <code>Short_funnels/&lt;LF_ID&gt;/</code> paths exist, and active folders have no stray duplicates.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of main <code>Archive/</code> (no per-directory <code>Archive/</code> folders), <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code> paths exist, and active folders have no stray duplicates.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Skills &amp; Reference Docs:</strong> Checked production/topic skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and Master Guide against current paths and rules.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Notebook Tracker Sync:</strong> Confirmed recent episodes, funnel suggestions, and published URLs are logged in the <strong>Wonder And More</strong> Notebook.</span></label>
           </div>
@@ -684,7 +684,7 @@ Check every file, script, cheat sheet, Colab link, skill, reference doc, Drive p
 Verify and report on:
 1. HTML Cheat Sheets (index.html, longform.html, shorts-funnel.html, quick-facts.html): version badges, titles, localStorage keys, and Colab URLs.
 2. Python Scripts &amp; Colab Runners (wonder_more_shared.py, assemble_longform.py, assemble_short.py, and active .ipynb notebooks): imports, function/parameter names, shared config usage, and path conventions.
-3. Drive, Archive Rule &amp; Folder References: old files grouped in subfolders under main Archive/ only (no per-directory Archive/ folders), Short_funnels/&lt;LF_ID&gt;/, Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/, episodes/&lt;FOLDER&gt;/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
+3. Drive, Archive Rule &amp; Folder References: old files grouped in subfolders under main Archive/ only (no per-directory Archive/ folders), episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
 4. Skills, Handover &amp; SOP Docs: SKILL.md files, README.md, AI_AGENT_HANDOVER.md, Master Guide, and cheat sheet instructions.
 5. Wonder And More Notebook Tracker: confirm recent episodes, funnel suggestions, and published URLs are logged with matching IDs and versions.
 
@@ -716,7 +716,7 @@ Output format:
         <div class="sub-panel">
           <h4>2. Set Up on a New Laptop, Mobile, or AI Agent</h4>
           <ol class="guide-steps">
-            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>Wonder And More/</code> base folder to <code>My Drive/</code>, open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong> (or CPU for Shorts-Funnel v1.4).</li>
+            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>Wonder And More/</code> base folder to <code>My Drive/</code>, open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong> (or CPU for Shorts-Funnel v2.0).</li>
             <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Install <strong>Python 3.10+</strong> and <strong>FFmpeg</strong> (with <code>libass</code>/<code>libfreetype</code>), then install dependencies:
               <div class="cmd-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code>pip install faster-whisper opencv-python-headless numpy Pillow fonttools</code></div>
             </li>
@@ -741,7 +741,7 @@ Output format:
   </footer>
 
   <script>
-    const AUDIT_STORAGE_KEY = 'wm_hub_reference_audit_v1';
+    const AUDIT_STORAGE_KEY = 'wm_hub_reference_audit_v2';
 
     function copyCmd(btn) {
       const code = btn.parentElement.querySelector('code').innerText;
@@ -754,7 +754,7 @@ Output format:
 
     function loadAuditState() {
       try {
-        const raw = localStorage.getItem(AUDIT_STORAGE_KEY);
+        const raw = localStorage.getItem(AUDIT_STORAGE_KEY) || localStorage.getItem('wm_hub_reference_audit_v1');
         if (!raw) return {};
         return JSON.parse(raw);
       } catch (e) {
@@ -802,7 +802,7 @@ Output format:
 
     function runHubSelfAudit() {
       const expectedUrls = [
-        { label: 'Shorts-Funnel Colab v1.4', url: 'https://colab.research.google.com/drive/1llMWRNQcWkd2vfBe8GLdfmeH4dUOV2s2?ouid=107554365776648332414' },
+        { label: 'Shorts-Funnel Colab v2.0', url: 'https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414' },
         { label: 'Long-Form Colab v1.10', url: 'https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414' },
         { label: 'Quick Facts Colab v3.8', url: 'https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414' },
         { label: '1-Click Backup Colab', url: 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
@@ -822,9 +822,9 @@ Output format:
       const expectedTokens = [
         'v6.4', 'Colab v3.8',
         'v1.9', 'Colab v1.10',
-        'v1.4', 'Colab v1.4',
+        'v2.0', 'Colab v2.0',
         'wonder_more_shared.py',
-        'Short_funnels/'
+        'Funnel_Shorts/'
       ];
       const missingTokens = expectedTokens.filter(tok => !bodyText.includes(tok));
 
