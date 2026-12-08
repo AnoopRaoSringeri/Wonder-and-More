@@ -17,6 +17,10 @@
       --text: #1c2434;
       --muted: #5a657a;
       --border: #e2dcd0;
+      --green: #16803c;
+      --green-bg: #e7f7ed;
+      --warn-bg: #fff4e5;
+      --warn-border: #e07a16;
       --radius: 16px;
       --shadow: 0 4px 16px rgba(18, 40, 87, 0.08);
     }
@@ -167,6 +171,12 @@
       border: 1px solid #c7d2fe;
     }
 
+    .pill-audit {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
     .version {
       font-size: 11.5px;
       font-weight: 700;
@@ -233,10 +243,15 @@
       border-radius: 14px;
       padding: 18px 20px;
       box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
     }
 
     .guide-card.navy-accent {
       border-left-color: var(--navy);
+    }
+
+    .guide-card.audit-accent {
+      border-left-color: #d97706;
     }
 
     .guide-header {
@@ -270,7 +285,7 @@
       margin-bottom: 7px;
     }
 
-    .guide-steps code {
+    .guide-steps code, .sub-panel code, .audit-table code {
       background: #f1f4f9;
       color: var(--navy);
       padding: 1px 6px;
@@ -305,7 +320,9 @@
       color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .sub-panel p {
@@ -329,6 +346,22 @@
       word-break: break-word;
     }
 
+    .prompt-box {
+      position: relative;
+      background: #0f2147;
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 12px 76px 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.6px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid #24407a;
+    }
+
     .copy-btn {
       position: absolute;
       top: 7px;
@@ -345,6 +378,114 @@
 
     .copy-btn:hover {
       filter: brightness(1.06);
+    }
+
+    .audit-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 8px;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.audit-table th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.audit-table td {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.audit-table tr:nth-child(even) td {
+      background: #fcfaf7;
+    }
+
+    .audit-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .audit-item.checked {
+      background: var(--green-bg);
+      border-color: #b7e4c7;
+    }
+
+    .audit-item.checked span {
+      text-decoration: line-through;
+      color: #2f5e41;
+    }
+
+    .audit-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .audit-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .audit-status-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e9effb;
+      color: var(--navy);
+    }
+
+    .audit-status-badge.synced {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #a7e3bc;
+    }
+
+    .audit-report-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
     }
 
     .quick-links {
@@ -365,6 +506,8 @@
       font-weight: 700;
       padding: 8px 13px;
       border-radius: 9px;
+      border: none;
+      cursor: pointer;
       transition: opacity 0.15s ease;
     }
 
@@ -401,7 +544,7 @@
     <div class="header-inner">
       <div class="brand-badge">Wonder &amp; More</div>
       <h1>Production Cheat Sheets Hub</h1>
-      <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; SOP v5.4 &bull; Shared Config &amp; Static Fredoka Bold (700)</p>
+      <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Unified Shared Config, Reference Sync Audit &amp; Static Fredoka Bold (700)</p>
     </div>
   </header>
 
@@ -428,11 +571,11 @@
           <span class="version">v1.9 &bull; Colab v1.10</span>
         </div>
         <h2>Long-Form 16:9 Cheat Sheet</h2>
-        <p>Configurable-duration widescreen workflow with duration-matched topic discovery, visual batching, Prompt 5B funnel saving, Static Fredoka Bold (700) captions, and Colab v1.10 assembly.</p>
+        <p>Configurable-duration widescreen workflow (3.5&ndash;4 min episodes to 10&ndash;12 min docs) with duration-matched topic discovery, Prompt 5B funnel saves, Static Fredoka Bold (700) captions, and Colab v1.10 assembly.</p>
         <ul class="meta-list">
           <li>Configurable Duration</li>
-          <li>Colab v1.10 (v1.9 Engine)</li>
-          <li>Prompt 5B Funnel Save</li>
+          <li>Colab v1.10 (Shared Config)</li>
+          <li>Interactive Checklist</li>
         </ul>
         <span class="cta">Open Long-Form &rarr;</span>
       </a>
@@ -443,11 +586,11 @@
           <span class="version">v1.4 &bull; Colab v1.4</span>
         </div>
         <h2>LF-to-Shorts Funnel Cheat Sheet</h2>
-        <p>Dedicated 9:16 funnel visual prompts, per-funnel folders under <code>Short_funnels/&lt;LF_ID&gt;/</code>, and zero-duplication reuse of <code>assemble_short.py</code>.</p>
+        <p>Repurpose existing 16:9 Long-Form stills into 35&ndash;45s vertical Shorts with dedicated 9:16 prompts, per-funnel folders under <code>Short_funnels/&lt;LF_ID&gt;/</code>, direct <code>assemble_short.py</code> reuse, and a vector CTA pill.</p>
         <ul class="meta-list">
-          <li>Dedicated 9:16 Prompts</li>
+          <li>35&ndash;45s Funnel Cut</li>
           <li>Short_funnels/&lt;LF_ID&gt;/</li>
-          <li>Colab v1.4 (Zero Dupes)</li>
+          <li>Colab v1.4 (Shared Engine)</li>
         </ul>
         <span class="cta">Open Shorts Funnel &rarr;</span>
       </a>
@@ -456,7 +599,7 @@
     <section class="guide-card">
       <h3>Single-Place Shared Configuration &amp; Direct Colab Launchers</h3>
       <ol class="guide-steps">
-        <li><strong>Unified Typography &amp; Palette:</strong> Long-Form Colab v1.10, Quick Facts Colab v3.8, and Shorts-Funnel Colab v1.4 all use <code>wonder_more_shared.py</code> and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and funnel badges match identically.</li>
+        <li><strong>Unified Typography &amp; Palette:</strong> Colab v3.8 (Quick Facts), Colab v1.10 (Long-Form), and Shorts-Funnel Colab v1.4 all use <code>wonder_more_shared.py</code> and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and funnel badges match identically.</li>
         <li><strong>One-Off Colab Overrides:</strong> Open <strong>Cell 2</strong> in any Colab notebook to tweak font size, margins, colors, BGM/SFX volume, LUFS, or Whisper model for that single render.</li>
         <li><strong>Update Pipelines Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of Colab v3.8 / v1.10 (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future videos at once.</li>
       </ol>
@@ -464,6 +607,92 @@
         <a class="ql-btn gold" href="https://colab.research.google.com/drive/1llMWRNQcWkd2vfBe8GLdfmeH4dUOV2s2?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Launch Shorts-Funnel Colab v1.4</a>
         <a class="ql-btn" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab v1.10</a>
         <a class="ql-btn" href="https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Quick Facts Colab v3.8</a>
+      </div>
+    </section>
+
+    <section class="guide-card audit-accent" id="reference-audit">
+      <div class="guide-header">
+        <h3>Dedicated Task: Project Reference &amp; Sync Audit</h3>
+        <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Verify that all HTML portals, Colab notebooks, Python scripts, skills, SOP docs, Drive paths, and Notebook tracker sources agree on current versions and URLs before deploying or starting a new batch.
+      </p>
+
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Project Component</th>
+              <th>Expected Baseline / Target</th>
+              <th>Sync Risk to Watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hub &amp; Cheat Sheets</strong><br><code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, <code>quick-facts.html</code></td>
+              <td>Hub links to Long-Form <code>v1.9 / Colab v1.10</code>, Shorts Funnel <code>v1.4 / Colab v1.4</code>, Quick Facts <code>v6.4 / Colab v3.8</code></td>
+              <td>Leftover older version labels or outdated Colab links in badges, buttons, or <code>localStorage</code> keys</td>
+            </tr>
+            <tr>
+              <td><strong>Python Assemblers &amp; Shared Lib</strong><br><code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code></td>
+              <td>Shared config &amp; static <code>Fredoka-Bold.ttf</code> (700); Colab v1.4 imports <code>wonder_more_shared.py</code> and calls <code>assemble_short.assemble_episode()</code></td>
+              <td>Duplicated rendering logic, renamed functions/arguments, or drift in shared config keys</td>
+            </tr>
+            <tr>
+              <td><strong>Drive Paths &amp; Output Trees</strong><br><code>Short_funnels/&lt;LF_ID&gt;/</code>, <code>episodes/&lt;FOLDER&gt;/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
+              <td>Funnel suggestions saved to <code>Short_funnels/&lt;LF_ID&gt;/&lt;LF_ID&gt;_Funnel_Suggestions.md</code>; funnel folders under <code>Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/</code></td>
+              <td>Stale folder names, duplicate <code>_OLD.html</code> files left in live folders, or missing output subfolders</td>
+            </tr>
+            <tr>
+              <td><strong>Skills, SOPs &amp; Notebook</strong><br>Production &amp; Topic Audit skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, Master Guide, Wonder And More Notebook</td>
+              <td>All docs, skills, and Notebook sources reflect current workflow rules, file paths, and published episode/funnel IDs</td>
+              <td>Outdated command names, old folder trees in handover docs, or unlogged funnel/episode entries in the Notebook</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>
+            <span>Audit Task Checklist (Saved in Browser)</span>
+            <span class="audit-status-badge" id="auditSummaryPill">In Progress</span>
+          </h4>
+          <div class="audit-task-list" id="auditChecklist">
+            <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Version Badges:</strong> Checked <code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> for matching version numbers and zero stale version tags.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the latest notebooks.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts &amp; Shared Config:</strong> Confirmed <code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, and <code>assemble_short.py</code> imports, function names, and config keys match.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Drive Paths &amp; Repo Cleanliness:</strong> Verified <code>Short_funnels/&lt;LF_ID&gt;/</code> paths, output folders, and no stray duplicate files in <code>Wonder_And_More_GitHub_Pages_Repo</code>.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Skills &amp; Reference Docs:</strong> Checked production/topic skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and Master Guide against current paths and rules.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Notebook Tracker Sync:</strong> Confirmed recent episodes, funnel suggestions, and published URLs are logged in the <strong>Wonder And More</strong> Notebook.</span></label>
+          </div>
+          <div class="audit-toolbar">
+            <button type="button" class="ql-btn gold" onclick="runHubSelfAudit()">&#128269; Run Hub Link &amp; Version Check</button>
+            <button type="button" class="ql-btn outline" onclick="resetAuditChecks()">&#8635; Reset Audit Tasks</button>
+          </div>
+          <div class="audit-report-box" id="auditSelfReport">Click <strong>Run Hub Link &amp; Version Check</strong> to scan links, version labels, and expected targets on this hub page.</div>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Full Project Sync Audit Prompt</span></h4>
+          <p>Paste this prompt with your project files or <strong>Wonder And More</strong> Notebook to audit cross-file consistency across scripts, cheat sheets, skills, Drive paths, and tracker entries.</p>
+          <div class="prompt-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code id="auditPromptCode">AUDIT ALL PROJECT REFERENCES &amp; CROSS-FILE SYNC FOR WONDER &amp; MORE
+
+Check every file, script, cheat sheet, Colab link, skill, reference doc, Drive path, and Wonder And More Notebook source in scope for consistency and drift.
+
+Verify and report on:
+1. HTML Cheat Sheets (index.html, longform.html, shorts-funnel.html, quick-facts.html): version badges, titles, localStorage keys, and Colab URLs.
+2. Python Scripts &amp; Colab Runners (wonder_more_shared.py, assemble_longform.py, assemble_short.py, and active .ipynb notebooks): imports, function/parameter names, shared config usage, and path conventions.
+3. Drive &amp; Folder References: Short_funnels/&lt;LF_ID&gt;/, Short_funnels/&lt;LF_ID&gt;/&lt;FUNNEL_FOLDER&gt;/, episodes/&lt;FOLDER&gt;/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
+4. Skills, Handover &amp; SOP Docs: SKILL.md files, README.md, AI_AGENT_HANDOVER.md, Master Guide, and cheat sheet instructions.
+5. Wonder And More Notebook Tracker: confirm recent episodes, funnel suggestions, and published URLs are logged with matching IDs and versions.
+
+Output format:
+- Summary verdict (IN SYNC / DRIFT DETECTED)
+- Table of verified items vs. mismatches/stale references
+- Exact fix list for any mismatched file, link, path, or version string.</code></div>
+        </div>
       </div>
     </section>
 
@@ -479,7 +708,7 @@
           <p>Packages your complete active production base into a single <code>.zip</code> saved to Drive and downloaded to your device&mdash;strictly excluding <code>episodes/</code>, <code>Archive/</code>, <code>Keep_Backups/</code>, and <code>__pycache__/</code>.</p>
           <ol class="guide-steps">
             <li>Open <strong>Full Backup Tool Colab</strong> below and run <strong>Cell 1</strong> (mount Drive) and <strong>Cell 2</strong> (generate &amp; download <code>Wonder_And_More_FULL_BASE_BACKUP_YYYY-MM-DD.zip</code>).</li>
-            <li><strong>Included automatically:</strong> active <code>.py</code> assemblers (<code>assemble_short.py</code> v3.8, <code>assemble_longform.py</code> v1.10, <code>wonder_more_shared.py</code> v1.2), all Colab <code>.ipynb</code> runners, <code>References/</code> (5-asset kit + <code>Fredoka-Bold.ttf</code>), <code>shared_audio/</code>, <code>watermark_mask/</code>, <code>Skills_And_SOP_Docs/</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and HTML cheat sheets.</li>
+            <li><strong>Included automatically:</strong> active <code>.py</code> assemblers, all Colab <code>.ipynb</code> runners, <code>References/</code> (5-asset kit + <code>Fredoka-Bold.ttf</code>), <code>shared_audio/</code>, <code>watermark_mask/</code>, <code>Skills_And_SOP_Docs/</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and HTML cheat sheets.</li>
             <li><strong>Master Guide Doc:</strong> Open <strong>Master Guide v5.0</strong> &rarr; <strong>File &rarr; Download &rarr; .docx / .pdf</strong> to store alongside your zip.</li>
           </ol>
         </div>
@@ -502,6 +731,7 @@
         <a class="ql-btn" href="https://drive.google.com/file/d/1vIH63ajFKD6WTFV1rKsQeKi-XwgEHLU2/view?usp=drivesdk" target="_blank" rel="noopener">AI Agent Handover</a>
         <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1zB3kSCRSqQRWLEfWbgpuQFI9_HcZq5c_" target="_blank" rel="noopener">Skills &amp; SOP Docs</a>
         <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide v5.0</a>
+        <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">Wonder And More Notebook</a>
       </div>
     </section>
   </main>
@@ -511,6 +741,8 @@
   </footer>
 
   <script>
+    const AUDIT_STORAGE_KEY = 'wm_hub_reference_audit_v1';
+
     function copyCmd(btn) {
       const code = btn.parentElement.querySelector('code').innerText;
       navigator.clipboard.writeText(code).then(() => {
@@ -519,6 +751,119 @@
         setTimeout(() => { btn.innerText = orig; }, 1600);
       });
     }
+
+    function loadAuditState() {
+      try {
+        const raw = localStorage.getItem(AUDIT_STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAuditState(auditChecks) {
+      try {
+        localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(auditChecks));
+      } catch (e) {}
+    }
+
+    function updateAuditUI() {
+      const cbs = Array.from(document.querySelectorAll('[data-audit]'));
+      const total = cbs.length;
+      const done = cbs.filter(cb => cb.checked).length;
+      const badge = document.getElementById('auditBadge');
+      const pill = document.getElementById('auditSummaryPill');
+      if (badge) {
+        badge.textContent = `${done} / ${total} Sync Tasks Complete`;
+      }
+      if (pill) {
+        if (total > 0 && done === total) {
+          pill.textContent = 'All 6 Sync Tasks Checked';
+          pill.classList.add('synced');
+        } else {
+          pill.textContent = `${done} of ${total} Done`;
+          pill.classList.remove('synced');
+        }
+      }
+      cbs.forEach(cb => {
+        const row = cb.closest('.audit-item');
+        if (row) row.classList.toggle('checked', cb.checked);
+      });
+    }
+
+    function resetAuditChecks() {
+      saveAuditState({});
+      document.querySelectorAll('[data-audit]').forEach(cb => {
+        cb.checked = false;
+      });
+      updateAuditUI();
+    }
+
+    function runHubSelfAudit() {
+      const expectedUrls = [
+        { label: 'Shorts-Funnel Colab v1.4', url: 'https://colab.research.google.com/drive/1llMWRNQcWkd2vfBe8GLdfmeH4dUOV2s2?ouid=107554365776648332414' },
+        { label: 'Long-Form Colab v1.10', url: 'https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414' },
+        { label: 'Quick Facts Colab v3.8', url: 'https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414' },
+        { label: '1-Click Backup Colab', url: 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
+        { label: 'README.md', url: 'https://drive.google.com/file/d/1vJ8FdJrf0XEGigSoc5gQPTpP9FT-rEVl/view?usp=drivesdk' },
+        { label: 'AI Agent Handover', url: 'https://drive.google.com/file/d/1vIH63ajFKD6WTFV1rKsQeKi-XwgEHLU2/view?usp=drivesdk' },
+        { label: 'Skills & SOP Docs', url: 'https://drive.google.com/drive/folders/1zB3kSCRSqQRWLEfWbgpuQFI9_HcZq5c_' },
+        { label: 'Master Guide v5.0', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
+        { label: 'Wonder And More Notebook', url: 'https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59' }
+      ];
+
+      const anchors = Array.from(document.querySelectorAll('a[href]'));
+      const hrefs = anchors.map(a => a.getAttribute('href').trim());
+      const missingUrls = expectedUrls.filter(item => !hrefs.includes(item.url));
+      const blankTargets = anchors.filter(a => a.getAttribute('target') === '_blank' && !a.getAttribute('rel'));
+
+      const bodyText = document.body.innerText;
+      const expectedTokens = [
+        'v6.4', 'Colab v3.8',
+        'v1.9', 'Colab v1.10',
+        'v1.4', 'Colab v1.4',
+        'wonder_more_shared.py',
+        'Short_funnels/'
+      ];
+      const missingTokens = expectedTokens.filter(tok => !bodyText.includes(tok));
+
+      const reportEl = document.getElementById('auditSelfReport');
+      const lines = [];
+      lines.push(`Hub Links Scanned: ${anchors.length} total links | ${expectedUrls.length - missingUrls.length}/${expectedUrls.length} core project links present.`);
+      lines.push(`Version & Path Tokens: ${expectedTokens.length - missingTokens.length}/${expectedTokens.length} baseline markers verified.`);
+      if (missingUrls.length) {
+        lines.push(`Missing URLs: ${missingUrls.map(m => m.label).join(', ')}`);
+      } else {
+        lines.push('All 9 core Colab, Drive, Guide, and Notebook URLs match expected targets.');
+      }
+      if (missingTokens.length) {
+        lines.push(`Missing Tokens: ${missingTokens.join(', ')}`);
+      }
+      if (blankTargets.length) {
+        lines.push(`Security Note: ${blankTargets.length} target="_blank" link(s) missing rel attribute.`);
+      } else {
+        lines.push('All external target="_blank" links include rel="noopener".');
+      }
+      if (reportEl) {
+        reportEl.textContent = lines.join('\n');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = loadAuditState();
+      document.querySelectorAll('[data-audit]').forEach(cb => {
+        const key = cb.getAttribute('data-audit');
+        cb.checked = !!saved[key];
+        cb.addEventListener('change', () => {
+          const next = loadAuditState();
+          next[key] = cb.checked;
+          saveAuditState(next);
+          updateAuditUI();
+        });
+      });
+      updateAuditUI();
+    });
   </script>
 </body>
 </html>
