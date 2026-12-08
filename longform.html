@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Long-Form 16:9 Cheat Sheet (v1.8 • Configurable Duration + Colab v1.7)</title>
+<title>Wonder &amp; More — Long-Form 16:9 Cheat Sheet (v1.9 • Configurable Duration + Colab v1.10)</title>
 <style>
   :root {
     --navy: #122857;
@@ -210,12 +210,6 @@
     background: #efeae1; padding: 3px 9px; border-radius: 999px;
   }
   .phase-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .callout {
-    padding: 10px 13px; border-radius: 10px; font-size: 13px;
-    border-left: 4px solid var(--navy); background: #f1f5fb;
-  }
-  .callout.amber { background: var(--amber-bg); border-left-color: var(--amber-border); }
-  .callout strong { color: var(--navy); }
   .steps-card {
     background: #f8fafd;
     border: 1.5px solid #d5e0f2;
@@ -345,11 +339,12 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More • 16:9 Long-Form v1.8 • Configurable Duration + Colab v1.7</span>
+        <span class="brand-badge">Wonder &amp; More • 16:9 Long-Form v1.9 • Configurable Duration + Colab v1.10</span>
         <h1 id="mainTitle">Long-Form 16:9 Cheat Sheet (3.5–4 min)</h1>
       </div>
       <div class="header-actions">
         <a class="btn-hdr" href="./index.html">&larr; Hub</a>
+        <a class="btn-hdr" href="./shorts-funnel.html">Funnel v1.4 &rarr;</a>
         <button class="btn-hdr gold-btn" onclick="openChecklistHub()">&#9745; Checklist</button>
         <button class="btn-hdr" onclick="resetForNewEpisode()">&#8635; New Long-Form</button>
       </div>
@@ -364,7 +359,7 @@
       <a class="nav-pill" href="#phase1">1. Audit &amp; Arc</a>
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase3">3. 16:9 Visuals</a>
-      <a class="nav-pill" href="#phase4">4. Colab v1.7</a>
+      <a class="nav-pill" href="#phase4">4. Colab v1.10</a>
       <a class="nav-pill" href="#phase5">5. Thumb &amp; SEO</a>
       <a class="nav-pill" href="#phase6">6. Log &amp; Maintain</a>
       <a class="nav-pill" href="#exclusions">Exclusions</a>
@@ -373,7 +368,6 @@
 </header>
 
 <main>
-  <!-- ACTIVE LONG-FORM SESSION BAR -->
   <section class="session-card">
     <div class="session-title">Active Long-Form Session (Auto-Syncs Target Duration, Folder Name &amp; Prompts Across Phases 1–6)</div>
     <div class="session-grid">
@@ -419,7 +413,6 @@
     <div class="dur-summary-pill" id="durSummaryPill"></div>
   </section>
 
-  <!-- COLLAPSIBLE GROUPED PROGRESS HUB -->
   <details class="hub-card" id="checklistHub">
     <summary>
       <span class="summary-left">&#9745; Long-Form Production Checklist <span class="grp-count" id="hubTotalBadge">0/16 Done</span></span>
@@ -453,20 +446,20 @@
       </details>
 
       <details class="chk-group" data-group="g4" open>
-        <summary><span>Phase 4 — Colab v1.7 16:9 Auto-Assembly &amp; Audit</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
+        <summary><span>Phase 4 — Colab v1.10 16:9 Auto-Assembly &amp; Audit</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed Gemini uploaded <code>episode_16x9.json</code> (with <code>narration</code> anchors) to Drive episode folder.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 3 → AUDIT_MISSING_ASSETS</strong> to verify 0 missing files &amp; narration anchors before rendering.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> → exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 2 (AUTO_LATEST + Whisper Sync)</strong> &rarr; exported synced <code>*_16x9_FINAL.mp4</code>, <code>*_SUBTITLES.srt</code>, &amp; <code>*_CHAPTERS.txt</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified -16 LUFS audio balance, clean corners, and smooth 0.4–0.6s Fade to Black.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g5">
-        <summary><span>Phase 5 — 16:9 CTR Thumbnail &amp; YouTube Publishing</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
+        <summary><span>Phase 5 — 16:9 CTR Thumbnail, SEO &amp; Funnel Save</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR 16:9 Thumbnail (1280×720, bottom-right clear, Wonder Fig 1A+1B Facial Hair Lock).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Uploaded MP4 + <code>.srt</code> subtitles + Chapters + End-Screens + Pinned Comment (Education/None, Made for Kids = No).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Generated &amp; saved Funnel suggestions to <code>Short_funnels/&lt;LF_ID&gt;/</code> &amp; Notebook, and uploaded to YouTube Studio (Education/None, Made for Kids = No).</span></label>
         </div>
       </details>
 
@@ -482,8 +475,8 @@
         <summary><span>Phase 0 — One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">5-Asset Reference Kit ready: <code>Figure_1A</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>Wonder And More/wonder_more_config.json</code> + <code>assemble_longform.py</code> (v1.7) + subfolders.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer v1.7</strong> (<code>Wonder_And_More_LongForm_Colab_Renderer_v1_7.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>Wonder And More/wonder_more_config.json</code> + <code>assemble_longform.py</code> (v1.10) + subfolders.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer v1.10</strong> (<code>Wonder_And_More_LongForm_Colab_Renderer_v1_7.ipynb</code> / v1.10 engine).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1–2 copyright-safe documentary BGM tracks to <code>shared_audio/bgm/</code>.</span></label>
         </div>
       </details>
@@ -504,7 +497,7 @@
         <table class="att-table">
           <thead><tr><th>Duration Preset</th><th>Words (~145 WPM)</th><th>16:9 Stills + Hero</th><th>Best Use Case</th></tr></thead>
           <tbody>
-            <tr><td><strong>3.5–4.0 min</strong></td><td>~500–580w (Single-Pass Riko)</td><td>22–28 stills + 2–3 Hero</td><td>Fast turnaround, high % viewed (50–60%+), rapid Browse CTR testing, &amp; stitches 3 eps into a 10+ min compilation.</td></tr>
+            <tr><td><strong>3.5–4.0 min</strong></td><td>~500–580w (Single-Pass Riko)</td><td>22–28 stills + 2–3 Hero</td><td>Fast turnaround, high % viewed (50–60%+), rapid Browse CTR testing, &amp; feeds funnel Shorts.</td></tr>
             <tr><td><strong>5.0–7.0 min</strong></td><td>~725–1,000w (2 Passes)</td><td>40–55 stills + 3–4 Hero</td><td>Focused 2-Chapter mini-documentary with deeper mechanism/context.</td></tr>
             <tr><td><strong>8.0–10.5 min</strong></td><td>~1,150–1,550w (3–4 Passes)</td><td>75–95 stills + 4–6 Hero</td><td>Full 3-Chapter flagship documentary; unlocks mid-roll ads (8+ min).</td></tr>
             <tr><td><strong>10.0–12.0 min</strong></td><td>~1,450–1,750w (3–4 Passes)</td><td>90–115 stills + 5–6 Hero</td><td>Deep-dive investigative documentary with 3–4 chapters.</td></tr>
@@ -517,11 +510,12 @@
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">wonder_more_config.json</span> &larr; Edit once here (or via Colab Cell 2) for BOTH Long-Form &amp; Shorts
 ├── <span class="hl">wonder_more_shared.py</span> &larr; Shared Static Fredoka Bold (700) font, captions &amp; Whisper engine
+├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/</span> &larr; Per-funnel folders + saved Prompt 5B funnel suggestions
 ├── References/
 │   ├── Figure_1A, Figure_1B, Figure_1C, Figure_2, Figure_3
 │   └── <span class="hl">Fredoka-Bold.ttf</span> &larr; Auto-cached static 700-weight font (Chapter Cards + Captions)
 └── Wonder_And_More_LongForm_Assembler_v1/
-    ├── <span class="hl">assemble_longform.py</span> &larr; v1.7 16:9 engine (1920&times;1080 @ 30fps — auto-adapts to any duration)
+    ├── <span class="hl">assemble_longform.py</span> &larr; v1.10 16:9 engine (1920&times;1080 @ 30fps — seamless chapter audio splits)
     ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
     ├── shared_audio/bgm/ &larr; Copyright-safe documentary BGM tracks
     ├── logs/ &larr; longform_production_log.csv &amp; longform_registry.json
@@ -712,23 +706,23 @@
   <!-- PHASE 4 -->
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Python / Colab v1.7 16:9 Synced Auto-Assembly (Shared Config)</h2></div>
-      <span class="phase-meta">1920×1080 HD • Auto-Adapts to Any Duration</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Python / Colab v1.10 16:9 Synced Auto-Assembly (Shared Config)</h2></div>
+      <span class="phase-meta">1920×1080 HD • Seamless Chapter Splits</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Long-Form Colab Renderer v1.7 (Shared Config + Static Fredoka Bold 700)</strong>
-          Works identically for 3.5–4 min episodes and 8–12 min documentaries • Word-level narration shot sync • Static Fredoka Bold (700) captions • Multi-mask watermark removal.
+          <strong>&#128640; Long-Form Colab Renderer (v1.10 Engine)</strong>
+          Seamless chapter audio splits &bull; 35ms micro-fades &bull; Word-level narration shot sync &bull; Static Fredoka Bold (700) captions &bull; Multi-mask watermark removal.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab v1.7</a>
+        <a class="btn-colab" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
       </div>
 
       <div class="steps-card">
-        <h4>Step-by-Step: How to Render &amp; Configure in Long-Form Colab v1.7</h4>
+        <h4>Step-by-Step: How to Render &amp; Configure in Long-Form Colab</h4>
         <ol class="steps-list">
           <li><strong>Upload Assets &amp; JSON:</strong> Ensure your Riko <code>.wav</code> file(s) and all 16:9 visuals (plus any Hero <code>.mp4</code> clips) are inside <code>Wonder_And_More_LongForm_Assembler_v1/episodes/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
-          <li><strong>Preflight Audit (Cell 3):</strong> Open <strong>Long-Form Colab v1.7</strong>, run <strong>Cell 1</strong> (installs <code>faster-whisper</code> &amp; <code>fonttools</code>), then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> to verify zero missing files before rendering.</li>
+          <li><strong>Preflight Audit (Cell 3):</strong> Open <strong>Long-Form Colab</strong>, run <strong>Cell 1</strong> (installs <code>faster-whisper</code> &amp; <code>fonttools</code>), then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> to verify zero missing files before rendering.</li>
           <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>. Set <code>BURN_CAPTIONS = True</code> for Static <strong>Fredoka Bold (700)</strong> burned-in captions, or <code>False</code> for clean video + YouTube <code>.srt</code> soft captions.</li>
           <li><strong>Collect Outputs:</strong> Colab exports <code>&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>&lt;LF_ID&gt;_SUBTITLES.srt</code>, and <code>&lt;LF_ID&gt;_CHAPTERS.txt</code> directly into your Drive episode folder and logs the render in <code>logs/</code>.</li>
         </ol>
@@ -736,7 +730,7 @@
 
       <div class="prompt-box highlight-new" id="box_p4a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Generate <code>episode_16x9.json</code> for Long-Form Colab v1.7</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Generate <code>episode_16x9.json</code> for Long-Form Colab</div>
           <span class="prompt-where">Paste in Gemini → Auto-Uploads to Drive</span>
         </div>
         <div class="inputs-panel">
@@ -767,8 +761,8 @@
   <!-- PHASE 5 -->
   <section class="phase-card" id="phase5">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 5</span><h2>16:9 High-CTR Thumbnail (5A) &amp; Long-Form SEO Package (5B)</h2></div>
-      <span class="phase-meta">1280×720 Browse CTR • Titles &lt;50 Chars</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 5</span><h2>16:9 High-CTR Thumbnail (5A) &amp; Long-Form SEO + Funnel Save (5B)</h2></div>
+      <span class="phase-meta">1280×720 Browse CTR • Saves Funnel Ideas</span>
     </div>
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p5a">
@@ -806,10 +800,10 @@
         </div>
       </div>
 
-      <div class="prompt-box" id="box_p5b">
+      <div class="prompt-box highlight-new" id="box_p5b">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Long-Form YouTube Publishing, Chapters &amp; Shorts-Bridge Package</div>
-          <span class="prompt-where">Paste in Gemini</span>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 5B</span> Long-Form SEO Package + Auto-Save Funnel Suggestions to Drive &amp; Notebook</div>
+          <span class="prompt-where">Paste in Gemini (Saves to Short_funnels/ &amp; Notebook)</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
@@ -876,7 +870,7 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_longform_v1_8_state';
+const STORAGE_KEY = 'wm_longform_v1_9_state';
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
@@ -914,7 +908,7 @@ const DURATION_PRESETS = {
     ttsRule: '1 Clean Single-Pass Riko TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&", spell numbers naturally, zero stage directions, plus phonetic guide.',
     storyboardPacing: '22–28 purposeful 16:9 shots (6–9 seconds per shot; alternating zoom_in / zoom_out / pan_left / pan_right; mark 2–3 Hero Img2Vid shots for the Hook & Twist).',
     chapterCardRule: 'For 3.5–4 min episodes, keep pacing fluid: chapter cards are optional (0–1 clean title card after the 0:15 Cold Hook, or 2–3 lightweight chapter markers in *_CHAPTERS.txt).',
-    funnelCount: '1 Bonus Shorts-Funnel Hook idea (35–45s)',
+    funnelCount: '1–2 Funnel Short suggestions (35–45s)',
     p2Callout: '<strong>&#127919; 3.5–4 Min Tight Episode Rule:</strong> Use Single-Pass Riko TTS (~500–580 words), open with a sharp 0:00–0:15 paradox hook, skip mid-video subscribe interruptions, and land the payoff cleanly before the spoken outro.',
     defaultScope: 'Full Episode (All Shots in 1 Pass)',
     durPlaceholder: 'e.g., 3:48'
@@ -937,7 +931,7 @@ const DURATION_PRESETS = {
     ttsRule: 'Clean Riko TTS Blocks split into 2 Chapters (Part 1: Hook+Ch1, Part 2: Ch2+Outro) for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&", spell numbers naturally, zero stage directions, plus phonetic guide.',
     storyboardPacing: '40–55 purposeful 16:9 shots (6–8 seconds per shot; alternating zoom_in / zoom_out / pan_left / pan_right; mark 3–4 Hero Img2Vid shots for the Hook & Chapter Twists).',
     chapterCardRule: 'In "shots", include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each of the 2 chapters so assemble_longform.py pauses Riko cleanly, auto-renders Static Fredoka Bold Navy/Gold Chapter Cards, AND exports YouTube *_CHAPTERS.txt.',
-    funnelCount: '1–2 Bonus Shorts-Funnel Hook ideas (35–45s)',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
     p2Callout: '<strong>&#127919; 5–7 Min Mini-Doc Rule:</strong> Place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:00) when curiosity peaks, plus a warm closing CTA.',
     defaultScope: 'Full Episode (All Shots in 1 Pass)',
     durPlaceholder: 'e.g., 6:15'
@@ -961,8 +955,8 @@ const DURATION_PRESETS = {
     ttsRule: 'Clean Riko TTS Blocks split by Chapter (Part 1: Hook+Ch1, Part 2: Ch2, Part 3: Ch3+Outro) for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&", spell numbers naturally, zero stage directions, plus phonetic guide.',
     storyboardPacing: '75–95 purposeful 16:9 shots (5–8 seconds per shot; alternating zoom_in / zoom_out / pan_left / pan_right; mark 2 Hero Img2Vid shots per chapter).',
     chapterCardRule: 'In "shots", include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py pauses Riko cleanly, auto-renders Static Fredoka Bold Navy/Gold Chapter Cards, AND exports YouTube *_CHAPTERS.txt.',
-    funnelCount: '2 Bonus Shorts-Funnel Hook ideas (35–45s)',
-    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1\'s climax (~3:15–3:45) when viewer trust peaks — plus a warm closing CTA after the final perspective shift.',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
+    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1's climax (~3:15–3:45) when viewer trust peaks — plus a warm closing CTA after the final perspective shift.',
     defaultScope: 'Chapter 1 + Cold Hook (Shots 01–30)',
     durPlaceholder: 'e.g., 9:24'
   },
@@ -985,7 +979,7 @@ const DURATION_PRESETS = {
     ttsRule: 'Clean Riko TTS Blocks split by Chapter (Part 1: Hook+Ch1, Part 2: Ch2, Part 3: Ch3, Part 4: Ch4+Outro) for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&", spell numbers naturally, zero stage directions, plus phonetic guide.',
     storyboardPacing: '90–115 purposeful 16:9 shots (5–8 seconds per shot; alternating zoom_in / zoom_out / pan_left / pan_right; mark 5–6 Hero Img2Vid shots across key twists).',
     chapterCardRule: 'In "shots", include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py pauses Riko cleanly, auto-renders Static Fredoka Bold Navy/Gold Chapter Cards, AND exports YouTube *_CHAPTERS.txt.',
-    funnelCount: '2 Bonus Shorts-Funnel Hook ideas (35–45s)',
+    funnelCount: '2 Funnel Short suggestions (35–45s)',
     p2Callout: '<strong>&#127919; 10–12 Min Deep-Dive Rule:</strong> Reset curiosity every ~2 minutes with a mini-cliffhanger and place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:30).',
     defaultScope: 'Chapter 1 + Cold Hook (Shots 01–30)',
     durPlaceholder: 'e.g., 11:10'
@@ -1049,7 +1043,7 @@ function getActiveDurationProfile() {
     chapterCardRule: mins <= 4.5
       ? 'Optional 0–1 clean chapter card after the Cold Hook, plus "narration" anchor phrases on every shot for Whisper word sync.'
       : 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py auto-renders Chapter Cards AND exports *_CHAPTERS.txt.',
-    funnelCount: mins <= 4.5 ? '1 Bonus Shorts-Funnel Hook idea (35–45s)' : '2 Bonus Shorts-Funnel Hook ideas (35–45s)',
+    funnelCount: mins <= 4.5 ? '1–2 Funnel Short suggestions (35–45s)' : '2 Funnel Short suggestions (35–45s)',
     p2Callout: `<strong>&#127919; Custom ~${mins} Min Rule:</strong> Target ~${wLow}–${wHigh} spoken words (${passes}) with zero filler lead-ins and tight visual beats every 6–8 seconds.`,
     defaultScope: mins <= 6 ? 'Full Episode (All Shots in 1 Pass)' : 'Chapter 1 + Cold Hook (Shots 01–30)',
     durPlaceholder: `e.g., ${Math.floor(mins)}:${String(Math.round((mins % 1) * 60)).padStart(2, '0')}`
@@ -1121,7 +1115,7 @@ function autoSyncFolder() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wm_longform_v1_8_state');
     if (raw) {
       const saved = JSON.parse(raw);
       state.sync = { ...state.sync, ...(saved.sync || {}) };
@@ -1343,7 +1337,7 @@ DELIVERABLES REQUIRED:
     const ch = fmtVal(f.p4a_chapters, dp.shortLabel === '3.5–4 min' ? 'Single-arc (optional 1 title card)' : 'Chapter 1, Chapter 2, Chapter 3');
     const bgm = fmtVal(f.p4a_bgm, 'Auto-pick first track in shared_audio/bgm/');
     return {
-      raw: `GENERATE episode_16x9.json FOR LONG-FORM COLAB RENDERER v1.7 (Phase 4)
+      raw: `GENERATE episode_16x9.json FOR LONG-FORM COLAB RENDERER (Phase 4)
 
 Long-Form ID: ${lf.raw}
 Topic / Title: ${topic.raw}
@@ -1354,13 +1348,13 @@ Total Riko Audio Duration: ${dur.raw}
 Chapter / Section Titles: ${ch.raw}
 BGM Setting: ${bgm.raw}
 
-REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.7 + wonder_more_config.json):
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.10 + wonder_more_config.json):
 1. Generate a downloadable episode_16x9.json and upload it directly into Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.raw}/ in my Google Drive.
 2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
 3. Chapter Cards: ${dp.chapterCardRule}
-4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.7 snaps every cut to Riko's exact spoken words via Whisper.
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.10 snaps every cut to Riko's exact spoken words via Whisper.
 5. Set smooth alternating 16:9 motions ("zoom_in", "zoom_out", "pan_left", "pan_right") and exact filenames matching Phase 3 assets.`,
-      html: `GENERATE episode_16x9.json FOR LONG-FORM COLAB RENDERER v1.7 (Phase 4)
+      html: `GENERATE episode_16x9.json FOR LONG-FORM COLAB RENDERER (Phase 4)
 
 Long-Form ID: ${lf.html}
 Topic / Title: ${topic.html}
@@ -1371,11 +1365,11 @@ Total Riko Audio Duration: ${dur.html}
 Chapter / Section Titles: ${ch.html}
 BGM Setting: ${bgm.html}
 
-REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.7 + wonder_more_config.json):
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.10 + wonder_more_config.json):
 1. Generate a downloadable episode_16x9.json and upload it directly into Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.html}/ in my Google Drive.
 2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
 3. Chapter Cards: ${escHtml(dp.chapterCardRule)}
-4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.7 snaps every cut to Riko's exact spoken words via Whisper.
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.10 snaps every cut to Riko's exact spoken words via Whisper.
 5. Set smooth alternating 16:9 motions ("zoom_in", "zoom_out", "pan_left", "pan_right") and exact filenames matching Phase 3 assets.`
     };
   }
@@ -1384,7 +1378,10 @@ REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.7 + 
     const isB = (f.p5a_mode || '').startsWith('Option B');
     const hasS = (f.p5a_stickmen || '').startsWith('Yes');
     const head = fmtVal(f.p5a_headline, '[2–4 WORD OVERSIZED PUNCH HEADLINE]', true);
-    const stickRaw = hasS ? `\n\nSTICKMAN LOCK (Attach Figure_2):\n${STICKMAN_IDENTITY_LOCK}` : '';
+    const stickRaw = hasS ? `
+
+STICKMAN LOCK (Attach Figure_2):
+${STICKMAN_IDENTITY_LOCK}` : '';
     const brandRaw = isB
       ? `TEXT-FREE 16:9 BASE-ART MODE (NO Figure_3): Reserve clean negative space in top-left and upper-third for Canva/Figma typography. Strictly NO text, NO logos, NO watermarks.`
       : `FULL BRANDED 16:9 CTR MODE (Attach Figure_3): Top-left stacked Deep Navy (#122857) "Wonder & More" + Golden Yellow (#FFBC3D) swoosh + "Discover • Learn • Explore" on Warm Cream (#FDF3E7) mist. Oversized Fredoka Bold headline "${head.raw}" (Warm Cream + Golden Yellow emphasis, thick Deep Navy outline, clean dark backdrop contrast for 160px mobile readability). Keep bottom-right timestamp corner 100% clear.`;
@@ -1422,33 +1419,35 @@ COMPOSITION &amp; BRANDING:
 
   if (id === 'p5b') {
     return {
-      raw: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING & SHORTS-FUNNEL PACKAGE
+      raw: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL & SAVE PACKAGE
 
 Long-Form ID: ${lf.raw}
 Topic: ${topic.raw}
 Pillar: ${pillar.raw}
 Duration Tier: ${dp.label}
+Funnel Save Path: Short_funnels/${lf.raw}/
 
 DELIVERABLES REQUIRED:
 1. 7 Browse-optimized 16:9 YouTube Titles (curiosity gap + clarity, STRICTLY under 50 chars so mobile feeds never truncate the payoff words, no "Ep. X" clutter) + #1 Pick.
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources + 3–5 Hashtags incl. #WonderAndMore).
 3. 15 YouTube Studio Tags (comma-separated).
 4. Pinned Comment (sparks debate/curiosity) + End-Screen recommendation (best existing playlist/video).
-5. ${dp.funnelCount} cut from this video to link back via Shorts Related Video (ready for Shorts-Funnel Colab v1.0).
+5. ${dp.funnelCount} cut from this video to link back via Shorts Related Video (ready for Shorts-Funnel Colab v1.4 & Funnel Cheat Sheet v1.4), AND save/persist these funnel suggestions right now in my Google Drive under Short_funnels/${lf.raw}/${lf.raw}_Funnel_Suggestions.md AND inside my "Wonder And More" Notebook.
 6. Upload Settings: Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`,
-      html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING &amp; SHORTS-FUNNEL PACKAGE
+      html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL &amp; SAVE PACKAGE
 
 Long-Form ID: ${lf.html}
 Topic: ${topic.html}
 Pillar: ${pillar.html}
 Duration Tier: <span class="filled-val">${escHtml(dp.label)}</span>
+Funnel Save Path: <span class="filled-val">Short_funnels/${escHtml(lf.raw)}/</span>
 
 DELIVERABLES REQUIRED:
 1. 7 Browse-optimized 16:9 YouTube Titles (curiosity gap + clarity, STRICTLY under 50 chars so mobile feeds never truncate the payoff words, no "Ep. X" clutter) + #1 Pick.
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources + 3–5 Hashtags incl. #WonderAndMore).
 3. 15 YouTube Studio Tags (comma-separated).
 4. Pinned Comment (sparks debate/curiosity) + End-Screen recommendation (best existing playlist/video).
-5. ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (ready for Shorts-Funnel Colab v1.0).
+5. ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (ready for Shorts-Funnel Colab v1.4 &amp; Funnel Cheat Sheet v1.4), AND save/persist these funnel suggestions right now in my Google Drive under <span class="filled-val">Short_funnels/${escHtml(lf.raw)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> AND inside my "Wonder And More" Notebook.
 6. Upload Settings: Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`
     };
   }
@@ -1470,7 +1469,7 @@ Please log this published 16:9 Long-Form Video into "Wonder & More — Series & 
 - Final Runtime: ${dur.raw}
 - Live YouTube URL: ${url.raw}
 - Publish Date: ${dt.raw}
-- Renderer: Long-Form Colab v1.7 (Shared Config + Static Fredoka Bold | 1920x1080 HD)
+- Renderer: Long-Form Colab v1.10 (Shared Config + Static Fredoka Bold | 1920x1080 HD)
 
 Confirm once saved to the Notebook.`,
       html: `LOG LONG-FORM VIDEO TO WONDER &amp; MORE TRACKER
@@ -1484,7 +1483,7 @@ Please log this published 16:9 Long-Form Video into "Wonder &amp; More — Serie
 - Final Runtime: ${dur.html}
 - Live YouTube URL: ${url.html}
 - Publish Date: ${dt.html}
-- Renderer: Long-Form Colab v1.7 (Shared Config + Static Fredoka Bold | 1920x1080 HD)
+- Renderer: Long-Form Colab v1.10 (Shared Config + Static Fredoka Bold | 1920x1080 HD)
 
 Confirm once saved to the Notebook.`
     };
