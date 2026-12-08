@@ -177,6 +177,18 @@
       border: 1px solid #fcd34d;
     }
 
+    .pill-cleanup {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .pill-dedupe {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
     .version {
       font-size: 11.5px;
       font-weight: 700;
@@ -252,6 +264,14 @@
 
     .guide-card.audit-accent {
       border-left-color: #d97706;
+    }
+
+    .guide-card.cleanup-accent {
+      border-left-color: var(--green);
+    }
+
+    .guide-card.dedupe-accent {
+      border-left-color: #dc2626;
     }
 
     .guide-header {
@@ -357,7 +377,7 @@
       line-height: 1.5;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       border: 1px solid #24407a;
     }
@@ -544,7 +564,7 @@
     <div class="header-inner">
       <div class="brand-badge">Wonder &amp; More</div>
       <h1>Production Cheat Sheets Hub</h1>
-      <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Unified Shared Config, Reference Sync Audit &amp; Static Fredoka Bold (700)</p>
+      <p class="tagline">Discover &bull; Learn &bull; Explore &mdash; Seamless Flow v1, Unified Shared Config, Sync Audit, Drift Fix &amp; Duplicate Cleanup</p>
     </div>
   </header>
 
@@ -552,15 +572,15 @@
     <div class="grid">
       <a class="card" href="./quick-facts.html">
         <div class="card-top">
-          <span class="pill pill-shorts">9:16 Shorts</span>
-          <span class="version">v6.4 &bull; Colab v3.8</span>
+          <span class="pill pill-shorts">9:16 Shorts &amp; Main</span>
+          <span class="version">v6.5 &bull; Colab v3.8</span>
         </div>
-        <h2>Hook-First Quick Facts Cheat Sheet</h2>
-        <p>Rapid end-to-end production workflow for punchy vertical Shorts, interactive prompts, Riko TTS, Static Fredoka Bold (700) captions, and Colab v3.8 rendering.</p>
+        <h2>Hook-First Quick Facts &amp; 9:16 Shorts</h2>
+        <p>End-to-end vertical Shorts workflow (Quick Facts &amp; Main Series 9:16 default) with <code>scaffold_episode.py</code>, Riko TTS, Static Fredoka Bold (700) captions, and Colab v3.8 rendering.</p>
         <ul class="meta-list">
-          <li>~25&ndash;45s Runtime</li>
-          <li>Colab v3.8 (Shared Config)</li>
-          <li>Interactive Checklist</li>
+          <li>~25s&ndash;2:50 Runtime</li>
+          <li>Colab v3.8 (Shared v1.3)</li>
+          <li>Auto-Registry Sync</li>
         </ul>
         <span class="cta">Open Quick Facts &rarr;</span>
       </a>
@@ -571,11 +591,11 @@
           <span class="version">v1.9 &bull; Colab v1.10</span>
         </div>
         <h2>Long-Form 16:9 Cheat Sheet</h2>
-        <p>Configurable-duration widescreen workflow (3.5&ndash;4 min episodes to 10&ndash;12 min docs) with duration-matched topic discovery, Prompt 5B funnel saves, Static Fredoka Bold (700) captions, and Colab v1.10 assembly.</p>
+        <p>Configurable-duration widescreen workflow with <code>scaffold_episode.py</code>, Prompt 5B <code>funnels.json</code> + Markdown output, Static Fredoka Bold (700) captions, and Colab v1.10 assembly.</p>
         <ul class="meta-list">
           <li>Configurable Duration</li>
-          <li>Colab v1.10 (Shared Config)</li>
-          <li>Interactive Checklist</li>
+          <li>Colab v1.10 (Shared v1.3)</li>
+          <li>Pre-Flight --check</li>
         </ul>
         <span class="cta">Open Long-Form &rarr;</span>
       </a>
@@ -583,30 +603,30 @@
       <a class="card" href="./shorts-funnel.html">
         <div class="card-top">
           <span class="pill pill-funnel">16:9 &rarr; 9:16 Funnel</span>
-          <span class="version">v2.0 &bull; Colab v2.0</span>
+          <span class="version">v1.5 &bull; Colab v1.5</span>
         </div>
         <h2>LF-to-Shorts Funnel Cheat Sheet</h2>
-        <p>Build 35&ndash;45s vertical Funnel Shorts inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, inheriting shared typography, captions, and audio rules from <code>wonder_more_shared.py</code> with direct <code>assemble_short.py</code> reuse.</p>
+        <p>Build 35&ndash;45s vertical Funnel Shorts inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code> &amp; <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>, inheriting shared typography and audio rules from <code>wonder_more_shared.py</code> (v1.3).</p>
         <ul class="meta-list">
-          <li>35&ndash;45s Funnel Cut</li>
+          <li>funnels.json Auto-Load</li>
           <li>episodes/&lt;LF&gt;/Funnel_Shorts/</li>
-          <li>Colab v2.0 (Shared Engine)</li>
+          <li>Colab v1.5 (Shared Engine)</li>
         </ul>
         <span class="cta">Open Shorts Funnel &rarr;</span>
       </a>
     </div>
 
     <section class="guide-card">
-      <h3>Single-Place Shared Configuration &amp; Direct Colab Launchers</h3>
+      <h3>Single-Place Shared Configuration, Registry &amp; Direct Colab Launchers</h3>
       <ol class="guide-steps">
-        <li><strong>Unified Typography &amp; Palette:</strong> Colab v3.8 (Quick Facts), Colab v1.10 (Long-Form), and Shorts-Funnel Colab v2.0 all use <code>wonder_more_shared.py</code>, <code>wonder_more_config.json</code>, and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) so captions, chapter cards, and funnel badges match identically.</li>
-        <li><strong>One-Off Colab Overrides:</strong> Open <strong>Cell 2</strong> in any Colab notebook to tweak font size, margins, colors, BGM/SFX volume, LUFS, or Whisper model for that single render.</li>
-        <li><strong>Update Pipelines Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of Colab v3.8 / v1.10 (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future videos at once.</li>
+        <li><strong>Unified Source of Truth:</strong> <code>versions.json</code>, <code>production_registry.json</code>, <code>wonder_more_shared.py</code> (<code>v1.3</code>), <code>wonder_more_config.json</code>, and cached static <code>Fredoka-Bold.ttf</code> (weight <code>700</code>) keep Colab v3.8, Colab v1.10, and Funnel Colab v1.5 synchronized across captions, status tags, and output sidecars.</li>
+        <li><strong>Scaffold &amp; Funnel Helpers:</strong> Use <code>scaffold_episode.py</code> for clean <code>{assets, outputs}</code> + <code>meta.json</code> creation and <code>parse_funnel_suggestions.py</code> to validate <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> before rendering.</li>
+        <li><strong>Update Defaults Permanently:</strong> Check <code>SAVE_AS_SHARED_DEFAULT = True</code> in Cell 2 of Colab v3.8 / v1.10 (or edit <code>Wonder And More/wonder_more_config.json</code> directly in Drive) to update defaults for all future videos at once.</li>
       </ol>
       <div class="quick-links">
-        <a class="ql-btn gold" href="https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Launch Shorts-Funnel Colab v2.0</a>
-        <a class="ql-btn" href="https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab v1.10</a>
-        <a class="ql-btn" href="https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Quick Facts Colab v3.8</a>
+        <a class="ql-btn gold" href="https://colab.research.google.com/drive/1rv7Or0w9r19zkPIswIlalKVV8pj3EgXf?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Launch Shorts-Funnel Colab v1.5</a>
+        <a class="ql-btn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Long-Form Colab v1.10</a>
+        <a class="ql-btn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Quick Facts Colab v3.8</a>
       </div>
     </section>
 
@@ -616,7 +636,7 @@
         <span class="pill pill-audit" id="auditBadge">0 / 6 Sync Tasks Complete</span>
       </div>
       <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
-        Verify that all HTML portals, Colab notebooks, Python scripts, skills, SOP docs, Drive paths, centralized main <code>Archive/</code> rules, and Notebook tracker sources agree on current versions and URLs before deploying or starting a new batch.
+        Verify that all HTML portals, Colab notebooks, Python scripts, <code>versions.json</code>, <code>production_registry.json</code>, skills, SOP v5.5 docs, Drive paths, centralized main <code>Archive/</code> rules, and Notebook tracker sources agree before deploying or starting a new batch.
       </p>
 
       <div class="audit-table-wrap">
@@ -624,30 +644,30 @@
           <thead>
             <tr>
               <th>Project Component</th>
-              <th>Expected Baseline / Target</th>
+              <th>Expected Baseline / Target (Seamless Flow v1)</th>
               <th>Sync Risk to Watch</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Hub &amp; Cheat Sheets</strong><br><code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, <code>quick-facts.html</code></td>
-              <td>Hub links to Long-Form <code>v1.9 / Colab v1.10</code>, Shorts Funnel <code>v2.0 / Colab v2.0</code>, Quick Facts <code>v6.4 / Colab v3.8</code></td>
-              <td>Leftover older version labels or outdated Colab links in badges, buttons, or <code>localStorage</code> keys</td>
+              <td>Hub links to Quick Facts <code>v6.5 / Colab v3.8</code>, Long-Form <code>v1.9 / Colab v1.10</code>, Shorts Funnel <code>v1.5 / Colab v1.5</code></td>
+              <td>Leftover older version labels (<code>v6.4</code>, <code>v2.0</code>, <code>v1.7</code>, <code>v3.4</code>) or outdated Colab URLs</td>
             </tr>
             <tr>
-              <td><strong>Python Assemblers &amp; Shared Lib</strong><br><code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, <code>assemble_short.py</code></td>
-              <td>Shared config &amp; static <code>Fredoka-Bold.ttf</code> (700); Colab v2.0 imports <code>wonder_more_shared.py</code> and calls <code>assemble_short.assemble_episode()</code></td>
-              <td>Duplicated rendering logic, renamed functions/arguments, or drift in shared config keys</td>
+              <td><strong>Python Helpers &amp; Registries</strong><br><code>wonder_more_shared.py</code> (v1.3), <code>assemble_longform.py</code> (v1.10), <code>assemble_short.py</code> (v3.8), <code>scaffold_episode.py</code>, <code>parse_funnel_suggestions.py</code></td>
+              <td><code>versions.json</code> + <code>production_registry.json</code> at root; shared config &amp; static <code>Fredoka-Bold.ttf</code> (700); auto-upsert &amp; sidecar <code>outputs/&lt;id&gt;_meta.json</code></td>
+              <td>Missing root helper scripts, unmigrated registry entries, or stale Colab <code>.ipynb</code> URLs</td>
             </tr>
             <tr>
-              <td><strong>Drive Paths, Archive Rule &amp; Output Trees</strong><br><code>Archive/&lt;Subfolder&gt;/</code>, <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
-              <td>Archived files live only inside subfolders of the main <code>Archive/</code> folder (never per-directory <code>Archive/</code>); funnel folders live inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code></td>
-              <td>Extra <code>Archive/</code> folders inside subdirectories, stale folder names, duplicate <code>_OLD.html</code> files in active folders, or missing subfolders</td>
+              <td><strong>Drive Paths, Archive Rule &amp; Output Trees</strong><br><code>Archive/&lt;Subfolder&gt;/</code>, <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>, <code>Wonder_And_More_GitHub_Pages_Repo</code></td>
+              <td>Archived files live only inside subfolders of the main <code>Archive/</code> folder (never per-directory <code>Archive/</code>); active folders contain zero <code>_OLD</code> or duplicate files</td>
+              <td>Extra <code>Archive/</code> folders inside subdirectories, duplicate Docs in repo/root, or stray <code>_OLD</code> files</td>
             </tr>
             <tr>
-              <td><strong>Skills, SOPs &amp; Notebook</strong><br>Production &amp; Topic Audit skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, Master Guide, Wonder And More Notebook</td>
-              <td>All docs, skills, and Notebook sources reflect current workflow rules, file paths, and published episode/funnel IDs</td>
-              <td>Outdated command names, old folder trees in handover docs, or unlogged funnel/episode entries in the Notebook</td>
+              <td><strong>Skills, SOPs &amp; Notebook</strong><br>Production Assistant <code>v5.5</code>, Topic Audit <code>v5.1</code>, <code>SOP v5.5</code>, Cheat Sheet <code>v8.7</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, Master Guide, Notebook</td>
+              <td>Main Series 9:16 routed to <code>assemble_short.py v3.8</code> (Clipchamp fallback only); all docs &amp; Notebook sources reflect current versions &amp; URLs</td>
+              <td>Outdated SOP <code>v5.4</code> / Cheat Sheet <code>v8.6</code> citations or unlogged funnel/episode entries in the Notebook</td>
             </tr>
           </tbody>
         </table>
@@ -660,11 +680,11 @@
             <span class="audit-status-badge" id="auditSummaryPill">In Progress</span>
           </h4>
           <div class="audit-task-list" id="auditChecklist">
-            <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Version Badges:</strong> Checked <code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> for matching version numbers and zero stale version tags.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the latest notebooks.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts &amp; Shared Config:</strong> Confirmed <code>wonder_more_shared.py</code>, <code>assemble_longform.py</code>, and <code>assemble_short.py</code> imports, function names, and config keys match.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of main <code>Archive/</code> (no per-directory <code>Archive/</code> folders), <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code> paths exist, and active folders have no stray duplicates.</span></label>
-            <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Skills &amp; Reference Docs:</strong> Checked production/topic skills, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and Master Guide against current paths and rules.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a1"><span><strong>1. HTML &amp; Version Badges:</strong> Checked <code>index.html</code>, <code>longform.html</code>, <code>shorts-funnel.html</code>, and <code>quick-facts.html</code> for matching version numbers (<code>v6.5</code> / <code>v1.9</code> / <code>v1.5</code>) and zero stale tags.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a2"><span><strong>2. Colab Links &amp; Launchers:</strong> Verified all Colab URLs across cards, banners, and quick-launch buttons match the active <code>v3_8</code>, <code>v1_10</code>, and <code>v1_5</code> notebooks.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a3"><span><strong>3. Python Scripts, Versions &amp; Registry:</strong> Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>wonder_more_shared.py</code> (v1.3), <code>assemble_longform.py</code> (v1.10), <code>assemble_short.py</code> (v3.8), <code>scaffold_episode.py</code>, and <code>parse_funnel_suggestions.py</code> match.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a4"><span><strong>4. Archive Rule, Drive Paths &amp; Repo Cleanliness:</strong> Confirmed old versions are inside subfolders of main <code>Archive/</code> (no per-directory <code>Archive/</code> folders), nested funnel paths exist, and active folders have zero stray duplicates.</span></label>
+            <label class="audit-item"><input type="checkbox" data-audit="a5"><span><strong>5. Skills &amp; Reference Docs:</strong> Checked <code>SOP v5.5</code>, Production Assistant <code>v5.5</code>, Topic Audit <code>v5.1</code>, Cheat Sheet <code>v8.7</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and Master Guide.</span></label>
             <label class="audit-item"><input type="checkbox" data-audit="a6"><span><strong>6. Notebook Tracker Sync:</strong> Confirmed recent episodes, funnel suggestions, and published URLs are logged in the <strong>Wonder And More</strong> Notebook.</span></label>
           </div>
           <div class="audit-toolbar">
@@ -682,16 +702,96 @@
 Check every file, script, cheat sheet, Colab link, skill, reference doc, Drive path, archive rule, and Wonder And More Notebook source in scope for consistency and drift.
 
 Verify and report on:
-1. HTML Cheat Sheets (index.html, longform.html, shorts-funnel.html, quick-facts.html): version badges, titles, localStorage keys, and Colab URLs.
-2. Python Scripts &amp; Colab Runners (wonder_more_shared.py, assemble_longform.py, assemble_short.py, and active .ipynb notebooks): imports, function/parameter names, shared config usage, and path conventions.
-3. Drive, Archive Rule &amp; Folder References: old files grouped in subfolders under main Archive/ only (no per-directory Archive/ folders), episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
-4. Skills, Handover &amp; SOP Docs: SKILL.md files, README.md, AI_AGENT_HANDOVER.md, Master Guide, and cheat sheet instructions.
+1. HTML Cheat Sheets (index.html, longform.html, shorts-funnel.html, quick-facts.html): version badges (v6.5 / v1.9 / v1.5), titles, localStorage keys, and Colab URLs (v3_8 / v1_10 / v1_5).
+2. Python Scripts, Registries &amp; Colab Runners (versions.json, production_registry.json, wonder_more_shared.py v1.3, assemble_longform.py v1.10, assemble_short.py v3.8, scaffold_episode.py, parse_funnel_suggestions.py, and active .ipynb notebooks).
+3. Drive, Archive Rule &amp; Folder References: old files grouped in subfolders under main Archive/ only (no per-directory Archive/ folders), episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/, Short_funnels/&lt;LF_ID&gt;/funnels.json, watermark_mask/, shared_audio/, References/, and Wonder_And_More_GitHub_Pages_Repo.
+4. Skills, Handover &amp; SOP Docs: SKILL.md files (v5.5 / v5.1), Streamlined_Production_SOP_v5_5.md, Unified_Prompts_Cheat_Sheet_v8_7.md, README.md, AI_AGENT_HANDOVER.md, Master Guide, and cheat sheet instructions.
 5. Wonder And More Notebook Tracker: confirm recent episodes, funnel suggestions, and published URLs are logged with matching IDs and versions.
 
 Output format:
 - Summary verdict (IN SYNC / DRIFT DETECTED)
 - Table of verified items vs. mismatches/stale references
 - Exact fix list for any mismatched file, link, path, or version string.</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card cleanup-accent" id="drift-fix-cleanup">
+      <div class="guide-header">
+        <h3>Drift Remediation, Drive File Updates &amp; Duplicate Cleanup</h3>
+        <span class="pill pill-cleanup" id="cleanupBadge">0 / 5 Cleanup Steps Complete</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Run this remediation workflow after an audit to fix version/path drift across HTML portals, update Google Drive reference docs and scripts, and archive all superseded files so only active files remain in working folders.
+      </p>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4>
+            <span>Cleanup &amp; Drive Sync Checklist</span>
+            <span class="audit-status-badge" id="cleanupSummaryPill">Pending</span>
+          </h4>
+          <div class="audit-task-list" id="cleanupChecklist">
+            <label class="audit-item"><input type="checkbox" data-cleanup="c1"><span><strong>1. HTML Version &amp; Path Sync:</strong> Standardize badges, titles, <code>STORAGE_KEY</code> values, Colab URLs, and <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code> + <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> paths across all 4 HTML files.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c2"><span><strong>2. Single Main Archive Root:</strong> Keep only one main <code>Archive/</code> directory under <code>Wonder And More/</code> with organized subfolders (<code>GitHub_Pages_Repo_Old/</code>, <code>Funnel_Colab_Old/</code>, <code>Root_Old_Notebooks_And_Backups/</code>) and zero per-directory <code>Archive/</code> folders.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c3"><span><strong>3. Archive Old &amp; Superseded Files:</strong> Move superseded <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, and <code>*_backup*</code> scripts/notebooks/HTML files into <code>Archive/</code> subfolders out of active folders.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c4"><span><strong>4. Update Drive Docs &amp; Shared Config:</strong> Keep <code>versions.json</code>, <code>production_registry.json</code>, <code>wonder_more_shared.py</code> (v1.3), <code>wonder_more_config.json</code>, <code>README.md</code>, and <code>AI_AGENT_HANDOVER.md</code> synced in Drive.</span></label>
+            <label class="audit-item"><input type="checkbox" data-cleanup="c5"><span><strong>5. Refresh Notebook Tracker &amp; Sources:</strong> Ensure <strong>Wonder &amp; More — Series &amp; Episode Tracker</strong> and Notebook sources match current versions (SOP v5.5, Cheat Sheet v8.7, Funnel v1.5) and log IDs/URLs.</span></label>
+          </div>
+          <div class="audit-toolbar">
+            <button type="button" class="ql-btn" onclick="markAllCleanupDone()">&#9989; Mark All Cleanup Done</button>
+            <button type="button" class="ql-btn outline" onclick="resetCleanupChecks()">&#8635; Reset Cleanup</button>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Drift Fix &amp; Drive Update Prompt</span></h4>
+          <p>Paste this prompt to apply all detected drifts, update Google Drive files, and sync the Notebook tracker.</p>
+          <div class="prompt-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code id="cleanupPromptCode">FIX ALL DETECTED DRIFTS &amp; UPDATE GOOGLE DRIVE FILES FOR WONDER &amp; MORE
+
+1. Fix all version, label, localStorage key, Colab URL, and path drifts across index.html, longform.html, shorts-funnel.html, and quick-facts.html (aligning with versions.json, episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/, and Short_funnels/&lt;LF_ID&gt;/funnels.json).
+2. Enforce a single main Archive/ root under Wonder And More/ with subfolders only (no per-directory Archive/ folders), moving any superseded _OLD, _DUPLICATE, PRE_*, and *_backup* files out of active directories.
+3. Update Google Drive docs and helpers (README.md, AI_AGENT_HANDOVER.md, versions.json, production_registry.json, wonder_more_shared.py, wonder_more_config.json) so every reference matches Seamless Flow v1 (SOP v5.5 / Cheat Sheet v8.7).
+4. Sync Wonder &amp; More — Series &amp; Episode Tracker and Notebook source titles/entries in the Wonder And More Notebook, then run a final verification check confirming zero leftover drift.</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card dedupe-accent" id="legacy-duplicate-sweep">
+      <div class="guide-header">
+        <h3>Full-Project Legacy &amp; Duplicate File Listing + Cleanup</h3>
+        <span class="pill pill-dedupe">Complete Inventory &bull; Zero Leftovers</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        Run a project-wide sweep across <strong>every folder</strong> in <code>My Drive/Wonder And More/</code> (root, <code>Wonder_And_More_GitHub_Pages_Repo/</code>, <code>Skills_And_SOP_Docs/</code>, <code>Wonder_And_More_LongForm_Assembler_v1/</code>, <code>Wonder_And_More_AutoAssembler_v1/</code>, <code>References/</code>, <code>Short_funnels/</code>, <code>Keep_Backups/</code>, and <code>Archive/</code>) to list and clean up <strong>EVERYTHING that is duplicate or legacy</strong>—including same-name Google Docs vs. raw files (e.g., <code>index</code> vs. <code>index.html</code>, <code>longform</code> vs. <code>longform.html</code>, <code>README</code> vs. <code>README.md</code>), <code>(1)</code> copies, <code>_OLD</code>, <code>_DUPLICATE</code>, <code>PRE_*</code>, <code>*_backup*</code>, and stray <code>__pycache__</code> artifacts.
+      </p>
+
+      <div class="split-grid">
+        <div class="sub-panel">
+          <h4><span>What the Full Duplicate &amp; Legacy Sweep Covers</span></h4>
+          <ol class="guide-steps">
+            <li><strong>Complete Project-Wide Listing:</strong> Scans every directory and subfolder under <code>Wonder And More/</code> and outputs a full inventory table grouped by folder showing <em>Active Canonical File</em> vs. <em>Duplicate / Legacy Copy</em> (with MIME type, size, and timestamp).</li>
+            <li><strong>Cross-Format Duplicate Detection:</strong> Catches auto-converted Google Docs sitting next to raw files (e.g., <code>index</code> / <code>index_V2</code> next to <code>index.html</code>, <code>longform</code> / <code>longform_V2</code> next to <code>longform.html</code>, <code>quick-facts</code> / <code>quick-facts_V2</code> next to <code>quick-facts.html</code>, <code>shorts-funnel</code> next to <code>shorts-funnel.html</code>, <code>README</code> / <code>README_V2.md</code> / <code>README_V3.md</code> next to <code>README.md</code>, and <code>_SLIDES_OLD</code> copies).</li>
+            <li><strong>Archive Consolidation &amp; Trash List:</strong> Moves any remaining stray duplicates out of active folders into <code>Archive/&lt;Subfolder&gt;/</code> and prints an exact checklist of superseded items inside <code>Archive/</code> ready for permanent deletion if desired.</li>
+          </ol>
+        </div>
+
+        <div class="sub-panel">
+          <h4><span>Copy-Paste Full Legacy &amp; Duplicate Listing + Cleanup Prompt</span></h4>
+          <p>Paste this prompt to list <strong>every single duplicate and legacy file</strong> across the entire Wonder &amp; More project and clean up all active folders.</p>
+          <div class="prompt-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code id="dedupePromptCode">LIST AND CLEAN UP ALL LEGACY &amp; DUPLICATE FILES ACROSS THE ENTIRE WONDER &amp; MORE PROJECT
+
+Scan EVERY folder and subfolder under My Drive/Wonder And More/ (root, Wonder_And_More_GitHub_Pages_Repo/, Skills_And_SOP_Docs/, Wonder_And_More_LongForm_Assembler_v1/, Wonder_And_More_AutoAssembler_v1/, References/, Short_funnels/, Keep_Backups/, and Archive/) to find EVERYTHING that is a duplicate, superseded version, or legacy artifact.
+
+Specifically detect and include:
+1. Same-stem / cross-MIME duplicates (e.g., Google Docs named index, index_V2, longform, longform_V2, quick-facts, quick-facts_V2, shorts-funnel alongside .html files; multiple README / AI_AGENT_HANDOVER variants; Slides/Doc copies of .ipynb or .py files).
+2. Versioned or tagged leftovers (_OLD, _DUPLICATE, _COPY, (1), PRE_*, *_backup*, *_PREV*, superseded .ipynb / .py / .md / .html / .zip files, and duplicate Archive folders).
+3. Empty duplicate episode/funnel folders or stray __pycache__ / temporary artifacts in active directories.
+
+Required Output &amp; Actions:
+- Step 1 (Full Listing): Output a complete folder-by-folder table of ALL duplicate and legacy items found (Filename, Current Folder, Type/Size, Canonical Active File It Duplicates, and Action Taken).
+- Step 2 (Active Folder Cleanup): Move every duplicate or legacy item out of active folders into the appropriate subfolder under the single main Wonder And More/Archive/ root (never leaving duplicates in root, Wonder_And_More_GitHub_Pages_Repo/, Skills_And_SOP_Docs/, or assembler folders).
+- Step 3 (Final Clean Verification): List the exact remaining active files in each folder to prove zero duplicates remain anywhere outside Archive/.</code></div>
         </div>
       </div>
     </section>
@@ -708,7 +808,7 @@ Output format:
           <p>Packages your complete active production base into a single <code>.zip</code> saved to Drive and downloaded to your device&mdash;strictly excluding <code>episodes/</code>, <code>Archive/</code>, <code>Keep_Backups/</code>, and <code>__pycache__/</code>.</p>
           <ol class="guide-steps">
             <li>Open <strong>Full Backup Tool Colab</strong> below and run <strong>Cell 1</strong> (mount Drive) and <strong>Cell 2</strong> (generate &amp; download <code>Wonder_And_More_FULL_BASE_BACKUP_YYYY-MM-DD.zip</code>).</li>
-            <li><strong>Included automatically:</strong> active <code>.py</code> assemblers, all Colab <code>.ipynb</code> runners, <code>References/</code> (5-asset kit + <code>Fredoka-Bold.ttf</code>), <code>shared_audio/</code>, <code>watermark_mask/</code>, <code>Skills_And_SOP_Docs/</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and HTML cheat sheets.</li>
+            <li><strong>Included automatically:</strong> <code>versions.json</code>, <code>production_registry.json</code>, active <code>.py</code> assemblers &amp; helpers (<code>wonder_more_shared.py</code>, <code>scaffold_episode.py</code>, <code>parse_funnel_suggestions.py</code>), all Colab <code>.ipynb</code> runners, <code>References/</code> (5-asset kit + <code>Fredoka-Bold.ttf</code>), <code>shared_audio/</code>, <code>watermark_mask/</code>, <code>Skills_And_SOP_Docs/</code>, <code>README.md</code>, <code>AI_AGENT_HANDOVER.md</code>, and HTML cheat sheets.</li>
             <li><strong>Master Guide Doc:</strong> Open <strong>Master Guide v5.0</strong> &rarr; <strong>File &rarr; Download &rarr; .docx / .pdf</strong> to store alongside your zip.</li>
           </ol>
         </div>
@@ -716,19 +816,19 @@ Output format:
         <div class="sub-panel">
           <h4>2. Set Up on a New Laptop, Mobile, or AI Agent</h4>
           <ol class="guide-steps">
-            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>Wonder And More/</code> base folder to <code>My Drive/</code>, open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong> (or CPU for Shorts-Funnel v2.0).</li>
+            <li><strong>New Drive / Mobile (Colab &mdash; Fastest):</strong> Unzip and upload the <code>Wonder And More/</code> base folder to <code>My Drive/</code>, open any Colab runner above, and set <strong>Runtime &rarr; T4 GPU</strong> (or CPU for Shorts-Funnel v1.5).</li>
             <li><strong>Local Laptop (macOS / Linux / Windows):</strong> Install <strong>Python 3.10+</strong> and <strong>FFmpeg</strong> (with <code>libass</code>/<code>libfreetype</code>), then install dependencies:
               <div class="cmd-box"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><code>pip install faster-whisper opencv-python-headless numpy Pillow fonttools</code></div>
             </li>
-            <li><strong>Handover to Any AI Agent:</strong> Share <code>AI_AGENT_HANDOVER.md</code> + both <code>SKILL.md</code> files from <code>Skills_And_SOP_Docs/</code> + <code>Unified_Prompts_Cheat_Sheet_v8_6.md</code> + <code>Master Guide v5.0</code>.</li>
+            <li><strong>Handover to Any AI Agent:</strong> Share <code>AI_AGENT_HANDOVER.md</code> + <code>versions.json</code> + both <code>SKILL.md</code> files from <code>Skills_And_SOP_Docs/</code> + <code>Unified_Prompts_Cheat_Sheet_v8_7.md</code> + <code>Master Guide v5.0</code>.</li>
           </ol>
         </div>
       </div>
 
       <div class="quick-links">
         <a class="ql-btn gold" href="https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414" target="_blank" rel="noopener">&#128230; Run 1-Click Backup Colab</a>
-        <a class="ql-btn" href="https://drive.google.com/file/d/1vJ8FdJrf0XEGigSoc5gQPTpP9FT-rEVl/view?usp=drivesdk" target="_blank" rel="noopener">README.md</a>
-        <a class="ql-btn" href="https://drive.google.com/file/d/1vIH63ajFKD6WTFV1rKsQeKi-XwgEHLU2/view?usp=drivesdk" target="_blank" rel="noopener">AI Agent Handover</a>
+        <a class="ql-btn" href="https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">README.md</a>
+        <a class="ql-btn" href="https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">AI Agent Handover</a>
         <a class="ql-btn outline" href="https://drive.google.com/drive/folders/1zB3kSCRSqQRWLEfWbgpuQFI9_HcZq5c_" target="_blank" rel="noopener">Skills &amp; SOP Docs</a>
         <a class="ql-btn outline" href="https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414" target="_blank" rel="noopener">Master Guide v5.0</a>
         <a class="ql-btn outline" href="https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59" target="_blank" rel="noopener">Wonder And More Notebook</a>
@@ -741,7 +841,8 @@ Output format:
   </footer>
 
   <script>
-    const AUDIT_STORAGE_KEY = 'wm_hub_reference_audit_v2';
+    const AUDIT_STORAGE_KEY = 'wm_hub_reference_audit_v3';
+    const CLEANUP_STORAGE_KEY = 'wm_hub_drift_cleanup_v2';
 
     function copyCmd(btn) {
       const code = btn.parentElement.querySelector('code').innerText;
@@ -754,7 +855,7 @@ Output format:
 
     function loadAuditState() {
       try {
-        const raw = localStorage.getItem(AUDIT_STORAGE_KEY) || localStorage.getItem('wm_hub_reference_audit_v1');
+        const raw = localStorage.getItem(AUDIT_STORAGE_KEY) || localStorage.getItem('wm_hub_reference_audit_v2') || localStorage.getItem('wm_hub_reference_audit_v1');
         if (!raw) return {};
         return JSON.parse(raw);
       } catch (e) {
@@ -765,6 +866,22 @@ Output format:
     function saveAuditState(auditChecks) {
       try {
         localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(auditChecks));
+      } catch (e) {}
+    }
+
+    function loadCleanupState() {
+      try {
+        const raw = localStorage.getItem(CLEANUP_STORAGE_KEY) || localStorage.getItem('wm_hub_drift_cleanup_v1');
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCleanupState(cleanupChecks) {
+      try {
+        localStorage.setItem(CLEANUP_STORAGE_KEY, JSON.stringify(cleanupChecks));
       } catch (e) {}
     }
 
@@ -792,6 +909,30 @@ Output format:
       });
     }
 
+    function updateCleanupUI() {
+      const cbs = Array.from(document.querySelectorAll('[data-cleanup]'));
+      const total = cbs.length;
+      const done = cbs.filter(cb => cb.checked).length;
+      const badge = document.getElementById('cleanupBadge');
+      const pill = document.getElementById('cleanupSummaryPill');
+      if (badge) {
+        badge.textContent = `${done} / ${total} Cleanup Steps Complete`;
+      }
+      if (pill) {
+        if (total > 0 && done === total) {
+          pill.textContent = 'All 5 Cleanup Steps Done';
+          pill.classList.add('synced');
+        } else {
+          pill.textContent = `${done} of ${total} Done`;
+          pill.classList.remove('synced');
+        }
+      }
+      cbs.forEach(cb => {
+        const row = cb.closest('.audit-item');
+        if (row) row.classList.toggle('checked', cb.checked);
+      });
+    }
+
     function resetAuditChecks() {
       saveAuditState({});
       document.querySelectorAll('[data-audit]').forEach(cb => {
@@ -800,14 +941,32 @@ Output format:
       updateAuditUI();
     }
 
+    function resetCleanupChecks() {
+      saveCleanupState({});
+      document.querySelectorAll('[data-cleanup]').forEach(cb => {
+        cb.checked = false;
+      });
+      updateCleanupUI();
+    }
+
+    function markAllCleanupDone() {
+      const next = {};
+      document.querySelectorAll('[data-cleanup]').forEach(cb => {
+        cb.checked = true;
+        next[cb.getAttribute('data-cleanup')] = true;
+      });
+      saveCleanupState(next);
+      updateCleanupUI();
+    }
+
     function runHubSelfAudit() {
       const expectedUrls = [
-        { label: 'Shorts-Funnel Colab v2.0', url: 'https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414' },
-        { label: 'Long-Form Colab v1.10', url: 'https://colab.research.google.com/drive/1ZG2Ozzl0YG0K8B06Mn9MqbKnIzqy34i9?ouid=107554365776648332414' },
-        { label: 'Quick Facts Colab v3.8', url: 'https://colab.research.google.com/drive/1vn_p4CDMUHAj2OBFMtWL00l3OGsfHZfW?ouid=107554365776648332414' },
+        { label: 'Shorts-Funnel Colab v1.5', url: 'https://colab.research.google.com/drive/1rv7Or0w9r19zkPIswIlalKVV8pj3EgXf?ouid=107554365776648332414' },
+        { label: 'Long-Form Colab v1.10', url: 'https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414' },
+        { label: 'Quick Facts Colab v3.8', url: 'https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414' },
         { label: '1-Click Backup Colab', url: 'https://colab.research.google.com/drive/11Z2kg52eD7pgrVL5nIhXIWEOpBRTIRm6?ouid=107554365776648332414' },
-        { label: 'README.md', url: 'https://drive.google.com/file/d/1vJ8FdJrf0XEGigSoc5gQPTpP9FT-rEVl/view?usp=drivesdk' },
-        { label: 'AI Agent Handover', url: 'https://drive.google.com/file/d/1vIH63ajFKD6WTFV1rKsQeKi-XwgEHLU2/view?usp=drivesdk' },
+        { label: 'README.md', url: 'https://docs.google.com/document/d/1UbxzWs2wN9wgXMF1xFpzjfEEOTLGOqtexX6BTeKtaZ4/edit?usp=drivesdk&ouid=107554365776648332414' },
+        { label: 'AI Agent Handover', url: 'https://docs.google.com/document/d/1qxcUZhJIZ5xSokhwmcB7c-9Jm8BCoS5DYX1UKcQb_xA/edit?usp=drivesdk&ouid=107554365776648332414' },
         { label: 'Skills & SOP Docs', url: 'https://drive.google.com/drive/folders/1zB3kSCRSqQRWLEfWbgpuQFI9_HcZq5c_' },
         { label: 'Master Guide v5.0', url: 'https://docs.google.com/document/d/178oheufWCI_oZO62LK2D9odwQmuwaF0WJx-5lQ54yhY/edit?usp=drivesdk&ouid=107554365776648332414' },
         { label: 'Wonder And More Notebook', url: 'https://notebook.google.com/notebook/1a1a34c3-bff1-45ce-becd-0a2d393abd59' }
@@ -820,9 +979,12 @@ Output format:
 
       const bodyText = document.body.innerText;
       const expectedTokens = [
-        'v6.4', 'Colab v3.8',
+        'v6.5', 'Colab v3.8',
         'v1.9', 'Colab v1.10',
-        'v2.0', 'Colab v2.0',
+        'v1.5', 'Colab v1.5',
+        'v1.3', 'SOP v5.5',
+        'versions.json',
+        'production_registry.json',
         'wonder_more_shared.py',
         'Funnel_Shorts/'
       ];
@@ -851,10 +1013,10 @@ Output format:
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const saved = loadAuditState();
+      const savedAudit = loadAuditState();
       document.querySelectorAll('[data-audit]').forEach(cb => {
         const key = cb.getAttribute('data-audit');
-        cb.checked = !!saved[key];
+        cb.checked = !!savedAudit[key];
         cb.addEventListener('change', () => {
           const next = loadAuditState();
           next[key] = cb.checked;
@@ -862,7 +1024,21 @@ Output format:
           updateAuditUI();
         });
       });
+
+      const savedCleanup = loadCleanupState();
+      document.querySelectorAll('[data-cleanup]').forEach(cb => {
+        const key = cb.getAttribute('data-cleanup');
+        cb.checked = !!savedCleanup[key];
+        cb.addEventListener('change', () => {
+          const next = loadCleanupState();
+          next[key] = cb.checked;
+          saveCleanupState(next);
+          updateCleanupUI();
+        });
+      });
+
       updateAuditUI();
+      updateCleanupUI();
     });
   </script>
 </body>
