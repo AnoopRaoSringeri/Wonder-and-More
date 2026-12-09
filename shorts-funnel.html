@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.5 • Colab v1.5 • SOP v5.5)</title>
+<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.6 • Colab v1.5 • SOP v5.5)</title>
 <style>
   :root {
     --navy: #122857;
@@ -143,7 +143,7 @@
   .field-group label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
   .sync-badge { font-size: 9.5px; font-weight: 700; background: #e1e9f8; color: var(--navy); padding: 1px 6px; border-radius: 999px; }
   .mini-btn { background: #fff; border: 1px solid #c9d4e5; color: var(--navy); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer; }
-  .field-group input[type="text"], .field-group textarea { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 15px; font-family: inherit; background: #fff; color: var(--text); }
+  .field-group input[type="text"], .field-group select, .field-group textarea { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 14.5px; font-family: inherit; background: #fff; color: var(--text); }
   .field-group textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
   .preview-wrap { padding: 10px 14px 12px; background: #fff; }
   .prompt-preview {
@@ -175,7 +175,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.5 &bull; Colab v1.5 &bull; SOP v5.5</span>
+        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.6 &bull; Colab v1.5 &bull; SOP v5.5</span>
         <h1>Long-Form to Shorts Funnel Cheat Sheet (35&ndash;45s)</h1>
       </div>
       <div class="header-actions">
@@ -186,7 +186,7 @@
     </div>
     <div class="progress-wrap" onclick="openChecklistHub()" title="Tap to open/close grouped checklist">
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
-      <div class="progress-text" id="progressText">0/10 (0%)</div>
+      <div class="progress-text" id="progressText">0/11 (0%)</div>
     </div>
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Progress</a>
@@ -194,7 +194,7 @@
       <a class="nav-pill" href="#phase1">1. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase2">2. 9:16 Visual Prompts</a>
       <a class="nav-pill" href="#phase3">3. Colab v1.5 Render</a>
-      <a class="nav-pill" href="#phase4">4. SEO &amp; Registry</a>
+      <a class="nav-pill" href="#phase4">4. Thumbnails, SEO &amp; Log</a>
     </nav>
   </div>
 </header>
@@ -211,7 +211,7 @@
 
   <details class="hub-card" id="checklistHub">
     <summary>
-      <span class="summary-left">&#9745; Shorts-Funnel Production Checklist <span class="grp-count" id="hubTotalBadge">0/10 Done</span></span>
+      <span class="summary-left">&#9745; Shorts-Funnel Production Checklist <span class="grp-count" id="hubTotalBadge">0/11 Done</span></span>
       <span class="summary-right"><span>Tap to Expand / Collapse</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="hub-body">
@@ -234,9 +234,10 @@
       </details>
 
       <details class="chk-group" data-group="g3" open>
-        <summary><span>Phase 4 &mdash; YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/4</span></summary>
+        <summary><span>Phase 4 &mdash; 9:16 Thumbnails, YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> (or <code>outputs/</code>) to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>Figure_1A</code> + <code>Figure_1B</code> + <code>Figure_3</code>; plus <code>Figure_2</code> if stickmen appear) and saved to <code>05_Final/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> (or <code>outputs/</code>) to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs in <code>production_registry.json</code>, <code>meta.json</code>, &amp; the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
@@ -274,12 +275,12 @@
             ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
             │   ├── assets/         # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
             │   ├── script.txt      # Verbatim narration reference for Whisper alignment
-            │   ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 (mirrored from outputs/)
+            │   ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
             │   └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync
             └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
                 ├── assets/         # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
                 ├── script.txt      # Verbatim narration reference for Whisper alignment
-                ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 (mirrored from outputs/)
+                ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
                 └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
       </div>
     </div>
@@ -363,10 +364,47 @@
 
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>YouTube Studio SEO, Registry &amp; Notebook Tracker Log</h2></div>
-      <span class="phase-meta">Education / None</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Thumbnails, YouTube Studio SEO, Registry &amp; Notebook Tracker Log</h2></div>
+      <span class="phase-meta">9:16 CTR Cover &bull; Education / None</span>
     </div>
     <div class="phase-body">
+      <div class="prompt-box highlight-new" id="box_p3b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 3B</span> Structured Google Flow 9:16 CTR Thumbnail Prompt (FN01 &amp; FN02)</div>
+          <span class="prompt-where">Google Flow (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <label for="p3b_slot">Funnel Slot</label>
+              <select id="p3b_slot" data-field="p3b_slot">
+                <option value="FN01">Funnel #1 (FN01)</option>
+                <option value="FN02">Funnel #2 (FN02)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="p3b_stickmen">Supporting Stickmen (Figure 2)</label>
+              <select id="p3b_stickmen" data-field="p3b_stickmen">
+                <option value="no">No stickmen (Wonder + scene/diagram only)</option>
+                <option value="yes">Include Stickmen (Attach Figure_2_Stickmen_Reference.png)</option>
+              </select>
+            </div>
+          </div>
+          <div class="inputs-row">
+            <div class="field-group"><label for="p3b_title">Short Title / Topic Hook</label><input type="text" id="p3b_title" data-field="p3b_title" placeholder="e.g., How One Botanist in Disguise Stole China's Tea Secret"></div>
+            <div class="field-group"><label for="p3b_headline">3–4 Word Thumbnail Headline (ALL CAPS)</label><input type="text" id="p3b_headline" data-field="p3b_headline" placeholder="e.g., STOLE CHINA'S TEA SECRET"></div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="p3b_scene">Visual Paradox / Scene Contrast Around Wonder</label><button type="button" class="mini-btn" onclick="clearField('p3b_scene')">Clear</button></div>
+            <textarea id="p3b_scene" data-field="p3b_scene" placeholder="Describe the high-CTR visual contrast around Wonder (e.g., Wonder looking in surprise at a glowing glass Wardian case filled with tea seedlings beside a misty mountain path and coastal ship)..."></textarea>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_p3b"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3b', this)">&#128203; Copy Google Flow Thumbnail Prompt</button></div>
+        </div>
+      </div>
+
       <div class="prompt-box" id="box_p3a">
         <div class="prompt-header">
           <div class="prompt-label"><span class="prompt-tag">PROMPT 3A</span> Generate Shorts-Funnel Titles, Descriptions &amp; Pinned Comments</div>
@@ -407,13 +445,22 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_shorts_funnel_v1_5_state';
-const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state', 'wm_shorts_funnel_v1_3_state', 'wm_shorts_funnel_v1_2_state'];
+const STORAGE_KEY = 'wm_shorts_funnel_v1_6_state';
+const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v1_5_state', 'wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state', 'wm_shorts_funnel_v1_3_state'];
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
   sync: { lf_id: 'LF01', folder: 'LF01_Plant_Heists_Built_Empires', lf_url: 'https://youtu.be/bBG7epbGTJY' },
-  fields: { p2a_angles: '', p4_sf1_url: '', p4_sf2_url: '' },
+  fields: {
+    p2a_angles: '',
+    p3b_slot: 'FN01',
+    p3b_stickmen: 'no',
+    p3b_title: '',
+    p3b_headline: '',
+    p3b_scene: '',
+    p4_sf1_url: '',
+    p4_sf2_url: ''
+  },
   checks: {}
 };
 
@@ -486,6 +533,55 @@ DELIVERABLES REQUIRED:
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
+  if (id === 'p3b') {
+    const slot = fmtVal(f.p3b_slot, 'FN01');
+    const useStickmen = (f.p3b_stickmen || 'no') === 'yes';
+    const titleVal = fmtVal(f.p3b_title, '[INSERT FUNNEL SHORT TITLE]', true);
+    const headlineVal = fmtVal(f.p3b_headline, '[INSERT 3-4 WORD HEADLINE]', true);
+    const sceneVal = fmtVal(f.p3b_scene, 'Wonder in his khaki explorer shirt and dark navy utility vest holding a brass magnifying glass, leaning forward in amazed curiosity beside a dramatic visual paradox illustrating the story in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7).', false);
+
+    const stickmanBlockRaw = useStickmen
+      ? `
+PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
+"Use the attached Wonder & More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Do not turn the characters into ordinary cartoon people or realistic humans."
+`
+      : '';
+    const stickmanBlockHtml = useStickmen
+      ? `
+PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
+"Use the attached Wonder &amp; More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Do not turn the characters into ordinary cartoon people or realistic humans."
+`
+      : '';
+
+    return {
+      raw: `Target Filename: ${lf.raw}_${slot.raw}_Thumbnail_9x16_CTR_APPROVED.png
+
+PERMANENT WONDER IDENTITY & FACIAL HAIR LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
+"Use the attached Wonder & More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions. FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble. Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
+${stickmanBlockRaw}
+HIGH-CTR SCENE & WONDER COMPOSITION:
+High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.raw}". ${sceneVal.raw} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
+
+MANDATORY BRANDING & TYPOGRAPHY (Attach Figure_3_Typography_Reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
+- UPPER-MIDDLE FOCAL HEADLINE: Display "${headlineVal.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) with 1–2 Golden Yellow (#FFBC3D) emphasis words, thick Deep Navy (#122857) outline, and subtle drop shadow. Do NOT add duplicate episode tags.
+
+Aspect ratio: 9:16. Keep bottom-right corner completely clear of text and watermarks.`,
+      html: `Target Filename: ${lf.html}_${slot.html}_Thumbnail_9x16_CTR_APPROVED.png
+
+PERMANENT WONDER IDENTITY &amp; FACIAL HAIR LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
+"Use the attached Wonder &amp; More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions. FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble. Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
+${stickmanBlockHtml}
+HIGH-CTR SCENE &amp; WONDER COMPOSITION:
+High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.html}". ${sceneVal.html} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
+
+MANDATORY BRANDING &amp; TYPOGRAPHY (Attach Figure_3_Typography_Reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
+- UPPER-MIDDLE FOCAL HEADLINE: Display "${headlineVal.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) with 1–2 Golden Yellow (#FFBC3D) emphasis words, thick Deep Navy (#122857) outline, and subtle drop shadow. Do NOT add duplicate episode tags.
+
+Aspect ratio: 9:16. Keep bottom-right corner completely clear of text and watermarks.`
+    };
+  }
   if (id === 'p3a') {
     return {
       raw: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 & FN02)
@@ -536,7 +632,7 @@ Confirm once permanently saved to Drive registry and Notebook.`
 }
 
 function renderAllPrompts() {
-  ['p1b','p2a','p3a','p4'].forEach(id => { const el = document.getElementById('preview_' + id); if (el) el.innerHTML = buildPrompt(id).html; });
+  ['p1b','p2a','p3b','p3a','p4'].forEach(id => { const el = document.getElementById('preview_' + id); if (el) el.innerHTML = buildPrompt(id).html; });
 }
 
 function updateProgress() {
@@ -591,7 +687,7 @@ function resetForNewFunnel() {
   const m = (state.sync.lf_id || '').trim().match(/^(LF)(\d+)$/i);
   if (m) nextId = 'LF' + String(parseInt(m[2], 10) + 1).padStart(2, '0');
   state.sync = { lf_id: nextId, folder: '', lf_url: '' };
-  state.fields = { p2a_angles: '', p4_sf1_url: '', p4_sf2_url: '' };
+  state.fields = { p2a_angles: '', p3b_slot: 'FN01', p3b_stickmen: 'no', p3b_title: '', p3b_headline: '', p3b_scene: '', p4_sf1_url: '', p4_sf2_url: '' };
   document.querySelectorAll('[data-check]:not([data-keep="1"])').forEach(cb => delete state.checks[cb.getAttribute('data-check')]);
   saveState(); syncUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`Ready for ${nextId} Funnels!`);
