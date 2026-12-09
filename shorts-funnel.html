@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v2.0 • Colab v2.0)</title>
+<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.5 • Colab v1.5 • SOP v5.5)</title>
 <style>
   :root {
     --navy: #122857;
@@ -26,114 +26,57 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 70px;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 70px; -webkit-font-smoothing: antialiased;
   }
   header {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
-    color: var(--cream);
-    padding: 16px 16px 12px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    color: var(--cream); padding: 16px 16px 12px; position: sticky; top: 0; z-index: 100;
     box-shadow: 0 4px 16px rgba(11, 25, 56, 0.25);
   }
   .header-inner { max-width: 880px; margin: 0 auto; }
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
   .brand-badge {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--navy-dark);
-    font-weight: 800;
-    font-size: 10.5px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-bottom: 4px;
+    display: inline-block; background: var(--gold); color: var(--navy-dark); font-weight: 800;
+    font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
   }
   h1 { margin: 0; font-size: 19px; font-weight: 800; color: #fff; line-height: 1.2; }
   .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
   .btn-hdr {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 7px 11px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
+    background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center;
   }
   .btn-hdr.gold-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
   .btn-hdr:active { transform: scale(0.97); }
   .progress-wrap { margin-top: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .progress-bar-bg {
-    flex: 1; height: 8px; background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px; overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%; width: 0%; background: var(--gold);
-    border-radius: 999px; transition: width 0.25s ease;
-  }
+  .progress-bar-bg { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.18); border-radius: 999px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease; }
   .progress-text { font-size: 12px; font-weight: 700; color: var(--gold); min-width: 82px; text-align: right; }
-  .nav-pills {
-    display: flex; gap: 6px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none;
-  }
+  .nav-pills { display: flex; gap: 6px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none; }
   .nav-pills::-webkit-scrollbar { display: none; }
   .nav-pill {
-    text-decoration: none; color: var(--cream);
-    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    text-decoration: none; color: var(--cream); background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16); padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
   }
   .nav-pill:hover, .nav-pill:active { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
   main { max-width: 880px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
-  .session-card {
-    background: var(--navy); color: var(--cream); border-radius: var(--radius);
-    padding: 14px 16px; box-shadow: var(--shadow);
-  }
-  .session-title {
-    font-size: 12px; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px;
-  }
+  .session-card { background: var(--navy); color: var(--cream); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .session-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px; }
   .session-grid { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px; }
   @media (max-width: 640px) { .session-grid { grid-template-columns: 1fr; } }
-  .session-card label {
-    display: block; font-size: 11px; font-weight: 700;
-    color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase;
-  }
+  .session-card label { display: block; font-size: 11px; font-weight: 700; color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase; }
   .session-card input {
-    width: 100%; padding: 9px 11px; border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1);
-    color: #fff; font-size: 15px; font-family: inherit;
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; font-family: inherit;
   }
   .session-card input::placeholder { color: rgba(253, 243, 231, 0.45); }
-  .session-card input:focus {
-    outline: none; border-color: var(--gold); background: rgba(255, 255, 255, 0.16);
-  }
-  details.hub-card {
-    background: var(--card); border: 2px solid var(--gold);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    overflow: hidden; scroll-margin-top: 135px;
-  }
+  .session-card input:focus { outline: none; border-color: var(--gold); background: rgba(255, 255, 255, 0.16); }
+  details.hub-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
   details.hub-card > summary {
-    list-style: none; cursor: pointer; background: var(--amber-bg);
-    padding: 13px 16px; display: flex; justify-content: space-between;
-    align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--navy);
+    list-style: none; cursor: pointer; background: var(--amber-bg); padding: 13px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--navy);
   }
   details.hub-card > summary::-webkit-details-marker { display: none; }
   .summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -142,105 +85,54 @@
   details[open] > summary .chevron { transform: rotate(180deg); }
   .hub-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); }
   details.chk-group { border: 1px solid var(--border); border-radius: 10px; background: #fcfaf7; overflow: hidden; }
-  details.chk-group > summary {
-    list-style: none; cursor: pointer; padding: 9px 12px; display: flex;
-    justify-content: space-between; align-items: center; font-size: 13px;
-    font-weight: 800; color: var(--navy); background: #f7f4ee;
-  }
+  details.chk-group > summary { list-style: none; cursor: pointer; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--navy); background: #f7f4ee; }
   details.chk-group > summary::-webkit-details-marker { display: none; }
-  .grp-count {
-    font-size: 11px; font-weight: 800; padding: 2px 8px;
-    border-radius: 999px; background: #e8eef9; color: var(--navy);
-  }
+  .grp-count { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e8eef9; color: var(--navy); }
   .grp-count.done { background: var(--green); color: #fff; }
   .chk-group-list { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .check-item {
-    display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
-    background: #fff; border: 1px solid var(--border); border-radius: 8px;
-    cursor: pointer; transition: background 0.15s, border-color 0.15s;
-  }
+  .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
   .check-item.checked { background: var(--green-bg); border-color: #b7e4c7; }
   .check-item.checked .check-text { text-decoration: line-through; color: #2f5e41; }
   .check-item input[type="checkbox"] { width: 19px; height: 19px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
   .check-text { font-size: 13.5px; color: var(--text); }
-  details.ref-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    overflow: hidden; scroll-margin-top: 135px;
-  }
-  details.ref-card > summary {
-    list-style: none; cursor: pointer; background: #faf7f2;
-    padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  }
+  details.ref-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
+  details.ref-card > summary { list-style: none; cursor: pointer; background: #faf7f2; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   details.ref-card > summary::-webkit-details-marker { display: none; }
   .ref-body { padding: 14px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
-  .phase-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    overflow: hidden; scroll-margin-top: 135px;
-  }
-  .phase-header {
-    background: #faf7f2; border-bottom: 1px solid var(--border);
-    padding: 12px 16px; display: flex; justify-content: space-between;
-    align-items: center; gap: 10px; flex-wrap: wrap;
-  }
+  .phase-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 135px; }
+  .phase-header { background: #faf7f2; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .phase-title-wrap { display: flex; align-items: center; gap: 9px; }
-  .phase-num {
-    background: var(--navy); color: var(--gold); font-weight: 800;
-    font-size: 11.5px; padding: 3px 9px; border-radius: 7px; white-space: nowrap;
-  }
+  .phase-num { background: var(--navy); color: var(--gold); font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 7px; white-space: nowrap; }
   .phase-header h2, .ref-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--navy); }
-  .phase-meta {
-    font-size: 11.5px; font-weight: 700; color: var(--muted);
-    background: #efeae1; padding: 3px 9px; border-radius: 999px;
-  }
+  .phase-meta { font-size: 11.5px; font-weight: 700; color: var(--muted); background: #efeae1; padding: 3px 9px; border-radius: 999px; }
   .phase-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .steps-card {
-    background: #f8fafd; border: 1.5px solid #d5e0f2;
-    border-radius: 11px; padding: 12px 14px;
-  }
-  .steps-card h4 {
-    margin: 0 0 8px; font-size: 12.5px; font-weight: 800;
-    color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px;
-  }
+  .steps-card { background: #f8fafd; border: 1.5px solid #d5e0f2; border-radius: 11px; padding: 12px 14px; }
+  .steps-card h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
   .steps-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--text); }
   .steps-list li { margin-bottom: 6px; }
   .steps-list li:last-child { margin-bottom: 0; }
-  .steps-list code {
-    background: #e9eff9; color: var(--navy-dark);
-    padding: 1px 5px; border-radius: 4px; font-size: 12px;
-  }
+  .steps-list code { background: #e9eff9; color: var(--navy-dark); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
   .tree-box {
-    margin: 8px 0 0; padding: 10px 12px; background: #0f2147; color: #FDF3E7;
-    border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11.5px; line-height: 1.5; white-space: pre; overflow-x: auto;
+    margin: 8px 0 0; padding: 10px 12px; background: #0f2147; color: #FDF3E7; border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre; overflow-x: auto;
   }
   .tree-box .hl { color: #FFBC3D; font-weight: 700; }
-  .hook-check-line {
-    background: var(--navy); color: var(--cream); border-left: 5px solid var(--gold);
-    border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 600;
-  }
+  .hook-check-line { background: var(--navy); color: var(--cream); border-left: 5px solid var(--gold); border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 600; }
   .hook-check-line strong { color: var(--gold); }
   .colab-banner {
-    background: linear-gradient(135deg, #0f2552 0%, #1d3c7a 100%);
-    color: var(--cream); border-radius: 12px; padding: 14px 16px;
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; flex-wrap: wrap; border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, #0f2552 0%, #1d3c7a 100%); color: var(--cream); border-radius: 12px;
+    padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border: 1.5px solid var(--gold);
   }
   .colab-banner-text { font-size: 13px; flex: 1; min-width: 220px; }
   .colab-banner-text strong { color: var(--gold); display: block; font-size: 14.5px; margin-bottom: 3px; }
   .btn-colab {
-    background: var(--gold); color: var(--navy-dark); text-decoration: none;
-    font-weight: 800; font-size: 13.5px; padding: 10px 16px; border-radius: 10px;
-    white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: var(--navy-dark); text-decoration: none; font-weight: 800; font-size: 13.5px;
+    padding: 10px 16px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
   }
   .btn-colab:active { transform: scale(0.97); }
   .prompt-box { border: 1.5px solid #d5dce8; border-radius: 12px; background: #fbfcfe; overflow: hidden; }
   .prompt-box.highlight-new { border: 2px solid var(--gold); box-shadow: 0 4px 12px rgba(255, 188, 61, 0.14); }
-  .prompt-header {
-    background: var(--navy); color: #fff; padding: 9px 14px;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
+  .prompt-header { background: var(--navy); color: #fff; padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .prompt-label { font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .prompt-tag { background: var(--gold); color: var(--navy-dark); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
   .prompt-where { font-size: 11px; color: rgba(253, 243, 231, 0.85); font-weight: 600; }
@@ -250,29 +142,21 @@
   .field-label-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .field-group label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
   .sync-badge { font-size: 9.5px; font-weight: 700; background: #e1e9f8; color: var(--navy); padding: 1px 6px; border-radius: 999px; }
-  .mini-btn {
-    background: #fff; border: 1px solid #c9d4e5; color: var(--navy);
-    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer;
-  }
-  .field-group input[type="text"], .field-group textarea {
-    width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px;
-    font-size: 15px; font-family: inherit; background: #fff; color: var(--text);
-  }
+  .mini-btn { background: #fff; border: 1px solid #c9d4e5; color: var(--navy); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer; }
+  .field-group input[type="text"], .field-group textarea { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 15px; font-family: inherit; background: #fff; color: var(--text); }
   .field-group textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
   .preview-wrap { padding: 10px 14px 12px; background: #fff; }
   .prompt-preview {
-    margin: 0; padding: 10px 12px; background: #f8f9fb; border: 1px solid #e2e8f0;
-    border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
-    color: #1e293b; max-height: 260px; overflow-y: auto;
+    margin: 0; padding: 10px 12px; background: #f8f9fb; border: 1px solid #e2e8f0; border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; line-height: 1.5;
+    white-space: pre-wrap; word-break: break-word; color: #1e293b; max-height: 260px; overflow-y: auto;
   }
   .filled-val { background: var(--gold-soft); color: var(--navy-dark); font-weight: 700; padding: 0 3px; border-radius: 3px; border-bottom: 1.5px solid var(--gold); }
   .empty-val { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 0 3px; border-radius: 3px; }
   .copy-bar { margin-top: 9px; display: flex; gap: 8px; }
   .btn-copy {
-    flex: 1; background: var(--navy); color: #fff; border: none;
-    padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 800;
-    cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+    flex: 1; background: var(--navy); color: #fff; border: none; padding: 11px 14px; border-radius: 10px;
+    font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 7px;
   }
   .btn-copy:hover { background: var(--navy-light); }
   .btn-copy.copied { background: var(--green); color: #fff; }
@@ -291,7 +175,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; Funnel v2.0 &bull; Colab v2.0</span>
+        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.5 &bull; Colab v1.5 &bull; SOP v5.5</span>
         <h1>Long-Form to Shorts Funnel Cheat Sheet (35&ndash;45s)</h1>
       </div>
       <div class="header-actions">
@@ -306,11 +190,11 @@
     </div>
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Progress</a>
-      <a class="nav-pill" href="#phase0">0. Folder Tree</a>
+      <a class="nav-pill" href="#phase0">0. Folder Tree &amp; Manifest</a>
       <a class="nav-pill" href="#phase1">1. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase2">2. 9:16 Visual Prompts</a>
-      <a class="nav-pill" href="#phase3">3. Colab v2.0 Render</a>
-      <a class="nav-pill" href="#phase4">4. SEO &amp; Log</a>
+      <a class="nav-pill" href="#phase3">3. Colab v1.5 Render</a>
+      <a class="nav-pill" href="#phase4">4. SEO &amp; Registry</a>
     </nav>
   </div>
 </header>
@@ -319,18 +203,9 @@
   <section class="session-card">
     <div class="session-title">Active Shorts-Funnel Session (Auto-Syncs Across All Prompts)</div>
     <div class="session-grid">
-      <div>
-        <label for="global_lf_id">Source LF ID</label>
-        <input type="text" id="global_lf_id" data-sync="lf_id" placeholder="e.g., LF01">
-      </div>
-      <div>
-        <label for="global_folder">Source LF Folder</label>
-        <input type="text" id="global_folder" data-sync="folder" placeholder="e.g., LF01_Plant_Heists_Built_Empires">
-      </div>
-      <div>
-        <label for="global_lf_url">Live LF YouTube URL</label>
-        <input type="text" id="global_lf_url" data-sync="lf_url" placeholder="https://youtu.be/bBG7epbGTJY">
-      </div>
+      <div><label for="global_lf_id">Source LF ID</label><input type="text" id="global_lf_id" data-sync="lf_id" placeholder="e.g., LF01"></div>
+      <div><label for="global_folder">Source LF Folder</label><input type="text" id="global_folder" data-sync="folder" placeholder="e.g., LF01_Plant_Heists_Built_Empires"></div>
+      <div><label for="global_lf_url">Live LF YouTube URL</label><input type="text" id="global_lf_url" data-sync="lf_url" placeholder="https://youtu.be/bBG7epbGTJY"></div>
     </div>
   </section>
 
@@ -341,77 +216,75 @@
     </summary>
     <div class="hub-body">
       <details class="chk-group" data-group="g1" open>
-        <summary><span>Phase 1 &mdash; Scripts &amp; Riko TTS Audio</span><span class="grp-count" id="cnt_g1">0/3</span></summary>
+        <summary><span>Phase 1 &mdash; Scripts, funnels.json &amp; Riko TTS Audio</span><span class="grp-count" id="cnt_g1">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles from the Long-Form video (90&ndash;105 words each, 0:00&ndash;0:03 Cold Hook + Funnel Closer).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) &amp; saved <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Generated both ~40s <strong>Riko</strong> audio clips in Google AI Studio (<code>gemini-3.8-flash-tts</code>, Temp 0.3, locked Style Prompt).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) and ran Colab v2.0 Cell 2.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) &amp; validated via <code>parse_funnel_suggestions.py</code> / Colab v1.5 Cell 2.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g2" open>
-        <summary><span>Phase 2 &amp; 3 &mdash; New 9:16 Visuals &amp; Shared Auto-Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
+        <summary><span>Phase 2 &amp; 3 &mdash; New 9:16 Visuals &amp; Shared Auto-Render (Colab v1.5)</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated fresh <code>9:16</code> vertical stills in Google Flow (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/assets/</code> folder.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v2.0 Cell 3 (inherits <code>wonder_more_shared.py</code> + <code>wonder_more_config.json</code> &amp; calls <code>assemble_short.py</code> directly).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v1.5 Cell 3 (inherits <code>wonder_more_shared.py</code> v1.3 + <code>wonder_more_config.json</code> &amp; calls <code>assemble_short.py</code> v3.8 directly).</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g3" open>
-        <summary><span>Phase 4 &mdash; YouTube Studio Upload, Related Video &amp; Log</span><span class="grp-count" id="cnt_g3">0/4</span></summary>
+        <summary><span>Phase 4 &mdash; YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/4</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> (or <code>outputs/</code>) to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Logged both published Funnel Shorts in the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs in <code>production_registry.json</code>, <code>meta.json</code>, &amp; the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab v2.0</strong> (<code>Wonder_And_More_Shorts_Funnel_Colab_v2_0.ipynb</code>) in Drive.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>wonder_more_shared.py</code>, <code>wonder_more_config.json</code>, <code>assemble_short.py</code> &amp; <code>Fredoka-Bold.ttf</code> exist in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab v1.5</strong> (<code>Wonder_And_More_Shorts_Funnel_Colab_v1_5.ipynb</code>) in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>wonder_more_shared.py</code> (v1.3), <code>wonder_more_config.json</code>, <code>parse_funnel_suggestions.py</code>, <code>assemble_short.py</code> (v3.8) &amp; <code>Fredoka-Bold.ttf</code> exist in Drive.</span></label>
         </div>
       </details>
     </div>
   </details>
 
-  <!-- PHASE 0 -->
   <details class="ref-card" id="phase0">
     <summary>
-      <div class="phase-title-wrap">
-        <span class="phase-num">PHASE 0</span>
-        <span class="ref-title">Nested Long-Form Funnel_Shorts/ Path &amp; Shared Base Config</span>
-      </div>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 0</span><span class="ref-title">Nested Long-Form Funnel_Shorts/ Path, funnels.json &amp; Shared Config</span></div>
       <span class="summary-right"><span class="phase-meta">Auto-Discovered</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="ref-body">
       <div class="steps-card">
-        <h4>Nested Episode Folder Layout (Matches Quick Facts &amp; Auto-Scanned in Colab v2.0)</h4>
+        <h4>Nested Episode Folder Layout &amp; Funnel Manifest (Auto-Scanned in Colab v1.5)</h4>
         <pre class="tree-box">Wonder And More/
-├── wonder_more_shared.py &larr; Base shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
-├── wonder_more_config.json &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
-├── Wonder_And_More_AutoAssembler_v1/assemble_short.py &larr; Reused directly (zero duplicated logic)
+├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Seamless Flow v1 manifest &amp; unified registry
+├── <span class="hl">wonder_more_shared.py</span> (v1.3) &larr; Shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
+├── <span class="hl">wonder_more_config.json</span> &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
+├── <span class="hl">parse_funnel_suggestions.py</span> &larr; Validates &amp; scaffolds from <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>
+├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/funnels.json</span> &larr; Prompt 5B machine-readable funnel manifest
+├── Wonder_And_More_AutoAssembler_v1/<span class="hl">assemble_short.py</span> (v3.8) &larr; Reused directly (zero duplicated logic)
 └── Wonder_And_More_LongForm_Assembler_v1/episodes/
-    └── <span class="hl">&lt;LF_FOLDER&gt;/</span> # e.g., LF01_Plant_Heists_Built_Empires/
+    └── <span class="hl">&lt;LF_FOLDER&gt;/</span>              # e.g., LF01_Plant_Heists_Built_Empires/
         └── <span class="hl">Funnel_Shorts/</span>
-            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
-            │   ├── assets/ # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
-            │   ├── prompts/ # Saved 9:16 Flow prompt for FN01
-            │   ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4
-            │   └── episode.json # Auto-generated config inheriting wonder_more_shared.py
-            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
-                ├── assets/ # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
-                ├── prompts/ # Saved 9:16 Flow prompt for FN02
-                ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4
-                └── episode.json # Auto-generated config inheriting wonder_more_shared.py</pre>
+            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span>      # e.g., LF01_FN01/
+            │   ├── assets/        # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+            │   ├── prompts/       # Saved 9:16 Flow prompt for FN01
+            │   ├── 05_Final/      # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 (or outputs/)
+            │   └── episode.json   # Auto-generated config inheriting wonder_more_shared.py
+            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span>      # e.g., LF01_FN02/
+                ├── assets/        # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                ├── prompts/       # Saved 9:16 Flow prompt for FN02
+                ├── 05_Final/      # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 (or outputs/)
+                └── episode.json   # Auto-generated config inheriting wonder_more_shared.py</pre>
       </div>
     </div>
   </details>
 
-  <!-- PHASE 1 -->
   <section class="phase-card" id="phase1">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 1</span><h2>Write Funnel Scripts &amp; Riko TTS Audio</h2></div>
@@ -434,7 +307,6 @@
     </div>
   </section>
 
-  <!-- PHASE 2: NEW 9:16 VISUAL PROMPTS SECTION -->
   <section class="phase-card" id="phase2">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">PHASE 2</span><h2>New 9:16 Funnel Visual Prompts (Dedicated Per-Funnel Stills)</h2></div>
@@ -443,7 +315,7 @@
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p2a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Dedicated 9:16 Google Flow Prompts + Colab v2.0 Setup</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Dedicated 9:16 Google Flow Prompts + funnels.json / Colab v1.5 Setup</div>
           <span class="prompt-where">Paste in Gemini</span>
         </div>
         <div class="inputs-panel">
@@ -453,7 +325,7 @@
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (FN01 &amp; FN02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
-            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt inside episodes/<LF_FOLDER>/Funnel_Shorts/<LF_ID>_FN0X/assets/..."></textarea>
+            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt inside episodes/<LF_FOLDER>/Funnel_Shorts/<LF_ID>_FN0X/assets/ and Short_funnels/<LF_ID>/funnels.json..."></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -464,36 +336,34 @@
     </div>
   </section>
 
-  <!-- PHASE 3: COLAB v2.0 AUTO-SETUP & SHARED RENDERER -->
   <section class="phase-card" id="phase3">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v2.0 (Nested LF Path + Base Shared Config)</h2></div>
-      <span class="phase-meta">Inherits wonder_more_shared.py</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v1.5 (Nested LF Path + Short_funnels Manifest)</h2></div>
+      <span class="phase-meta">Inherits wonder_more_shared.py v1.3</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Shorts-Funnel Colab v2.0</strong>
-          Resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code> inside the parent Long-Form episode folder, inherits fonts, captions, safe zones, and LUFS from <code>wonder_more_shared.py</code> / <code>wonder_more_config.json</code>, and calls <code>assemble_short.assemble_episode()</code> directly with zero duplicated code.
+          <strong>&#128640; Shorts-Funnel Colab v1.5</strong>
+          Auto-loads <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> via <code>parse_funnel_suggestions.py</code>, resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code>, inherits fonts, captions, safe zones, and LUFS from <code>wonder_more_shared.py</code> (v1.3) / <code>wonder_more_config.json</code>, and calls <code>assemble_short.py</code> (v3.8) directly.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1A8UAxNYQoneL_QneRd3iEDNEP8duShQx?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v2.0</a>
+        <a class="btn-colab" href="https://colab.research.google.com/drive/1rv7Or0w9r19zkPIswIlalKVV8pj3EgXf?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v1.5</a>
       </div>
 
       <div class="steps-card">
         <h4>Automated 3-Step Run</h4>
         <ol class="steps-list">
-          <li><strong>Run Cell 1 &amp; Cell 2:</strong> Loads base shared config (<code>wonder_more_shared.py</code> + <code>wonder_more_config.json</code>), resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, scaffolds <code>&lt;LF_ID&gt;_FN01/</code> &amp; <code>&lt;LF_ID&gt;_FN02/</code> (<code>assets/</code>, <code>prompts/</code>, <code>05_Final/</code>), and locates matching Riko WAVs.</li>
+          <li><strong>Run Cell 1 &amp; Cell 2:</strong> Loads base shared config (<code>wonder_more_shared.py</code> v1.3 + <code>wonder_more_config.json</code>), validates <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> via <code>parse_funnel_suggestions.py</code>, resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code>, scaffolds <code>&lt;LF_ID&gt;_FN01/</code> &amp; <code>&lt;LF_ID&gt;_FN02/</code>, and locates matching Riko WAVs.</li>
           <li><strong>Generate 9:16 Stills in Google Flow:</strong> Paste each funnel's 9:16 prompt (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear) and drop the PNGs into that funnel's <code>assets/</code> folder.</li>
-          <li><strong>Run Cell 3:</strong> Auto-builds <code>episode.json</code> from shared defaults (with optional per-funnel overrides) and runs <code>assemble_short.assemble_episode()</code> directly into <code>05_Final/</code>.</li>
+          <li><strong>Run Cell 3:</strong> Auto-builds <code>episode.json</code> from shared defaults and runs <code>assemble_short.py</code> (v3.8) directly, upserting <code>production_registry.json</code>.</li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- PHASE 4 -->
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>YouTube Studio SEO &amp; Notebook Tracker Log</h2></div>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>YouTube Studio SEO, Registry &amp; Notebook Tracker Log</h2></div>
       <span class="phase-meta">Education / None</span>
     </div>
     <div class="phase-body">
@@ -516,7 +386,7 @@
 
       <div class="prompt-box" id="box_p4">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Log Published Funnel Shorts to Tracker</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4</span> Log Published Funnel Shorts to Registry &amp; Tracker</div>
           <span class="prompt-where">Gemini + Wonder And More Notebook open</span>
         </div>
         <div class="inputs-panel">
@@ -537,26 +407,25 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_shorts_funnel_v2_0_state';
+const STORAGE_KEY = 'wm_shorts_funnel_v1_5_state';
+const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state', 'wm_shorts_funnel_v1_3_state', 'wm_shorts_funnel_v1_2_state'];
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
-  sync: {
-    lf_id: 'LF01',
-    folder: 'LF01_Plant_Heists_Built_Empires',
-    lf_url: 'https://youtu.be/bBG7epbGTJY'
-  },
-  fields: {
-    p2a_angles: '',
-    p4_sf1_url: '',
-    p4_sf2_url: ''
-  },
+  sync: { lf_id: 'LF01', folder: 'LF01_Plant_Heists_Built_Empires', lf_url: 'https://youtu.be/bBG7epbGTJY' },
+  fields: { p2a_angles: '', p4_sf1_url: '', p4_sf2_url: '' },
   checks: {}
 };
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wm_shorts_funnel_v1_4_state') || localStorage.getItem('wm_shorts_funnel_v1_3_state') || localStorage.getItem('wm_shorts_funnel_v1_2_state');
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_FUNNEL_KEYS) {
+        const v = localStorage.getItem(k);
+        if (v) { raw = v; break; }
+      }
+    }
     if (raw) {
       const saved = JSON.parse(raw);
       state.sync = { ...state.sync, ...(saved.sync || {}) };
@@ -590,33 +459,33 @@ function buildPrompt(id) {
   if (id === 'p2a') {
     const angles = fmtVal(f.p2a_angles, '[PASTE 2 FUNNEL SCRIPTS / ANGLES ABOVE]', true);
     return {
-      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v2.0 CONFIG
+      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.raw}/funnels.json (COLAB v1.5)
 
 Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
 Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.raw}/Funnel_Shorts/${lf.raw}_FN0X/assets/
+Manifest Path: Short_funnels/${lf.raw}/funnels.json
 Funnel Scripts & Angles:
 ${angles.raw}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Copy-paste Python override / shot-list block for Shorts-Funnel Colab v2.0 (inheriting base shared typography/captions/audio defaults from wonder_more_shared.py & wonder_more_config.json) so Cell 2 scaffolds each funnel inside episodes/${folder.raw}/Funnel_Shorts/ and Cell 3 calls assemble_short.py directly.`,
-      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + COLAB v2.0 CONFIG
+2. Machine-readable Short_funnels/${lf.raw}/funnels.json manifest compatible with parse_funnel_suggestions.py & Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cell 2 scaffolds episodes/${folder.raw}/Funnel_Shorts/${lf.raw}_FN0X/ and Cell 3 calls assemble_short.py v3.8 directly.`,
+      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.html}/funnels.json (COLAB v1.5)
 
 Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
 Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.html}/Funnel_Shorts/${lf.html}_FN0X/assets/
+Manifest Path: Short_funnels/${lf.html}/funnels.json
 Funnel Scripts &amp; Angles:
 ${angles.html}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Copy-paste Python override / shot-list block for Shorts-Funnel Colab v2.0 (inheriting base shared typography/captions/audio defaults from wonder_more_shared.py &amp; wonder_more_config.json) so Cell 2 scaffolds each funnel inside episodes/${folder.html}/Funnel_Shorts/ and Cell 3 calls assemble_short.py directly.`
+2. Machine-readable Short_funnels/${lf.html}/funnels.json manifest compatible with parse_funnel_suggestions.py &amp; Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cell 2 scaffolds episodes/${folder.html}/Funnel_Shorts/${lf.html}_FN0X/ and Cell 3 calls assemble_short.py v3.8 directly.`
     };
   }
-
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
-
   if (id === 'p3a') {
     return {
       raw: `GENERATE YOUTUBE SHORTS-FUNNEL PUBLISHING PACKAGES (FN01 & FN02)
@@ -641,37 +510,33 @@ For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
 4. Confirm Studio settings: Category = Education (sub-fields None) | Made for Kids = No | Related Video = ${lf.html}.`
     };
   }
-
   if (id === 'p4') {
     const u1 = fmtVal(f.p4_sf1_url, '[PASTE FN01 LIVE SHORTS URL]', true);
     const u2 = fmtVal(f.p4_sf2_url, '[PASTE FN02 LIVE SHORTS URL]', true);
     return {
-      raw: `UPDATE TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.raw}
+      raw: `UPDATE REGISTRY & TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.raw}
 
-Please log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
+Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.raw}_FN01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
 - ${lf.raw}_FN02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
-- Renderer: Shorts-Funnel Colab v2.0 (Shared Base Config + episodes/${folder.raw}/Funnel_Shorts/ + assemble_short.py)
+- Renderer: Shorts-Funnel Colab v1.5 (Short_funnels/${lf.raw}/funnels.json + episodes/${folder.raw}/Funnel_Shorts/ + assemble_short.py v3.8)
 
-Confirm once permanently saved to the Notebook.`,
-      html: `UPDATE TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
+Confirm once permanently saved to Drive registry and Notebook.`,
+      html: `UPDATE REGISTRY &amp; TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
 
-Please log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
+Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.html}_FN01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
 - ${lf.html}_FN02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
-- Renderer: Shorts-Funnel Colab v2.0 (Shared Base Config + episodes/${folder.html}/Funnel_Shorts/ + assemble_short.py)
+- Renderer: Shorts-Funnel Colab v1.5 (Short_funnels/${lf.html}/funnels.json + episodes/${folder.html}/Funnel_Shorts/ + assemble_short.py v3.8)
 
-Confirm once permanently saved to the Notebook.`
+Confirm once permanently saved to Drive registry and Notebook.`
     };
   }
   return { raw: '', html: '' };
 }
 
 function renderAllPrompts() {
-  ['p1b','p2a','p3a','p4'].forEach(id => {
-    const el = document.getElementById('preview_' + id);
-    if (el) el.innerHTML = buildPrompt(id).html;
-  });
+  ['p1b','p2a','p3a','p4'].forEach(id => { const el = document.getElementById('preview_' + id); if (el) el.innerHTML = buildPrompt(id).html; });
 }
 
 function updateProgress() {
