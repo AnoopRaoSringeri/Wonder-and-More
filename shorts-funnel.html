@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.6 • Colab v1.5 • SOP v5.5)</title>
+<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.5 • Colab v1.5 • SOP v5.5)</title>
 <style>
   :root {
     --navy: #122857;
@@ -175,7 +175,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.6 &bull; Colab v1.5 &bull; SOP v5.5</span>
+        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.5 &bull; Colab v1.5 &bull; SOP v5.5</span>
         <h1>Long-Form to Shorts Funnel Cheat Sheet (35&ndash;45s)</h1>
       </div>
       <div class="header-actions">
@@ -270,18 +270,18 @@
 ├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/funnels.json</span> &larr; Prompt 5B machine-readable funnel manifest
 ├── Wonder_And_More_AutoAssembler_v1/<span class="hl">assemble_short.py</span> (v3.8) &larr; Reused directly (zero duplicated logic)
 └── Wonder_And_More_LongForm_Assembler_v1/episodes/
-    └── <span class="hl">&lt;LF_FOLDER&gt;/</span> # e.g., LF01_Plant_Heists_Built_Empires/
+    └── <span class="hl">&lt;LF_FOLDER&gt;/</span>                  # e.g., LF01_Plant_Heists_Built_Empires/
         └── <span class="hl">Funnel_Shorts/</span>
-            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
-            │   ├── assets/         # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
-            │   ├── script.txt      # Verbatim narration reference for Whisper alignment
-            │   ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-            │   └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync
-            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
-                ├── assets/         # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
-                ├── script.txt      # Verbatim narration reference for Whisper alignment
-                ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-                └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
+            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span>         # e.g., LF01_FN01/
+            │   ├── assets/           # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+            │   ├── script.txt        # Verbatim narration reference for Whisper alignment
+            │   ├── 05_Final/         # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
+            │   └── episode.json      # Populated with verbatim per-shot narration for Whisper shot-cut sync
+            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span>         # e.g., LF01_FN02/
+                ├── assets/           # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                ├── script.txt        # Verbatim narration reference for Whisper alignment
+                ├── 05_Final/         # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
+                └── episode.json      # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
       </div>
     </div>
   </details>
@@ -445,8 +445,8 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_shorts_funnel_v1_6_state';
-const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v1_5_state', 'wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state', 'wm_shorts_funnel_v1_3_state'];
+const STORAGE_KEY = 'wm_shorts_funnel_v1_5_state';
+const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v1_6_state', 'wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state', 'wm_shorts_funnel_v1_3_state'];
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
@@ -542,14 +542,16 @@ DELIVERABLES REQUIRED:
 
     const stickmanBlockRaw = useStickmen
       ? `
+
 PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
-"Use the attached Wonder & More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Do not turn the characters into ordinary cartoon people or realistic humans."
+"Use the attached Wonder & More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
 `
       : '';
     const stickmanBlockHtml = useStickmen
       ? `
+
 PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
-"Use the attached Wonder &amp; More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Do not turn the characters into ordinary cartoon people or realistic humans."
+"Use the attached Wonder &amp; More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
 `
       : '';
 
