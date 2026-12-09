@@ -220,7 +220,7 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) &amp; saved <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Generated both ~40s <strong>Riko</strong> audio clips in Google AI Studio (<code>gemini-3.8-flash-tts</code>, Temp 0.3, locked Style Prompt).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) &amp; validated via <code>parse_funnel_suggestions.py</code> / Colab v1.5 Cell 2.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) &amp; ran Colab v1.5 Cells 3&ndash;4 to populate verbatim per-shot narration in <code>episode.json</code>.</span></label>
         </div>
       </details>
 
@@ -229,7 +229,7 @@
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated fresh <code>9:16</code> vertical stills in Google Flow (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/assets/</code> folder.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v1.5 Cell 2 (with <code>REMOVE_GEMINI_WATERMARK = True</code>, inheriting <code>wonder_more_shared.py</code> v1.3 + <code>wonder_more_config.json</code> &amp; calling <code>assemble_short.py</code> v3.8 directly).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v1.5 Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> v3.8 directly).</span></label>
         </div>
       </details>
 
@@ -272,15 +272,15 @@
     └── <span class="hl">&lt;LF_FOLDER&gt;/</span> # e.g., LF01_Plant_Heists_Built_Empires/
         └── <span class="hl">Funnel_Shorts/</span>
             ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
-            │   ├── assets/ # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
-            │   ├── _raw_with_watermark/ # Auto-backed-up raw stills prior to watermark cleaning
-            │   ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 (or outputs/)
-            │   └── episode.json # Auto-generated config inheriting wonder_more_shared.py
+            │   ├── assets/         # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+            │   ├── script.txt      # Verbatim narration reference for Whisper alignment
+            │   ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 (mirrored from outputs/)
+            │   └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync
             └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
-                ├── assets/ # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
-                ├── _raw_with_watermark/ # Auto-backed-up raw stills prior to watermark cleaning
-                ├── 05_Final/ # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 (or outputs/)
-                └── episode.json # Auto-generated config inheriting wonder_more_shared.py</pre>
+                ├── assets/         # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                ├── script.txt      # Verbatim narration reference for Whisper alignment
+                ├── 05_Final/       # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 (mirrored from outputs/)
+                └── episode.json    # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
       </div>
     </div>
   </details>
@@ -338,24 +338,24 @@
 
   <section class="phase-card" id="phase3">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v1.5 (Nested LF Path + Short_funnels Manifest)</h2></div>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v1.5 (Whisper Shot-Cut Sync + Watermark Removal)</h2></div>
       <span class="phase-meta">Inherits wonder_more_shared.py v1.3</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Shorts-Funnel Colab v1.5 (Watermark Fix Active)</strong>
-          Auto-loads <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> via <code>parse_funnel_suggestions.py</code>, resolves <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/</code>, cleans Gemini watermarks via <code>wonder_more_shared.py</code> (v1.3) masks + bottom-right inpaint &amp; 1.08x crop fallback, and calls <code>assemble_short.py</code> (v3.8) directly.
+          <strong>&#128640; Shorts-Funnel Colab v1.5 (Whisper Shot-Cut Sync + Watermark Fix Active)</strong>
+          Populates verbatim per-shot <code>narration</code> and <code>full_script</code> inside <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/episode.json</code>, cleans watermarks via <code>wonder_more_shared.py</code> (v1.3), and runs <code>assemble_short.py</code> (v3.8) with <code>SYNC_SHOT_CUTS = True</code> so every visual cut and 2x caption chunk locks to Riko's voice.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1JCGLxphhNnJLsvJ0P5Fo8y5c6Of4LA8U?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v1.5</a>
+        <a class="btn-colab" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v1.5</a>
       </div>
 
       <div class="steps-card">
-        <h4>Automated 3-Step Run</h4>
+        <h4>Automated 5-Cell Run</h4>
         <ol class="steps-list">
-          <li><strong>Run Cell 1:</strong> Mounts Google Drive and loads <code>wonder_more_shared.py</code> (v1.3) + <code>wonder_more_config.json</code>.</li>
-          <li><strong>Generate 9:16 Stills in Google Flow:</strong> Paste each funnel's 9:16 prompt (<code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear) and drop the PNGs into that funnel's <code>assets/</code> folder.</li>
-          <li><strong>Run Cell 2:</strong> Backs up raw stills to <code>_raw_with_watermark/</code>, removes corner watermarks (<code>REMOVE_GEMINI_WATERMARK = True</code>), builds <code>episode.json</code>, and runs <code>assemble_short.py</code> (v3.8) into <code>outputs/</code> and <code>05_Final/</code>.</li>
+          <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>wonder_more_shared.py</code> (v1.3) + <code>assemble_short.py</code> (v3.8), and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
+          <li><strong>Review Cell 3 (Synced Narration Specs):</strong> Confirm <code>LF_ID</code>, <code>LF_FOLDER</code>, and each funnel's per-shot spoken beats and proper-noun fixes.</li>
+          <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code> + <code>script.txt</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Fredoka Bold captions, and mirrors <code>*_9x16_FINAL.mp4</code> into <code>05_Final/</code>.</li>
         </ol>
       </div>
     </div>
@@ -470,7 +470,7 @@ ${angles.raw}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Machine-readable Short_funnels/${lf.raw}/funnels.json manifest compatible with parse_funnel_suggestions.py & Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cell 2 cleans watermarks and calls assemble_short.py v3.8 directly.`,
+2. Machine-readable Short_funnels/${lf.raw}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`,
       html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.html}/funnels.json (COLAB v1.5)
 
 Source Long-Form ID: ${lf.html}
@@ -482,7 +482,7 @@ ${angles.html}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
-2. Machine-readable Short_funnels/${lf.html}/funnels.json manifest compatible with parse_funnel_suggestions.py &amp; Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cell 2 cleans watermarks and calls assemble_short.py v3.8 directly.`
+2. Machine-readable Short_funnels/${lf.html}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
