@@ -845,12 +845,50 @@ Required Output &amp; Actions:
     const CLEANUP_STORAGE_KEY = 'wm_hub_drift_cleanup_v2';
 
     function copyCmd(btn) {
-      const code = btn.parentElement.querySelector('code').innerText;
-      navigator.clipboard.writeText(code).then(() => {
+      const container = btn.closest('.prompt-box, .cmd-box') || btn.parentElement;
+      const codeEl = container ? container.querySelector('code') : null;
+      if (!codeEl) return;
+      const text = codeEl.textContent || codeEl.innerText || '';
+
+      const showCopied = () => {
         const orig = btn.innerText;
         btn.innerText = 'Copied!';
         setTimeout(() => { btn.innerText = orig; }, 1600);
-      });
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (ok) {
+          showCopied();
+        } else {
+          const orig = btn.innerText;
+          btn.innerText = 'Select & Copy';
+          setTimeout(() => { btn.innerText = orig; }, 2000);
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     function loadAuditState() {
@@ -1008,8 +1046,7 @@ Required Output &amp; Actions:
         lines.push('All external target="_blank" links include rel="noopener".');
       }
       if (reportEl) {
-        reportEl.textContent = lines.join('
-');
+        reportEl.textContent = lines.join('\n');
       }
     }
 
