@@ -218,7 +218,7 @@
       <details class="chk-group" data-group="g1" open>
         <summary><span>Phase 1 &mdash; Scripts, funnels.json &amp; Riko TTS Audio</span><span class="grp-count" id="cnt_g1">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) &amp; saved <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p1_1" data-grp="g1"><span class="check-text">Selected 2 standout angles (90&ndash;105w each, 0:00&ndash;0:03 Cold Hook + Funnel Closer) &amp; saved <code>Wonder_And_More_LongForm_Assembler_v1/Short_funnels/&lt;LF_ID&gt;/funnels.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_2" data-grp="g1"><span class="check-text">Generated both ~40s <strong>Riko</strong> audio clips in Google AI Studio (<code>gemini-3.8-flash-tts</code>, Temp 0.3, locked Style Prompt).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p1_3" data-grp="g1"><span class="check-text">Saved Riko WAVs under <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN01/assets/</code> (and <code>FN02</code>) &amp; ran Colab v1.5 Cells 3&ndash;4 to populate verbatim per-shot narration in <code>episode.json</code>.</span></label>
         </div>
@@ -236,8 +236,8 @@
       <details class="chk-group" data-group="g3" open>
         <summary><span>Phase 4 &mdash; 9:16 Thumbnails, YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>Figure_1A</code> + <code>Figure_1B</code> + <code>Figure_3</code> + Facial Hair Lock, Costume Override &amp; Prop Lock; plus <code>Figure_2</code> if stickmen appear) and saved to <code>05_Final/</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> (or <code>outputs/</code>) to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>Figure_1A</code> + <code>Figure_1B</code> + <code>Figure_3</code> + Facial Hair Lock, Costume Override &amp; Prop Lock; plus <code>Figure_2</code> if stickmen appear) and saved to <code>outputs/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>outputs/</code> to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_4" data-grp="g3"><span class="check-text">Updated live URLs in <code>production_registry.json</code>, <code>meta.json</code>, &amp; the <strong>Wonder And More</strong> Notebook Tracker.</span></label>
@@ -266,22 +266,23 @@
 ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Seamless Flow v1 manifest &amp; unified registry
 ├── <span class="hl">wonder_more_shared.py</span> (v1.3) &larr; Shared config, Whisper spelling, Fredoka Bold &amp; watermark helpers
 ├── <span class="hl">wonder_more_config.json</span> &larr; Single-place shared brand defaults (fonts, colors, safe zones, LUFS)
-├── <span class="hl">parse_funnel_suggestions.py</span> &larr; Validates &amp; scaffolds from <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code>
-├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/funnels.json</span> &larr; Prompt 5B machine-readable funnel manifest
+├── <span class="hl">parse_funnel_suggestions.py</span> &larr; Validates &amp; scaffolds from <code>Wonder_And_More_LongForm_Assembler_v1/Short_funnels/&lt;LF_ID&gt;/funnels.json</code>
 ├── Wonder_And_More_AutoAssembler_v1/<span class="hl">assemble_short.py</span> (v3.8) &larr; Reused directly (zero duplicated logic)
-└── Wonder_And_More_LongForm_Assembler_v1/episodes/
-    └── <span class="hl">&lt;LF_FOLDER&gt;/</span>  # e.g., LF01_Plant_Heists_Built_Empires/
-        └── <span class="hl">Funnel_Shorts/</span>
-            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span>  # e.g., LF01_FN01/
-            │   ├── assets/      # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
-            │   ├── script.txt   # Verbatim narration reference for Whisper alignment
-            │   ├── 05_Final/    # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-            │   └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync
-            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span>  # e.g., LF01_FN02/
-                ├── assets/      # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
-                ├── script.txt   # Verbatim narration reference for Whisper alignment
-                ├── 05_Final/    # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-                └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
+└── Wonder_And_More_LongForm_Assembler_v1/
+    ├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/funnels.json</span> &larr; Prompt 5B machine-readable funnel manifest
+    └── episodes/
+        └── <span class="hl">&lt;LF_FOLDER&gt;/</span> # e.g., LF01_Plant_Heists_Built_Empires/
+            └── <span class="hl">Funnel_Shorts/</span>
+                ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span> # e.g., LF01_FN01/
+                │   ├── assets/ # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+                │   ├── script.txt # Verbatim narration reference for Whisper alignment
+                │   ├── <span class="hl">outputs/</span> # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + &lt;LF_ID&gt;_FN01_meta.json + 9:16 Thumbnail PNG
+                │   └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync
+                └── <span class="hl">&lt;LF_ID&gt;_FN02/</span> # e.g., LF01_FN02/
+                    ├── assets/ # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                    ├── script.txt # Verbatim narration reference for Whisper alignment
+                    ├── <span class="hl">outputs/</span> # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + &lt;LF_ID&gt;_FN02_meta.json + 9:16 Thumbnail PNG
+                    └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
       </div>
     </div>
   </details>
@@ -326,7 +327,7 @@
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (FN01 &amp; FN02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
-            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt inside episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/assets/ and Short_funnels/&lt;LF_ID&gt;/funnels.json..."></textarea>
+            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets its own 9:16 Google Flow prompt inside episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/&lt;LF_ID&gt;_FN0X/assets/ and Wonder_And_More_LongForm_Assembler_v1/Short_funnels/&lt;LF_ID&gt;/funnels.json..."></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -356,7 +357,7 @@
         <ol class="steps-list">
           <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>wonder_more_shared.py</code> (v1.3) + <code>assemble_short.py</code> (v3.8), and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
           <li><strong>Review Cell 3 (Synced Narration Specs):</strong> Confirm <code>LF_ID</code>, <code>LF_FOLDER</code>, and each funnel's per-shot spoken beats and proper-noun fixes.</li>
-          <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code> + <code>script.txt</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Fredoka Bold captions, and mirrors <code>*_9x16_FINAL.mp4</code> into <code>05_Final/</code>.</li>
+          <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code> + <code>script.txt</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Fredoka Bold captions, and writes <code>*_9x16_FINAL.mp4</code> + <code>&lt;LF_ID&gt;_FN0X_meta.json</code> into <code>outputs/</code>.</li>
         </ol>
       </div>
     </div>
@@ -506,30 +507,30 @@ function buildPrompt(id) {
   if (id === 'p2a') {
     const angles = fmtVal(f.p2a_angles, '[PASTE 2 FUNNEL SCRIPTS / ANGLES ABOVE]', true);
     return {
-      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.raw}/funnels.json (COLAB v1.5)
+      raw: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.raw}/funnels.json (COLAB v1.5)
 
 Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
 Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.raw}/Funnel_Shorts/${lf.raw}_FN0X/assets/
-Manifest Path: Short_funnels/${lf.raw}/funnels.json
+Manifest Path: Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.raw}/funnels.json
 Funnel Scripts & Angles:
 ${angles.raw}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
-2. Machine-readable Short_funnels/${lf.raw}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`,
-      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.html}/funnels.json (COLAB v1.5)
+2. Machine-readable Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.raw}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`,
+      html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.html}/funnels.json (COLAB v1.5)
 
 Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
 Target Nested Path: Wonder_And_More_LongForm_Assembler_v1/episodes/${folder.html}/Funnel_Shorts/${lf.html}_FN0X/assets/
-Manifest Path: Short_funnels/${lf.html}/funnels.json
+Manifest Path: Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.html}/funnels.json
 Funnel Scripts &amp; Angles:
 ${angles.html}
 
 DELIVERABLES REQUIRED:
 1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
-2. Machine-readable Short_funnels/${lf.html}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`
+2. Machine-readable Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.html}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
@@ -541,18 +542,10 @@ DELIVERABLES REQUIRED:
     const sceneVal = fmtVal(f.p3b_scene, 'Wonder dressed in a story-appropriate outfit (keeping subtle Deep Navy #122857, Golden Yellow #FFBC3D, and Warm Cream #FDF3E7 harmony), leaning forward in amazed curiosity with an expressive open-palm or pointing gesture (hands empty or holding a topic-specific prop — NO default magnifying glass) beside a dramatic visual paradox illustrating the story.', false);
 
     const stickmanBlockRaw = useStickmen
-      ? `
-
-PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
-"Use the attached Wonder & More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
-`
+      ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n"Use the attached Wonder & More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."\n`
       : '';
     const stickmanBlockHtml = useStickmen
-      ? `
-
-PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):
-"Use the attached Wonder &amp; More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."
-`
+      ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n"Use the attached Wonder &amp; More supporting-stickman design reference. Keep every supporting character recognisably a stickman, preserving the same simple head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment and illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories and props to the specific story’s period, setting and role. Do not turn the characters into ordinary cartoon people or realistic humans."\n`
       : '';
 
     return {
@@ -625,7 +618,7 @@ For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
 Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.raw}_FN01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
 - ${lf.raw}_FN02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
-- Renderer: Shorts-Funnel Colab v1.5 (Short_funnels/${lf.raw}/funnels.json + episodes/${folder.raw}/Funnel_Shorts/ + assemble_short.py v3.8)
+- Renderer: Shorts-Funnel Colab v1.5 (Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.raw}/funnels.json + episodes/${folder.raw}/Funnel_Shorts/ + assemble_short.py v3.8)
 
 Confirm once permanently saved to Drive registry and Notebook.`,
       html: `UPDATE REGISTRY &amp; TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
@@ -633,7 +626,7 @@ Confirm once permanently saved to Drive registry and Notebook.`,
 Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.html}_FN01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
 - ${lf.html}_FN02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
-- Renderer: Shorts-Funnel Colab v1.5 (Short_funnels/${lf.html}/funnels.json + episodes/${folder.html}/Funnel_Shorts/ + assemble_short.py v3.8)
+- Renderer: Shorts-Funnel Colab v1.5 (Wonder_And_More_LongForm_Assembler_v1/Short_funnels/${lf.html}/funnels.json + episodes/${folder.html}/Funnel_Shorts/ + assemble_short.py v3.8)
 
 Confirm once permanently saved to Drive registry and Notebook.`
     };
