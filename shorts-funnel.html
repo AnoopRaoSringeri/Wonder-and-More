@@ -236,7 +236,7 @@
       <details class="chk-group" data-group="g3" open>
         <summary><span>Phase 4 &mdash; 9:16 Thumbnails, YouTube Studio Upload, Related Video &amp; Registry Log</span><span class="grp-count" id="cnt_g3">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>Figure_1A</code> + <code>Figure_1B</code> + <code>Figure_3</code>; plus <code>Figure_2</code> if stickmen appear) and saved to <code>05_Final/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_0" data-grp="g3"><span class="check-text">Generated 9:16 branded thumbnails in Google Flow using <strong>Prompt 3B</strong> (with <code>Figure_1A</code> + <code>Figure_1B</code> + <code>Figure_3</code> + Facial Hair Lock, Costume Override &amp; Prop Lock; plus <code>Figure_2</code> if stickmen appear) and saved to <code>05_Final/</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Uploaded both <code>*_9x16_FINAL.mp4</code> Shorts from <code>05_Final/</code> (or <code>outputs/</code>) to YouTube Studio (Category: <strong>Education / None</strong>, Made for Kids: <strong>No</strong>) with custom 9:16 thumbnail frames.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text"><strong>Mandatory Manual Step (10 sec):</strong> Attached the target <strong>Long-Form video</strong> in each Short's <strong>Related Video</strong> slot.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text">Added standalone curiosity titles, 2-line descriptions + <code>#WonderAndMore</code>, and pinned comment linking full documentary.</span></label>
@@ -270,18 +270,18 @@
 ├── <span class="hl">Short_funnels/&lt;LF_ID&gt;/funnels.json</span> &larr; Prompt 5B machine-readable funnel manifest
 ├── Wonder_And_More_AutoAssembler_v1/<span class="hl">assemble_short.py</span> (v3.8) &larr; Reused directly (zero duplicated logic)
 └── Wonder_And_More_LongForm_Assembler_v1/episodes/
-    └── <span class="hl">&lt;LF_FOLDER&gt;/</span>                  # e.g., LF01_Plant_Heists_Built_Empires/
+    └── <span class="hl">&lt;LF_FOLDER&gt;/</span>  # e.g., LF01_Plant_Heists_Built_Empires/
         └── <span class="hl">Funnel_Shorts/</span>
-            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span>         # e.g., LF01_FN01/
-            │   ├── assets/           # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
-            │   ├── script.txt        # Verbatim narration reference for Whisper alignment
-            │   ├── 05_Final/         # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-            │   └── episode.json      # Populated with verbatim per-shot narration for Whisper shot-cut sync
-            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span>         # e.g., LF01_FN02/
-                ├── assets/           # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
-                ├── script.txt        # Verbatim narration reference for Whisper alignment
-                ├── 05_Final/         # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
-                └── episode.json      # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
+            ├── <span class="hl">&lt;LF_ID&gt;_FN01/</span>  # e.g., LF01_FN01/
+            │   ├── assets/      # &lt;LF_ID&gt;_FN01_Narration.wav + dedicated 9:16 PNGs
+            │   ├── script.txt   # Verbatim narration reference for Whisper alignment
+            │   ├── 05_Final/    # Rendered &lt;LF_ID&gt;_FN01_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
+            │   └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync
+            └── <span class="hl">&lt;LF_ID&gt;_FN02/</span>  # e.g., LF01_FN02/
+                ├── assets/      # &lt;LF_ID&gt;_FN02_Narration.wav + dedicated 9:16 PNGs
+                ├── script.txt   # Verbatim narration reference for Whisper alignment
+                ├── 05_Final/    # Rendered &lt;LF_ID&gt;_FN02_9x16_FINAL.mp4 + 9:16 Thumbnail PNG
+                └── episode.json # Populated with verbatim per-shot narration for Whisper shot-cut sync</pre>
       </div>
     </div>
   </details>
@@ -396,7 +396,7 @@
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p3b_scene">Visual Paradox / Scene Contrast Around Wonder</label><button type="button" class="mini-btn" onclick="clearField('p3b_scene')">Clear</button></div>
-            <textarea id="p3b_scene" data-field="p3b_scene" placeholder="Describe the high-CTR visual contrast around Wonder (e.g., Wonder looking in surprise at a glowing glass Wardian case filled with tea seedlings beside a misty mountain path and coastal ship)..."></textarea>
+            <textarea id="p3b_scene" data-field="p3b_scene" placeholder="Describe the high-CTR visual contrast around Wonder (e.g., Wonder in a period-inspired navy coat looking in surprise at a glowing glass Wardian case filled with tea seedlings beside a misty mountain path and coastal ship)..."></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -516,7 +516,7 @@ Funnel Scripts & Angles:
 ${angles.raw}
 
 DELIVERABLES REQUIRED:
-1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
+1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 2. Machine-readable Short_funnels/${lf.raw}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 & wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`,
       html: `GENERATE DEDICATED 9:16 FUNNEL FLOW PROMPTS + Short_funnels/${lf.html}/funnels.json (COLAB v1.5)
 
@@ -528,7 +528,7 @@ Funnel Scripts &amp; Angles:
 ${angles.html}
 
 DELIVERABLES REQUIRED:
-1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear.
+1. Separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones, strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 2. Machine-readable Short_funnels/${lf.html}/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting wonder_more_shared.py v1.3 &amp; wonder_more_config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`
     };
   }
@@ -538,7 +538,7 @@ DELIVERABLES REQUIRED:
     const useStickmen = (f.p3b_stickmen || 'no') === 'yes';
     const titleVal = fmtVal(f.p3b_title, '[INSERT FUNNEL SHORT TITLE]', true);
     const headlineVal = fmtVal(f.p3b_headline, '[INSERT 3-4 WORD HEADLINE]', true);
-    const sceneVal = fmtVal(f.p3b_scene, 'Wonder in his khaki explorer shirt and dark navy utility vest holding a brass magnifying glass, leaning forward in amazed curiosity beside a dramatic visual paradox illustrating the story in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7).', false);
+    const sceneVal = fmtVal(f.p3b_scene, 'Wonder dressed in a story-appropriate outfit (keeping subtle Deep Navy #122857, Golden Yellow #FFBC3D, and Warm Cream #FDF3E7 harmony), leaning forward in amazed curiosity with an expressive open-palm or pointing gesture (hands empty or holding a topic-specific prop — NO default magnifying glass) beside a dramatic visual paradox illustrating the story.', false);
 
     const stickmanBlockRaw = useStickmen
       ? `
@@ -558,8 +558,12 @@ PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.pn
     return {
       raw: `Target Filename: ${lf.raw}_${slot.raw}_Thumbnail_9x16_CTR_APPROVED.png
 
-PERMANENT WONDER IDENTITY & FACIAL HAIR LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
-"Use the attached Wonder & More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions. FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble. Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
+PERMANENT WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE & PROP LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
+"Use the attached Wonder & More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
+FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder & More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
+PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
+Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
 ${stickmanBlockRaw}
 HIGH-CTR SCENE & WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.raw}". ${sceneVal.raw} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.
@@ -571,8 +575,12 @@ MANDATORY BRANDING & TYPOGRAPHY (Attach Figure_3_Typography_Reference.png):
 Aspect ratio: 9:16. Keep bottom-right corner completely clear of text and watermarks.`,
       html: `Target Filename: ${lf.html}_${slot.html}_Thumbnail_9x16_CTR_APPROVED.png
 
-PERMANENT WONDER IDENTITY &amp; FACIAL HAIR LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
-"Use the attached Wonder &amp; More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions. FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble. Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
+PERMANENT WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE &amp; PROP LOCK (Attach Figure_1A_Wonder_Master_Sheet.png + Figure_1B_Wonder_Face_CloseUp.png):
+"Use the attached Wonder &amp; More master host reference (Figure 1A) and face close-up reference (Figure 1B) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
+FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder &amp; More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
+PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
+Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."
 ${stickmanBlockHtml}
 HIGH-CTR SCENE &amp; WONDER COMPOSITION:
 High-curiosity 9:16 vertical 2D storybook-documentary thumbnail for "${titleVal.html}". ${sceneVal.html} Keep key focal elements centered and strictly clear of the top 15%, right 18%, and bottom 25% vertical Shorts UI safe zones.

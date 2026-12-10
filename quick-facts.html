@@ -309,7 +309,7 @@
       <details class="chk-group" data-group="g5">
         <summary><span>Phase 5 &mdash; CTR Thumbnail &amp; YouTube Upload</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR Flow thumbnail (Wonder + Topic Name + required Fig 1A/1B/3 attachments).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR Flow thumbnail (Wonder + Topic Name + Fig 1A/1B/3 + Facial Hair Lock, Costume Override &amp; Prop Lock).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Uploaded to YouTube Studio (Education / None, Made for Kids = No, Related Video &amp; Pinned Comment).</span></label>
         </div>
       </details>
@@ -349,7 +349,7 @@
             <tr><th>Asset / Component</th><th>Where to Use</th><th>Purpose</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>Figure_1A</code> + <code>Figure_1B</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Main Series Batch 1 &amp; CTR Thumbnails). Never attach <code>Figure_1C</code> in Flow.</td></tr>
+            <tr><td><code>Figure_1A</code> + <code>Figure_1B</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Main Series Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>Figure_1C</code> in Flow.</td></tr>
             <tr><td><code>Figure_3</code></td><td>Google Flow / AI Studio</td><td>Attach for <strong>Option A (Full Branded CTR Thumbnail / Outro)</strong>; omit for <strong>Option B (Text-Free)</strong>.</td></tr>
             <tr><td><code>Figure_2</code></td><td>Google Flow / AI Studio</td><td>Attach ONLY if supporting <strong>Stickmen</strong> appear in the scene/thumbnail.</td></tr>
             <tr><td><code>Colab v3.8</code> + <code>wonder_more_shared.py</code> (v1.3)</td><td>Google Drive / iPhone Safari</td><td>Default renderer for Quick Facts &amp; Main Series 9:16 via <code>assemble_short.py</code> (v3.8): <code>AUTO_LATEST</code>, 2x supersampled Static Fredoka Bold (700) captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; <code>production_registry.json</code> upsert.</td></tr>
@@ -786,6 +786,8 @@ const FLOW_2D_LOCK = `Smooth 2D storybook illustration animation. Preserve the e
 
 const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (Figure_1A_Wonder_Master_Sheet.png) and face close-up reference (Figure_1B_Wonder_Face_CloseUp.png) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
 FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder & More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
+PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
 Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
 
 const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (Figure_2_Stickmen_Reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
@@ -1012,7 +1014,7 @@ ${script.raw}
 DELIVERABLES REQUIRED:
 0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.raw}_Narration_v1_APPROVED.wav, upload into Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/assets/, and read exact duration.
 1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
-2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png).
+2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}").`,
       html: `GENERATE 1-BATCH 2D STILLS + CONFIGURABLE HERO ANIMATION PROMPTS (Hook-First Quick Fact Short)
 
@@ -1029,7 +1031,7 @@ ${script.html}
 DELIVERABLES REQUIRED:
 0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.html}_Narration_v1_APPROVED.wav, upload into Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/assets/, and read exact duration.
 1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
-2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.html}_SH01_9x16_..._APPROVED.png).
+2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.html}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}").`
     };
   }
@@ -1129,9 +1131,9 @@ Supporting Stickmen: ${stick.raw}
 CTR Hook / Wonder & Scene Direction: ${hook.raw}
 
 1. Target Filename: ${qf.raw}_Thumbnail_${aspect.raw.replace(':', 'x')}_CTR_APPROVED.png
-2. Mandatory Wonder Identity & Facial Hair Lock (Attach Figure_1A + Figure_1B):
+2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override & Prop Lock (Attach Figure_1A + Figure_1B):
 ${WONDER_IDENTITY_LOCK}${stickBlockRaw}
-3. High-CTR Scene & Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.raw}" (${hook.raw}), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
+3. High-CTR Scene & Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.raw}" (${hook.raw}), dressed in a story-appropriate outfit with a varied hand pose or topic-specific prop (NO default brass magnifying glass), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
 4. ${brandingBlockRaw}
 5. Aspect ratio: ${aspect.raw}. Clean bottom-right corner, zero garbled text.`,
       html: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT
@@ -1144,9 +1146,9 @@ Supporting Stickmen: ${stick.html}
 CTR Hook / Wonder &amp; Scene Direction: ${hook.html}
 
 1. Target Filename: <span class="filled-val">${escHtml(qf.raw)}_Thumbnail_${escHtml(aspect.raw.replace(':', 'x'))}_CTR_APPROVED.png</span>
-2. Mandatory Wonder Identity &amp; Facial Hair Lock (Attach Figure_1A + Figure_1B):
+2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override &amp; Prop Lock (Attach Figure_1A + Figure_1B):
 ${escHtml(WONDER_IDENTITY_LOCK)}${stickBlockHtml}
-3. High-CTR Scene &amp; Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.html}" (${hook.html}), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
+3. High-CTR Scene &amp; Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.html}" (${hook.html}), dressed in a story-appropriate outfit with a varied hand pose or topic-specific prop (NO default brass magnifying glass), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
 4. ${brandingBlockHtml}
 5. Aspect ratio: ${aspect.html}. Clean bottom-right corner, zero garbled text.`
     };

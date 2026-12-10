@@ -302,7 +302,7 @@
       <details class="chk-group" data-group="g5">
         <summary><span>Phase 5 &mdash; 16:9 CTR Thumbnail, SEO &amp; Funnel Save</span><span class="grp-count" id="cnt_g5">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR 16:9 Thumbnail (1280&times;720, bottom-right clear, Wonder Fig 1A+1B Facial Hair Lock).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p5_1" data-grp="g5"><span class="check-text"><strong>5A:</strong> Generated high-CTR 16:9 Thumbnail (1280&times;720, bottom-right clear, Wonder Fig 1A+1B Facial Hair Lock, Costume Override &amp; Prop Lock).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p5_2" data-grp="g5"><span class="check-text"><strong>5B:</strong> Generated &amp; saved Funnel suggestions to <code>Short_funnels/&lt;LF_ID&gt;/funnels.json</code> + <code>episodes/&lt;LF_FOLDER&gt;/Funnel_Shorts/</code> &amp; uploaded to YouTube Studio (Education/None, Made for Kids = No).</span></label>
         </div>
       </details>
@@ -612,6 +612,8 @@ const FLOW_2D_LOCK_16X9 = `Smooth 16:9 2D storybook-documentary animation. Prese
 
 const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (Figure_1A_Wonder_Master_Sheet.png) and face close-up reference (Figure_1B_Wonder_Face_CloseUp.png) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
 FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
+COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder & More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
+PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
 Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
 
 const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (Figure_2_Stickmen_Reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
@@ -667,7 +669,7 @@ const DURATION_PRESETS = {
     storyboardPacing: '75–95 purposeful 16:9 shots (5–8 seconds per shot; alternating zoom_in / zoom_out / pan_left / pan_right; mark 2 Hero Img2Vid shots per chapter).',
     chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py v1.10 snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
     funnelCount: '2 Funnel Short suggestions (35–45s)',
-    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1's climax (~3:15–3:45) when viewer trust peaks.',
+    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1\'s climax (~3:15–3:45) when viewer trust peaks.',
     defaultScope: 'Chapter 1 + Cold Hook (Shots 01–30)', durPlaceholder: 'e.g., 9:24'
   },
   '10_12': {
@@ -951,7 +953,7 @@ ${script.raw}
 DELIVERABLES REQUIRED:
 1. 16:9 Shot-by-Shot Storyboard: ${dp.storyboardPacing}
 2. 3 Single Copy-Pasteable Google Flow Batch Prompts (Aspect Ratio: 16:9 | 1920x1080):
-   - BATCH 1 (Wonder & Combined — Attach Figure_1A + Figure_1B + Figure_2 if Combined): Include verbatim Facial Hair Lock.
+   - BATCH 1 (Wonder & Combined — Attach Figure_1A + Figure_1B + Figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
    - BATCH 2 (Supporting Stickmen ONLY — Attach Figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
    - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
 3. All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony, exact target filenames (${lf.raw}_SH01_16x9_..._APPROVED.png).`,
@@ -970,7 +972,7 @@ ${script.html}
 DELIVERABLES REQUIRED:
 1. 16:9 Shot-by-Shot Storyboard: ${escHtml(dp.storyboardPacing)}
 2. 3 Single Copy-Pasteable Google Flow Batch Prompts (Aspect Ratio: 16:9 | 1920x1080):
-   - BATCH 1 (Wonder &amp; Combined — Attach Figure_1A + Figure_1B + Figure_2 if Combined): Include verbatim Facial Hair Lock.
+   - BATCH 1 (Wonder &amp; Combined — Attach Figure_1A + Figure_1B + Figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
    - BATCH 2 (Supporting Stickmen ONLY — Attach Figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
    - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
 3. All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony, exact target filenames (${lf.html}_SH01_16x9_..._APPROVED.png).`
@@ -1040,11 +1042,11 @@ Video Topic: ${topic.raw}
 2–4 Word Oversized Thumbnail Headline: ${head.raw}
 Target Filename: ${lf.raw}_Thumbnail_16x9_CTR_APPROVED.png
 
-WONDER IDENTITY & FACIAL HAIR LOCK (Attach Figure_1A + Figure_1B):
+WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE & PROP LOCK (Attach Figure_1A + Figure_1B):
 ${WONDER_IDENTITY_LOCK}${stickRaw}
 
 COMPOSITION & BRANDING:
-- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
 - ${brandRaw}
 - Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.`,
       html: `GENERATE 16:9 HIGH-CTR GOOGLE FLOW THUMBNAIL PROMPT (1280x720 Browse Ready)
@@ -1054,11 +1056,11 @@ Video Topic: ${topic.html}
 2–4 Word Oversized Thumbnail Headline: ${head.html}
 Target Filename: <span class="filled-val">${escHtml(lf.raw)}_Thumbnail_16x9_CTR_APPROVED.png</span>
 
-WONDER IDENTITY &amp; FACIAL HAIR LOCK (Attach Figure_1A + Figure_1B):
+WONDER IDENTITY, FACIAL HAIR LOCK, COSTUME OVERRIDE &amp; PROP LOCK (Attach Figure_1A + Figure_1B):
 ${escHtml(WONDER_IDENTITY_LOCK)}${escHtml(stickRaw)}
 
 COMPOSITION &amp; BRANDING:
-- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
+- High-contrast 16:9 visual paradox featuring Wonder in foreground reacting to the core mystery, dressed in a story-appropriate outfit with a varied hand pose or topic-relevant prop (NO default brass magnifying glass), Deep Navy (#122857) / Golden Yellow (#FFBC3D) / Warm Cream (#FDF3E7) palette.
 - ${escHtml(brandRaw)}
 - Aspect ratio: 16:9. Verify crisp mobile legibility at 160px wide.`
     };
