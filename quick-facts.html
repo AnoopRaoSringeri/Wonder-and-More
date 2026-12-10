@@ -275,7 +275,7 @@
       <details class="chk-group" data-group="g2" open>
         <summary><span>Phase 2 &mdash; Hook-First Script, Scaffolded Folder &amp; Riko Voice</span><span class="grp-count" id="cnt_g2">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated verified script (~25&ndash;45s QF or 2:00&ndash;2:50 Main 9:16) &amp; scaffolded <code>Wonder_And_More_AutoAssembler_v1/episodes/&lt;FOLDER&gt;/{assets,outputs}/</code> + <code>meta.json</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated verified script (~25&ndash;45s QF or 2:00&ndash;2:50 Main 9:16) &amp; scaffolded <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/{assets,outputs}/</code> + <code>meta.json</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Generated single-pass <strong>Riko</strong> audio (<code>gemini-3.8-flash-tts</code>, Temp 0.3) &amp; dropped raw <code>.wav</code> into Drive <code>assets/</code>.</span></label>
         </div>
       </details>
@@ -292,9 +292,9 @@
       <details class="chk-group" data-group="g4" open>
         <summary><span>Phase 4 &mdash; Python / Colab v3.8 Auto-Assembly (assemble_short.py v3.8)</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> is saved inside <code>episodes/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> is saved inside <code>episodes/&lt;quick_facts|main_series&gt;/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Confirmed all visual filenames in <code>assets/</code> match <code>episode.json</code> (auto-matched even with Flow hash suffix).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Colab Renderer v3.8</strong> (<code>Wonder_And_More_iPhone_Colab_Renderer_v3_8.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Colab Renderer v3.8</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_5" data-grp="g4"><span class="check-text">Saved <code>*_FINAL.mp4</code> from Drive (<code>outputs/</code>) to device &amp; verified <code>production_registry.json</code> upsert.</span></label>
         </div>
@@ -318,10 +318,10 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>Figure_1A</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code> + <code>Fredoka-Bold.ttf</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>wonder_more_config.json</code>, <code>wonder_more_shared.py</code> (v1.3), <code>scaffold_episode.py</code>, &amp; <code>assemble_short.py</code> (v3.8).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Colab Renderer v3.8</strong> (<code>Wonder_And_More_iPhone_Colab_Renderer_v3_8.ipynb</code>).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Optional BGM/SFX uploaded to <code>shared_audio/bgm/</code> &amp; <code>shared_audio/sfx/</code> (safely skipped if empty).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code> + <code>fredoka_bold.ttf</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>shared.py</code> (v1.3), <code>scaffold_episode.py</code>, &amp; <code>assemble_short.py</code> (v3.8).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Colab Renderer v3.8</strong> (<code>colab_shorts.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Optional BGM/SFX uploaded to <code>base/shorts_assembler/shared_audio/bgm/</code> &amp; <code>sfx/</code> (safely skipped if empty).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_5" data-keep="1" data-grp="g0"><span class="check-text">Verified Google AI Studio preset: <code>gemini-3.8-flash-tts</code> | Voice: <strong>Riko</strong> | Temp: <strong>0.3</strong>.</span></label>
         </div>
       </details>
@@ -343,10 +343,10 @@
             <tr><th>Asset / Component</th><th>Where to Use</th><th>Purpose</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>Figure_1A</code> + <code>Figure_1B</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Main Series Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>Figure_1C</code> in Flow.</td></tr>
-            <tr><td><code>Figure_3</code></td><td>Google Flow / AI Studio</td><td>Attach for <strong>Option A (Full Branded CTR Thumbnail / Outro)</strong>; omit for <strong>Option B (Text-Free)</strong>.</td></tr>
-            <tr><td><code>Figure_2</code></td><td>Google Flow / AI Studio</td><td>Attach ONLY if supporting <strong>Stickmen</strong> appear in the scene/thumbnail.</td></tr>
-            <tr><td><code>Colab v3.8</code> + <code>wonder_more_shared.py</code> (v1.3)</td><td>Google Drive / iPhone Safari</td><td>Default renderer for Quick Facts &amp; Main Series 9:16 via <code>assemble_short.py</code> (v3.8): <code>AUTO_LATEST</code>, 2x supersampled Static Fredoka Bold (700) captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; <code>production_registry.json</code> upsert.</td></tr>
+            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Main Series Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>figure_1c</code> in Flow.</td></tr>
+            <tr><td><code>figure_3</code></td><td>Google Flow / AI Studio</td><td>Attach for <strong>Option A (Full Branded CTR Thumbnail / Outro)</strong>; omit for <strong>Option B (Text-Free)</strong>.</td></tr>
+            <tr><td><code>figure_2</code></td><td>Google Flow / AI Studio</td><td>Attach ONLY if supporting <strong>Stickmen</strong> appear in the scene/thumbnail.</td></tr>
+            <tr><td><code>Colab v3.8</code> + <code>shared.py</code> (v1.3)</td><td>Google Drive / iPhone Safari</td><td>Default renderer for Quick Facts &amp; Main Series 9:16 via <code>assemble_short.py</code> (v3.8): <code>AUTO_LATEST</code>, 2x supersampled Static Fredoka Bold (700) captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; <code>production_registry.json</code> upsert.</td></tr>
           </tbody>
         </table>
       </div>
@@ -354,19 +354,23 @@
       <div class="steps-card">
         <h4>Shared Drive Folder Architecture (Seamless Flow v1 • SOP v5.5)</h4>
         <pre class="tree-box">Wonder And More/
-├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; live episode registry
-├── <span class="hl">wonder_more_config.json</span> &larr; Single-place shared config (edit here or via Colab Cell 2)
-├── <span class="hl">wonder_more_shared.py</span> (v1.3) &larr; Shared Static Fredoka Bold (700), Whisper, masks &amp; registry helpers
-├── <span class="hl">scaffold_episode.py</span> &larr; CLI scaffolder (<code>--format qf|main</code>)
-├── Archive/&lt;Subfolder&gt;/ &larr; Single centralized root Archive (never per-directory Archive/ folders)
-├── References/
-│   ├── Figure_1A_Wonder_Master_Sheet.png, Figure_1B_Wonder_Face_CloseUp.png, Figure_1C, Figure_2, Figure_3
-│   └── <span class="hl">Fredoka-Bold.ttf</span> &larr; Auto-cached static 700-weight font for FFmpeg libass
-└── Wonder_And_More_AutoAssembler_v1/
-    ├── <span class="hl">assemble_short.py</span> (v3.8) &larr; 9:16 engine (1080&times;1920 @ 30fps — Quick Facts, Main 9:16 &amp; Funnels)
-    ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
-    ├── shared_audio/ &larr; Optional bgm/ &amp; sfx/ tracks
-    └── episodes/&lt;FOLDER&gt;/ &larr; episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json</pre>
+├── <span class="hl">base/</span>
+│   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; live episode registry
+│   ├── <span class="hl">config.json</span> &larr; Single-place shared config (edit here or via Colab Cell 2)
+│   ├── <span class="hl">shared.py</span> &larr; Shared Static Fredoka Bold (700), Whisper, masks &amp; registry helpers
+│   ├── <span class="hl">scaffold_episode.py</span> &larr; CLI scaffolder (<code>--format qf|main</code>)
+│   ├── <span class="hl">colab_shorts.ipynb</span> &larr; 9:16 Shorts &amp; Main Series Colab Runner
+│   ├── references/
+│   │   ├── figure_1a_wonder_master_sheet.png, figure_1b_wonder_face_closeup.png, figure_1c, figure_2, figure_3
+│   │   └── <span class="hl">fredoka_bold.ttf</span> &larr; Auto-cached static 700-weight font for FFmpeg libass
+│   └── shorts_assembler/
+│       ├── <span class="hl">assemble_short.py</span> &larr; 9:16 engine (1080&times;1920 @ 30fps — Quick Facts, Main 9:16 &amp; Funnels)
+│       ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
+│       └── shared_audio/ &larr; Optional bgm/ &amp; sfx/ tracks
+├── <span class="hl">episodes/</span>
+│   ├── <span class="hl">quick_facts/&lt;FOLDER&gt;/</span> &larr; episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
+│   └── <span class="hl">main_series/&lt;FOLDER&gt;/</span> &larr; episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
+└── archive/&lt;subfolder&gt;/ &larr; Centralized Archive root (separate from base/ and episodes/)</pre>
       </div>
     </div>
   </details>
@@ -568,7 +572,7 @@
       <div class="colab-banner">
         <div class="colab-banner-text">
           <strong>&#128640; Quick Facts &amp; Main 9:16 Colab v3.8 (Shared Config + Static Fredoka Bold 700)</strong>
-          Reads <code>versions.json</code>, <code>wonder_more_config.json</code> &amp; <code>wonder_more_shared.py</code> (v1.3) &bull; <code>assemble_short.py</code> (v3.8) with 2x supersampled captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert.
+          Reads <code>versions.json</code>, <code>config.json</code> &amp; <code>shared.py</code> (v1.3) &bull; <code>assemble_short.py</code> (v3.8) with 2x supersampled captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert.
         </div>
         <a class="btn-colab" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Colab v3.8</a>
       </div>
@@ -576,10 +580,10 @@
       <div class="steps-card">
         <h4>Step-by-Step: How to Render &amp; Configure in Colab v3.8</h4>
         <ol class="steps-list">
-          <li><strong>Prepare Episode Assets:</strong> Run <strong>Prompt 2A</strong> (scaffolds Drive folder via <code>scaffold_episode.py</code>), attach raw Riko <code>.wav</code> in <strong>Prompt 3A</strong> (auto-uploads to <code>assets/</code>), upload your Google Flow visuals into <code>episodes/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> (auto-saves <code>episode.json</code>).</li>
-          <li><strong>Launch Colab v3.8:</strong> Tap <strong>Open Colab v3.8</strong> above (<code>Wonder_And_More_iPhone_Colab_Renderer_v3_8.ipynb</code>). Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code> to automatically pick your newest episode.</li>
+          <li><strong>Prepare Episode Assets:</strong> Run <strong>Prompt 2A</strong> (scaffolds Drive folder via <code>scaffold_episode.py</code>), attach raw Riko <code>.wav</code> in <strong>Prompt 3A</strong> (auto-uploads to <code>assets/</code>), upload your Google Flow visuals into <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> (auto-saves <code>episode.json</code>).</li>
+          <li><strong>Launch Colab v3.8:</strong> Tap <strong>Open Colab v3.8</strong> above (<code>colab_shorts.ipynb</code>). Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code> to automatically pick your newest episode.</li>
           <li><strong>Verify Default Switches (Cell 2):</strong> Keep <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code> (<code>small.en</code>), and <code>SYNC_SHOT_CUTS = True</code> checked. 2x supersampled Static <strong>Fredoka Bold (700)</strong> is applied automatically.</li>
-          <li><strong>Customize Settings (Optional):</strong> Expand <em>Shared Typography, Captions &amp; Audio Overrides</em> in Cell 2 to adjust <code>FONT_SIZE</code> (default <code>64</code>), <code>MARGIN_V</code> (<code>470</code>), <code>MAX_WORDS</code> (<code>4</code>), colors, <code>BGM_VOLUME</code> (<code>0.12</code>), <code>SFX_VOLUME</code> (<code>0.25</code>), or <code>TARGET_LUFS</code> (<code>-16.0</code>). Check <code>SAVE_AS_SHARED_DEFAULT = True</code> only if saving permanently to <code>wonder_more_config.json</code>.</li>
+          <li><strong>Customize Settings (Optional):</strong> Expand <em>Shared Typography, Captions &amp; Audio Overrides</em> in Cell 2 to adjust <code>FONT_SIZE</code> (default <code>64</code>), <code>MARGIN_V</code> (<code>470</code>), <code>MAX_WORDS</code> (<code>4</code>), colors, <code>BGM_VOLUME</code> (<code>0.12</code>), <code>SFX_VOLUME</code> (<code>0.25</code>), or <code>TARGET_LUFS</code> (<code>-16.0</code>). Check <code>SAVE_AS_SHARED_DEFAULT = True</code> only if saving permanently to <code>config.json</code>.</li>
           <li><strong>Collect Final Output:</strong> Colab exports <code>outputs/&lt;EPISODE_ID&gt;_FINAL.mp4</code> + <code>outputs/&lt;EPISODE_ID&gt;_meta.json</code> sidecar and upserts <code>production_registry.json</code> automatically.</li>
         </ol>
       </div>
@@ -635,8 +639,8 @@
             <div class="field-group">
               <div class="field-label-row"><label for="p5a_mode">Branding Mode</label></div>
               <select id="p5a_mode" data-field="p5b_mode">
-                <option value="Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)">Option A: Full Branded (Fig 1A + 1B + 3)</option>
-                <option value="Option B — Text-Free Base-Art (Attach Figure_1A + Figure_1B + optional Figure_2; NO Figure_3)">Option B: Text-Free Base-Art (No Fig 3)</option>
+                <option value="Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)">Option A: Full Branded (Fig 1A + 1B + 3)</option>
+                <option value="Option B — Text-Free Base-Art (Attach figure_1a + figure_1b + optional figure_2; NO figure_3)">Option B: Text-Free Base-Art (No Fig 3)</option>
               </select>
             </div>
             <div class="field-group">
@@ -656,7 +660,7 @@
               <div class="field-label-row"><label for="p5a_stickmen">Include Stickmen?</label></div>
               <select id="p5a_stickmen" data-field="p5b_stickmen">
                 <option value="No stickmen needed (Wonder + scene/diagram only)">No Stickmen (Wonder + Scene)</option>
-                <option value="Yes — include simple Stickmen (Attach Figure_2)">Yes &mdash; Include Stickmen (Fig 2)</option>
+                <option value="Yes — include simple Stickmen (Attach figure_2)">Yes &mdash; Include Stickmen (Fig 2)</option>
               </select>
             </div>
           </div>
@@ -757,13 +761,13 @@ const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, cris
 
 const FLOW_2D_LOCK = `Smooth 2D storybook illustration animation. Preserve the exact hand-drawn line art, flat shading, and Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) palette of the start frame. No morphing, no style shift, no extra objects, no on-screen text, no music.`;
 
-const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (Figure_1A_Wonder_Master_Sheet.png) and face close-up reference (Figure_1B_Wonder_Face_CloseUp.png) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
+const WONDER_IDENTITY_LOCK = `"Use the attached Wonder & More master host reference (figure_1a_wonder_master_sheet.png) and face close-up reference (figure_1b_wonder_face_closeup.png) as the definitive identity reference for Wonder. Reproduce the exact same character and polished 2D illustration style. Preserve his facial structure, eyes, eyebrows, nose, smile, skin tone, voluminous tousled dark-brown hairstyle, hair colour, and body proportions.
 FACIAL HAIR LOCK: Keep his facial hair strictly identical to Figure 1 — a thin, neatly trimmed light moustache and a small, neat chin goatee ONLY, with completely smooth, clean-shaven cheeks and jawline. Strictly NO thick/bushy moustache, NO full beard, and NO cheek or jaw stubble.
 COSTUME OVERRIDE: Do NOT default to Wonder's outfit from Figure 1A unless this scene requests it. Dress Wonder strictly in the episode-specific costume described below, while keeping subtle Wonder & More colour harmony (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7).
 PROP LOCK: Do NOT carry over the brass magnifying glass or any other prop from Figure 1A unless the shot description explicitly requests it. Keep Wonder's hands empty or holding only the exact object stated in the scene.
 Do not redesign or reinterpret his identity. Change only the expression, pose, clothing, accessories, props, and environment required by this scene."`;
 
-const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (Figure_2_Stickmen_Reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
+const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (figure_2_stickmen_reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
 
 const ANTI_REPEAT_RULE = `Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and root production_registry.json to STRICTLY EXCLUDE all previously published or planned Long-Form, Main Series, Funnel, and Quick Facts topics.`;
 
@@ -774,7 +778,7 @@ let state = {
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
-    p5b_mode: 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)',
+    p5b_mode: 'Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)',
     p5b_aspect: '9:16', p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)', p5b_hook: '',
     p6_date: new Date().toISOString().slice(0, 10),
     p6_mode: 'Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)', p6_title: '', p6_url: ''
@@ -782,6 +786,11 @@ let state = {
   folderManual: false,
   checks: {}
 };
+
+function deriveShortCategory(qfRaw) {
+  const id = (qfRaw || 'QF09').trim().toUpperCase();
+  return (/^S\d+_EP\d+/.test(id) || id.startsWith('MAIN')) ? 'main_series' : 'quick_facts';
+}
 
 function deriveFolderFallback(qfRaw, topicRaw) {
   const qf = (qfRaw || 'QF09').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'QF09';
@@ -849,10 +858,10 @@ function updateAttachmentStrip5A() {
   if (!strip) return;
   const isOptionB = (state.fields.p5b_mode || '').startsWith('Option B');
   const hasStickmen = (state.fields.p5b_stickmen || '').startsWith('Yes');
-  let files = ['<code>Figure_1A_Wonder_Master_Sheet.png</code>', '<code>Figure_1B_Wonder_Face_CloseUp.png</code>'];
-  if (hasStickmen) files.push('<code>Figure_2_Stickmen_Reference.png</code>');
-  if (!isOptionB) files.push('<code>Figure_3_Typography_Reference.png</code>');
-  const excluded = isOptionB ? 'Do NOT attach <code>Figure_3</code> or <code>Figure_1C</code> in Google Flow.' : 'Never attach <code>Figure_1C</code> in Google Flow.';
+  let files = ['<code>figure_1a_wonder_master_sheet.png</code>', '<code>figure_1b_wonder_face_closeup.png</code>'];
+  if (hasStickmen) files.push('<code>figure_2_stickmen_reference.png</code>');
+  if (!isOptionB) files.push('<code>figure_3_typography_reference.png</code>');
+  const excluded = isOptionB ? 'Do NOT attach <code>figure_3</code> or <code>figure_1c</code> in Google Flow.' : 'Never attach <code>figure_1c</code> in Google Flow.';
   strip.innerHTML = `<strong>Attach in Google Flow:</strong> ${files.join(' + ')} &mdash; <em>${excluded}</em>`;
 }
 
@@ -923,6 +932,7 @@ MANDATORY CHECKS:
     const qf = fmtVal(s.qf_id, 'QF09');
     const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const catDir = deriveShortCategory(s.qf_id);
     const closer = fmtVal(f.p2a_closer, DEFAULT_CLOSER);
     const notes = fmtVal(f.p2a_notes, 'None');
     return {
@@ -938,7 +948,7 @@ OUTPUT REQUIRED:
 1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns).
 2. Word count & estimated runtime at ~145 WPM.
 3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes.
-4. Scaffold Drive Folder: Scaffold Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`,
+4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`,
       html: `WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK (SOP v5.5)
 
 Quick Fact ID: ${qf.html}
@@ -951,7 +961,7 @@ OUTPUT REQUIRED:
 1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns).
 2. Word count &amp; estimated runtime at ~145 WPM.
 3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&amp;", plus phonetic notes.
-4. Scaffold Drive Folder: Scaffold Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`
+4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.html}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`
     };
   }
   if (id === 'p2b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
@@ -959,6 +969,7 @@ OUTPUT REQUIRED:
     const qf = fmtVal(s.qf_id, 'QF09');
     const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const catDir = deriveShortCategory(s.qf_id);
     const dur = fmtVal(s.dur, 'Auto-detect from attached raw Riko .wav');
     const heroCount = fmtVal(s.hero_count, DEFAULT_HERO_COUNT);
     const stick = fmtVal(f.p3a_stickmen, 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact');
@@ -977,7 +988,7 @@ Locked Script / Verbatim Transcript:
 ${script.raw}
 
 DELIVERABLES REQUIRED:
-0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.raw}_Narration_v1_APPROVED.wav, upload into Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/assets/, and read exact duration.
+0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.raw}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.raw}/assets/, and read exact duration.
 1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
 2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}").`,
@@ -994,7 +1005,7 @@ Locked Script / Verbatim Transcript:
 ${script.html}
 
 DELIVERABLES REQUIRED:
-0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.html}_Narration_v1_APPROVED.wav, upload into Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/assets/, and read exact duration.
+0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.html}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.html}/assets/, and read exact duration.
 1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
 2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.html}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}").`
@@ -1009,6 +1020,7 @@ DELIVERABLES REQUIRED:
     const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
     const dur = fmtVal(s.dur, '0:45');
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
+    const catDir = deriveShortCategory(s.qf_id);
     const defaultAssets = `Stills + Hero Clips matching Phase 3 (${s.hero_count || DEFAULT_HERO_COUNT})`;
     const assets = fmtVal(f.p4a_assets, defaultAssets);
     const outro = fmtVal(f.p4a_outro, DEFAULT_OUTRO);
@@ -1024,11 +1036,11 @@ Drive Episode Folder: ${folder.raw}
 Locked Riko Audio Duration: ${dur.raw}
 Visual Assets Ready: ${assets.raw}
 Ending Mode: ${outro.raw}${scriptBlockRaw}
-REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + wonder_more_shared.py v1.3 + wonder_more_config.json):
-1. Write episode.json directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.raw}/ in Google Drive.
+REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
+1. Write episode.json directly into episodes/${catDir}/${folder.raw}/ in Google Drive.
 2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.raw}_Narration_v1_APPROVED.wav).
 3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder & More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
-4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder & More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from wonder_more_config.json).
+4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder & More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
 5. Include optional shared_audio BGM + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`,
       html: `GENERATE episode.json FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
 
@@ -1038,11 +1050,11 @@ Drive Episode Folder: ${folder.html}
 Locked Riko Audio Duration: ${dur.html}
 Visual Assets Ready: ${assets.html}
 Ending Mode: ${outro.html}${scriptBlockHtml}
-REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + wonder_more_shared.py v1.3 + wonder_more_config.json):
-1. Write episode.json directly into Wonder_And_More_AutoAssembler_v1/episodes/${folder.html}/ in Google Drive.
+REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
+1. Write episode.json directly into episodes/${catDir}/${folder.html}/ in Google Drive.
 2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.html}_Narration_v1_APPROVED.wav).
 3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder &amp; More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
-4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder &amp; More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from wonder_more_config.json).
+4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder &amp; More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
 5. Include optional shared_audio BGM + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`
     };
   }
@@ -1051,18 +1063,18 @@ REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble
     const topicName = fmtVal(s.topic, '[PASTE TOPIC NAME / HEADLINE ABOVE]', true);
     const isOptionB = (f.p5b_mode || '').startsWith('Option B');
     const hasStickmen = (f.p5b_stickmen || '').startsWith('Yes');
-    const modeRaw = isOptionB ? 'Option B — Text-Free Base-Art (Attach Figure_1A + Figure_1B + optional Figure_2; NO Figure_3)' : 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)';
+    const modeRaw = isOptionB ? 'Option B — Text-Free Base-Art (Attach figure_1a + figure_1b + optional figure_2; NO figure_3)' : 'Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)';
     const aspect = fmtVal(f.p5b_aspect, '9:16');
     const stick = fmtVal(f.p5b_stickmen, 'No stickmen needed (Wonder + scene/diagram only)');
     const hook = fmtVal(f.p5b_hook, 'Create a high-CTR visual paradox / dramatic scale or curiosity contrast around Wonder and the topic');
-    const stickBlockRaw = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n${STICKMAN_IDENTITY_LOCK}` : '';
-    const stickBlockHtml = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach Figure_2_Stickmen_Reference.png):\n${escHtml(STICKMAN_IDENTITY_LOCK)}` : '';
+    const stickBlockRaw = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):\n${STICKMAN_IDENTITY_LOCK}` : '';
+    const stickBlockHtml = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):\n${escHtml(STICKMAN_IDENTITY_LOCK)}` : '';
     const brandingBlockRaw = isOptionB
-      ? `TEXT-FREE BASE-ART MODE (NO Figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder & More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.raw}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
-      : `FULL BRANDED HIGH-CTR MODE (Attach Figure_3_Typography_Reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder & More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.raw}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
     const brandingBlockHtml = isOptionB
-      ? `TEXT-FREE BASE-ART MODE (NO Figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder &amp; More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.html}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
-      : `FULL BRANDED HIGH-CTR MODE (Attach Figure_3_Typography_Reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder &amp; More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.html}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
     return {
       raw: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT
 
@@ -1074,7 +1086,7 @@ Supporting Stickmen: ${stick.raw}
 CTR Hook / Wonder & Scene Direction: ${hook.raw}
 
 1. Target Filename: ${qf.raw}_Thumbnail_${aspect.raw.replace(':', 'x')}_CTR_APPROVED.png
-2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override & Prop Lock (Attach Figure_1A + Figure_1B):
+2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override & Prop Lock (Attach figure_1a + figure_1b):
 ${WONDER_IDENTITY_LOCK}${stickBlockRaw}
 3. High-CTR Scene & Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.raw}" (${hook.raw}), dressed in a story-appropriate outfit with a varied hand pose or topic-specific prop (NO default brass magnifying glass), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
 4. ${brandingBlockRaw}
@@ -1089,7 +1101,7 @@ Supporting Stickmen: ${stick.html}
 CTR Hook / Wonder &amp; Scene Direction: ${hook.html}
 
 1. Target Filename: <span class="filled-val">${escHtml(qf.raw)}_Thumbnail_${escHtml(aspect.raw.replace(':', 'x'))}_CTR_APPROVED.png</span>
-2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override &amp; Prop Lock (Attach Figure_1A + Figure_1B):
+2. Mandatory Wonder Identity, Facial Hair Lock, Costume Override &amp; Prop Lock (Attach figure_1a + figure_1b):
 ${escHtml(WONDER_IDENTITY_LOCK)}${stickBlockHtml}
 3. High-CTR Scene &amp; Wonder Composition: Click-worthy visual curiosity/contrast featuring Wonder prominently alongside the core visual hook for "${topicName.html}" (${hook.html}), dressed in a story-appropriate outfit with a varied hand pose or topic-specific prop (NO default brass magnifying glass), using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7) in polished 2D storybook-documentary illustration style.
 4. ${brandingBlockHtml}
@@ -1146,7 +1158,7 @@ Please update production_registry.json + episode meta.json to PUBLISHED and log 
 - Live YouTube URL / Video ID: ${url.raw}
 - Publish Date: ${dt.raw}
 - Visual Mode Used: ${mode.raw}
-- Renderer: Colab v3.8 (assemble_short.py v3.8 + wonder_more_shared.py v1.3)
+- Renderer: Colab v3.8 (assemble_short.py v3.8 + shared.py v1.3)
 
 Confirm once saved to Drive registry and Notebook.`,
       html: `LOG PUBLISHED SHORT TO REGISTRY &amp; WONDER AND MORE TRACKER
@@ -1159,7 +1171,7 @@ Please update production_registry.json + episode meta.json to PUBLISHED and log 
 - Live YouTube URL / Video ID: ${url.html}
 - Publish Date: ${dt.html}
 - Visual Mode Used: ${mode.html}
-- Renderer: Colab v3.8 (assemble_short.py v3.8 + wonder_more_shared.py v1.3)
+- Renderer: Colab v3.8 (assemble_short.py v3.8 + shared.py v1.3)
 
 Confirm once saved to Drive registry and Notebook.`
     };
@@ -1247,7 +1259,7 @@ function resetForNewShort() {
     p3a_stickmen: 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact',
     p3b_motion: '', p4a_outro: DEFAULT_OUTRO, p4a_assets: '',
     p5_related: '',
-    p5b_mode: 'Option A — Full Branded High-CTR (Attach Figure_1A + Figure_1B + Figure_3; + Figure_2 if Stickmen)',
+    p5b_mode: 'Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)',
     p5b_aspect: '9:16', p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)', p5b_hook: '',
     p6_date: new Date().toISOString().slice(0, 10), p6_mode: 'Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)', p6_title: '', p6_url: ''
   };
