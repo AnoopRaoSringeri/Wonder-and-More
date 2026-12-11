@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (SOP v5.5 • Colab v3.8)</title>
+<title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (v1.1 • SOP v5.5 • Colab v3.8)</title>
 <style>
   :root {
     --navy: #122857;
@@ -207,7 +207,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; v1.0 &bull; SOP v5.5 &bull; Colab v3.8</span>
+        <span class="brand-badge">Wonder &amp; More &bull; v1.1 &bull; SOP v5.5 &bull; Colab v3.8</span>
         <h1>Main Series 9:16 Shorts Cheat Sheet (Gates 1&ndash;12)</h1>
       </div>
       <div class="header-actions">
@@ -223,6 +223,7 @@
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Gates 1&ndash;12</a>
       <a class="nav-pill" href="#gate0">Specs &amp; Locks</a>
+      <a class="nav-pill" href="#seriesStart">0. New Series Discovery</a>
       <a class="nav-pill" href="#gates12">Gates 1&ndash;2: Handover &amp; Brief</a>
       <a class="nav-pill" href="#gates34">Gates 3&ndash;4: Script &amp; TTS</a>
       <a class="nav-pill" href="#gates57">Gates 5&ndash;7: Riko, Beats &amp; Flow</a>
@@ -239,7 +240,7 @@
     <div class="session-grid">
       <div>
         <label for="global_ep_id">Episode ID</label>
-        <input type="text" id="global_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03">
+        <input type="text" id="global_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01">
       </div>
       <div>
         <label for="global_topic">Episode Title / Topic</label>
@@ -335,6 +336,95 @@
     </div>
   </details>
 
+  <section class="phase-card" id="seriesStart">
+    <div class="phase-header">
+      <div class="phase-title-wrap"><span class="phase-num">START NEW SERIES</span><h2>Discover, Audit &amp; Generate 13-Item Series Handover Brief</h2></div>
+      <span class="phase-meta">@wonder-more-topic-intelligence-audit (v5.1) + Notebook</span>
+    </div>
+    <div class="phase-body">
+      <div class="hook-check-line">
+        <strong>&#128269; Starting a Brand-New 3-Episode Series:</strong> Run <strong>0A (Discover 5 Series)</strong> or <strong>0B (Audit Your Own Series Idea)</strong> in <code>@wonder-more-topic-intelligence-audit</code> with your <strong>Wonder And More</strong> Notebook open, then run <strong>0C (Production Handover)</strong> to output the 13-item brief for Gate 1.
+      </div>
+
+      <div class="prompt-box highlight-new" id="box_s0a">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">STEP 0A</span> Discover &amp; Rank 5 New 3-Episode Series Concepts (DISCOVER TOPICS)</div>
+          <span class="prompt-where">@wonder-more-topic-intelligence-audit + Notebook Open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="s0a_pillar">Focus / Approved Content Pillar</label></div>
+              <select id="s0a_pillar" data-field="s0a_pillar">
+                <option value="Balanced mix across History &amp; Hidden Stories and Curiosity, Facts &amp; Mysteries">Balanced Mix (History &amp; Hidden Stories + Curiosity, Facts &amp; Mysteries)</option>
+                <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
+                <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
+                <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)">Interesting Short Stories — Fiction Labelled (Pillar 3)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="s0a_theme">Theme / Angle Direction (Optional)</label><button type="button" class="mini-btn" onclick="clearField('s0a_theme')">Clear</button></div>
+              <input type="text" id="s0a_theme" data-field="s0a_theme" placeholder="e.g., Forgotten Indian + global engineering marvels or hidden history mysteries">
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="s0a_avoid">Extra Exclusions Beyond Notebook &amp; Registry (Optional)</label><button type="button" class="mini-btn" onclick="clearField('s0a_avoid')">Clear</button></div>
+            <input type="text" id="s0a_avoid" data-field="s0a_avoid" placeholder="Default: Live check against Wonder And More Notebook &amp; base/production_registry.json">
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_s0a"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0a', this)">&#128203; Copy New Series Discovery Prompt (DISCOVER TOPICS)</button></div>
+        </div>
+      </div>
+
+      <div class="prompt-box" id="box_s0b">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">STEP 0B</span> Audit Your Own 3-Episode Series Idea (AUDIT SERIES)</div>
+          <span class="prompt-where">@wonder-more-topic-intelligence-audit + Notebook Open</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="inputs-row">
+            <div class="field-group">
+              <div class="field-label-row"><label for="s0b_idea">Your Series Idea / Theme</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('s0b_idea')">Paste</button><button type="button" class="mini-btn" onclick="clearField('s0b_idea')">Clear</button></div></div>
+              <input type="text" id="s0b_idea" data-field="s0b_idea" placeholder="e.g., Forgotten Ancient Water Systems That Outlasted Empires">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row"><label for="s0b_pillar">Target Pillar</label></div>
+              <select id="s0b_pillar" data-field="s0b_pillar">
+                <option value="Auto-detect best approved pillar (History &amp; Hidden Stories / Curiosity, Facts &amp; Mysteries / Interesting Short Stories)">Auto-Detect Approved Pillar</option>
+                <option value="History &amp; Hidden Stories (Pillar 1)">History &amp; Hidden Stories (Pillar 1)</option>
+                <option value="Curiosity, Facts &amp; Mysteries (Pillar 2)">Curiosity, Facts &amp; Mysteries (Pillar 2)</option>
+                <option value="Interesting Short Stories — explicitly labelled as fiction (Pillar 3)">Interesting Short Stories — Fiction (Pillar 3)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_s0b"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0b', this)">&#128203; Copy Series Audit Prompt (AUDIT SERIES)</button></div>
+        </div>
+      </div>
+
+      <div class="prompt-box" id="box_s0c">
+        <div class="prompt-header">
+          <div class="prompt-label"><span class="prompt-tag">STEP 0C</span> Generate 13-Item Gate 1 Production Handover Brief</div>
+          <span class="prompt-where">After Picking Winning Series in Topic Intelligence Audit</span>
+        </div>
+        <div class="inputs-panel">
+          <div class="field-group">
+            <div class="field-label-row"><label for="s0c_winner">Approved Winning Series Title</label><div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('s0c_winner')">Paste</button><button type="button" class="mini-btn" onclick="clearField('s0c_winner')">Clear</button></div></div>
+            <input type="text" id="s0c_winner" data-field="s0c_winner" placeholder="Paste the exact winning series title from Step 0A or 0B...">
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <pre class="prompt-preview" id="preview_s0c"></pre>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('s0c', this)">&#128203; Copy PRODUCTION HANDOVER Trigger</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="phase-card" id="gates12">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">GATES 1&ndash;2</span><h2>Topic Handover Validation, Series Plan &amp; Episode Brief</h2></div>
@@ -349,7 +439,7 @@
         <div class="inputs-panel">
           <div class="field-group">
             <div class="field-label-row">
-              <label for="g1_brief">13-Item Handover Brief (from @wonder-more-topic-intelligence-audit)</label>
+              <label for="g1_brief">13-Item Handover Brief (from Step 0C / @wonder-more-topic-intelligence-audit)</label>
               <div class="field-actions"><button type="button" class="mini-btn" onclick="pasteInto('g1_brief')">Paste</button><button type="button" class="mini-btn" onclick="clearField('g1_brief')">Clear</button></div>
             </div>
             <textarea id="g1_brief" data-field="g1_brief" placeholder="Paste the 13-item Gate 1 Production Handover Brief here..."></textarea>
@@ -368,16 +458,16 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g2_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
             <div class="field-group"><div class="field-label-row"><label for="g2_step">Gate 2 Command</label></div>
               <select id="g2_step" data-field="g2_step">
+                <option value="Run Step 2 (Series Plan &amp; Ep 1 Brief)">Run Step 2 (3-Episode Series Plan &amp; Ep 1 Brief — New Series)</option>
                 <option value="Run Step 2B (Expand Episode Brief)">Run Step 2B (Expand Episode Brief — Ep 2 or Ep 3)</option>
-                <option value="Run Step 2 (Series Plan & Ep 1 Brief)">Run Step 2 (3-Episode Series Plan &amp; Ep 1 Brief)</option>
               </select>
             </div>
           </div>
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="g2_costume" placeholder="e.g., Crisp white lab coat over Deep Navy (#122857) crew-neck with subtle Golden Yellow accent"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g2_costume">Episode Costume Anchor (Clothing Only)</label></div><input type="text" id="g2_costume" data-field="g2_costume" placeholder="e.g., Story-adaptive period/field attire in Deep Navy (#122857) &amp; Golden Yellow (#FFBC3D)"></div>
             <div class="field-group"><div class="field-label-row"><label for="g2_folder">Drive Folder <span class="sync-badge">Auto</span></label><button type="button" class="mini-btn" onclick="clearField('g2_folder')">Auto</button></div><input type="text" id="g2_folder" data-sync="folder" placeholder="Auto-derived from ID + Title"></div>
           </div>
         </div>
@@ -402,7 +492,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g3_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g3_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
             <div class="field-group"><div class="field-label-row"><label for="g3_stage">Gate 3 Step</label></div>
               <select id="g3_stage" data-field="g3_stage">
                 <option value="Run Step 3A (Write Script)">Run Step 3A (Write Script — 300–400w, Zero-Recap, 3 Re-Hooks)</option>
@@ -410,7 +500,7 @@
               </select>
             </div>
           </div>
-          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="g3_guardrail" placeholder="e.g., Clarify Physarum polycephalum is a single-celled amoeboid protist, NOT a fungus"></div>
+          <div class="field-group"><div class="field-label-row"><label for="g3_guardrail">Myth-Bust / Fact Guardrail (Optional)</label><button type="button" class="mini-btn" onclick="clearField('g3_guardrail')">Clear</button></div><input type="text" id="g3_guardrail" data-field="g3_guardrail" placeholder="Optional: specific dates, numbers, or misconception guardrails from Gate 2"></div>
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_g3"></pre>
@@ -425,7 +515,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g4_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g4_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
             <div class="field-group"><div class="field-label-row"><label for="g4_outro_line">Spoken Outro Line (10&ndash;14w, no &amp;)</label></div><input type="text" id="g4_outro_line" data-field="g4_outro_line" placeholder="Thank you for watching. Like and subscribe to Wonder and More now."></div>
           </div>
         </div>
@@ -468,8 +558,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g56_dur">Locked Riko Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_dur" data-sync="dur" placeholder="e.g., 2:04 (or auto-read from .wav)"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g56_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g56_dur">Locked Riko Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g56_dur" data-sync="dur" placeholder="e.g., 2:24 (or auto-read from .wav)"></div>
             <div class="field-group"><div class="field-label-row"><label for="g56_stickmen">Supporting Stickmen (Fig 2)</label></div>
               <select id="g56_stickmen" data-field="g56_stickmen">
                 <option value="YES — include Supporting Stickmen (Attach figure_2_stickmen_reference.png)">YES &mdash; Include Stickmen (Attach Fig 2)</option>
@@ -512,8 +602,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g89_dur">Locked Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_dur" data-sync="dur" placeholder="e.g., 2:04"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g89_dur">Locked Duration (D) <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_dur" data-sync="dur" placeholder="e.g., 2:24"></div>
             <div class="field-group"><div class="field-label-row"><label for="g89_folder">Drive Folder <span class="sync-badge">Synced</span></label></div><input type="text" id="g89_folder" data-sync="folder" placeholder="Auto-derived"></div>
           </div>
         </div>
@@ -538,8 +628,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
-            <div class="field-group"><div class="field-label-row"><label for="g10_playlist">Series Playlist Name</label></div><input type="text" id="g10_playlist" data-field="g10_playlist" placeholder="e.g., Nature's Impossible Engineers | Wonder & More"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g10_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g10_playlist">Series Playlist Name</label></div><input type="text" id="g10_playlist" data-field="g10_playlist" placeholder="e.g., [Series Title] | Wonder &amp; More"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -555,7 +645,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S02_EP03"></div>
+            <div class="field-group"><div class="field-label-row"><label for="g12_ep_id">Episode ID <span class="sync-badge">Synced</span></label></div><input type="text" id="g12_ep_id" data-sync="ep_id" placeholder="e.g., S03_EP01"></div>
             <div class="field-group"><div class="field-label-row"><label for="g12_url">Live YouTube URL / Video ID</label><button type="button" class="mini-btn" onclick="pasteInto('g12_url')">Paste</button></div><input type="text" id="g12_url" data-field="g12_url" placeholder="https://youtube.com/shorts/..."></div>
             <div class="field-group"><div class="field-label-row"><label for="g12_date">Publish Date</label></div><input type="date" id="g12_date" data-field="g12_date"></div>
           </div>
@@ -581,8 +671,8 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S02_EP03_SH05_9x16_Wonder_Petri_Dish_APPROVED.png"></div>
-            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands holding Petri dish only"></div>
+            <div class="field-group"><div class="field-label-row"><label for="fix_file">Target Image Filename</label></div><input type="text" id="fix_file" data-field="fix_file" placeholder="e.g., S03_EP01_SH05_9x16_Wonder_Scene_APPROVED.png"></div>
+            <div class="field-group"><div class="field-label-row"><label for="fix_issue">Visual Issue to Fix</label></div><input type="text" id="fix_issue" data-field="fix_issue" placeholder="e.g., Remove unrequested magnifying glass and cheek stubble; keep hands empty"></div>
           </div>
         </div>
         <div class="preview-wrap">
@@ -597,21 +687,28 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_main_series_v1_0_state';
+const STORAGE_KEY = 'wm_main_series_v1_1_state';
+const LEGACY_KEYS = ['wm_main_series_v1_0_state'];
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
   sync: { ep_id: '', topic: '', folder: '', dur: '', script: '' },
   fields: {
+    s0a_pillar: 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries',
+    s0a_theme: '',
+    s0a_avoid: '',
+    s0b_idea: '',
+    s0b_pillar: 'Auto-detect best approved pillar (History & Hidden Stories / Curiosity, Facts & Mysteries / Interesting Short Stories)',
+    s0c_winner: '',
     g1_brief: '',
-    g2_step: 'Run Step 2B (Expand Episode Brief)',
-    g2_costume: 'Crisp white lab coat worn over a Deep Navy (#122857) crew-neck shirt with a subtle Golden Yellow (#FFBC3D) accent',
+    g2_step: 'Run Step 2 (Series Plan & Ep 1 Brief)',
+    g2_costume: 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)',
     g3_stage: 'Run Step 3A (Write Script)',
     g3_guardrail: '',
     g4_outro_line: 'Thank you for watching. Like and subscribe to Wonder and More now.',
     g56_stickmen: 'YES — include Supporting Stickmen (Attach figure_2_stickmen_reference.png)',
-    g10_playlist: "Nature's Impossible Engineers | Wonder & More",
+    g10_playlist: '[Series Title] | Wonder & More',
     g12_url: '',
     g12_date: new Date().toISOString().slice(0, 10),
     fix_file: '',
@@ -622,7 +719,7 @@ let state = {
 };
 
 function deriveFolderFallback(epRaw, topicRaw) {
-  const ep = (epRaw || 'S02_EP03').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'S02_EP03';
+  const ep = (epRaw || 'S03_EP01').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'S03_EP01';
   const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'with', 'from', 'by', 'that', 'this', 'how', 'why']);
   const rawWords = (topicRaw || '').replace(/['’]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
   const significant = rawWords.filter(w => !stopWords.has(w.toLowerCase()));
@@ -641,7 +738,13 @@ function autoSyncDerivedFolder() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_KEYS) {
+        const v = localStorage.getItem(k);
+        if (v) { raw = v; break; }
+      }
+    }
     if (raw) {
       const saved = JSON.parse(raw);
       state.sync = { ...state.sync, ...(saved.sync || {}) };
@@ -673,12 +776,68 @@ function openChecklistHub() {
 
 function buildPrompt(id) {
   const s = state.sync, f = state.fields;
-  const ep = fmtVal(s.ep_id, 'S02_EP03');
+  const ep = fmtVal(s.ep_id, 'S03_EP01');
   const topic = fmtVal(s.topic, '[EPISODE TITLE]', true);
   const folder = fmtVal(s.folder, deriveFolderFallback(s.ep_id, s.topic));
-  const dur = fmtVal(s.dur, '2:04');
+  const dur = fmtVal(s.dur, '2:24');
   const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
 
+  if (id === 's0a') {
+    const pillar = fmtVal(f.s0a_pillar, 'Balanced mix across History & Hidden Stories and Curiosity, Facts & Mysteries');
+    const theme = fmtVal(f.s0a_theme, 'Open high-retention series discovery across Indian + global themes');
+    const avoid = fmtVal(f.s0a_avoid, 'None beyond Wonder And More Notebook & base/production_registry.json');
+    return {
+      raw: `DISCOVER TOPICS
+
+Focus / Pillar: ${pillar.raw}
+Theme / Angle Direction: ${theme.raw}
+Extra Exclusions: ${avoid.raw}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler v3.8)
+Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
+
+MANDATORY ANTI-REPEAT & QUALITY CHECKS:
+1. Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts (including TOPIC_S01, TOPIC_S02, LF01, LF02, and QF01–QF09).
+2. Propose 5 distinct 3-episode series concepts. Every candidate MUST pass all 6 Mandatory Quality Gates, have Evidence Level A or B (with authoritative source URLs), and pass the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (Setup -> Complication -> Twist/Payoff with zero padding).
+3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`,
+      html: `DISCOVER TOPICS
+
+Focus / Pillar: ${pillar.html}
+Theme / Angle Direction: ${theme.html}
+Extra Exclusions: ${avoid.html}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler v3.8)
+Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
+
+MANDATORY ANTI-REPEAT &amp; QUALITY CHECKS:
+1. Check my Wonder And More Notebook ("Wonder &amp; More — Series &amp; Episode Tracker" and "Wonder &amp; More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts (including TOPIC_S01, TOPIC_S02, LF01, LF02, and QF01–QF09).
+2. Propose 5 distinct 3-episode series concepts. Every candidate MUST pass all 6 Mandatory Quality Gates, have Evidence Level A or B (with authoritative source URLs), and pass the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (Setup -&gt; Complication -&gt; Twist/Payoff with zero padding).
+3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`
+    };
+  }
+  if (id === 's0b') {
+    const idea = fmtVal(f.s0b_idea, '[PASTE YOUR 3-EPISODE SERIES IDEA ABOVE]', true);
+    const pillar = fmtVal(f.s0b_pillar, 'Auto-detect best approved pillar');
+    return {
+      raw: `AUDIT SERIES: ${idea.raw}
+
+Target Pillar: ${pillar.raw}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler v3.8)
+Anti-Repeat Check: Verify zero overlap with Wonder And More Notebook ("Series & Episode Tracker" + "Interesting Facts Log") and base/production_registry.json.
+Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`,
+      html: `AUDIT SERIES: ${idea.html}
+
+Target Pillar: ${pillar.html}
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler v3.8)
+Anti-Repeat Check: Verify zero overlap with Wonder And More Notebook ("Series &amp; Episode Tracker" + "Interesting Facts Log") and base/production_registry.json.
+Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`
+    };
+  }
+  if (id === 's0c') {
+    const winner = fmtVal(f.s0c_winner, '[PASTE WINNING SERIES TITLE ABOVE]', true);
+    return {
+      raw: `PRODUCTION HANDOVER: ${winner.raw}`,
+      html: `PRODUCTION HANDOVER: ${winner.html}`
+    };
+  }
   if (id === 'g1') {
     const brief = fmtVal(f.g1_brief, '[PASTE 13-ITEM GATE 1 HANDOVER BRIEF ABOVE]', true);
     return {
@@ -691,7 +850,7 @@ ${brief.html}`
     };
   }
   if (id === 'g2') {
-    const step = fmtVal(f.g2_step, 'Run Step 2B (Expand Episode Brief)');
+    const step = fmtVal(f.g2_step, 'Run Step 2 (Series Plan & Ep 1 Brief)');
     const costume = fmtVal(f.g2_costume, 'Story-adaptive episode attire in Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7)');
     return {
       raw: `${step.raw} for ${ep.raw} — "${topic.raw}"
@@ -803,20 +962,20 @@ Locked Riko Audio Duration: ${dur.html}
     };
   }
   if (id === 'g10') {
-    const pl = fmtVal(f.g10_playlist, "Nature's Impossible Engineers | Wonder & More");
+    const pl = fmtVal(f.g10_playlist, '[Series Title] | Wonder & More');
     return {
       raw: `Run Step 8 (YouTube Publishing Package + Dual-Mode CTR Thumbnail) for ${ep.raw} — "${topic.raw}"
 
 Series Playlist: ${pl.raw}
 Deliver:
 1. Dual-Mode 9:16 CTR Thumbnail Prompts (Option A Full Branded w/ Fig 1A+1B+3 + Option B Text-Free Base-Art w/ Fig 1A+1B only; Episode Costume Anchor + Prop Lock).
-2. 5 standalone curiosity titles + #1 pick, concise description + 3–5 hashtags, 3-Tier SEO tags, Pinned Comment, and best Related Video checked live against Notebook & production_registry.json.`,
+2. 5 standalone curiosity titles + #1 pick, concise description + 3–5 hashtags, 3-Tier SEO tags (4–8 Tier 1 / Pillar & Format Tier 2 / 1–2 Tier 3), Pinned Comment, and best Related Video checked live against Notebook & production_registry.json.`,
       html: `Run Step 8 (YouTube Publishing Package + Dual-Mode CTR Thumbnail) for ${ep.html} — "${topic.html}"
 
 Series Playlist: ${pl.html}
 Deliver:
 1. Dual-Mode 9:16 CTR Thumbnail Prompts (Option A Full Branded w/ Fig 1A+1B+3 + Option B Text-Free Base-Art w/ Fig 1A+1B only; Episode Costume Anchor + Prop Lock).
-2. 5 standalone curiosity titles + #1 pick, concise description + 3–5 hashtags, 3-Tier SEO tags, Pinned Comment, and best Related Video checked live against Notebook &amp; production_registry.json.`
+2. 5 standalone curiosity titles + #1 pick, concise description + 3–5 hashtags, 3-Tier SEO tags (4–8 Tier 1 / Pillar &amp; Format Tier 2 / 1–2 Tier 3), Pinned Comment, and best Related Video checked live against Notebook &amp; production_registry.json.`
     };
   }
   if (id === 'g12') {
@@ -852,7 +1011,7 @@ Mark ${ep.html} ("${topic.html}") as PUBLISHED in base/production_registry.json,
 }
 
 function renderAllPrompts() {
-  ['g1', 'g2', 'g3', 'g4', 'riko', 'g56', 'g89', 'g10', 'g12', 'fix'].forEach(id => {
+  ['s0a', 's0b', 's0c', 'g1', 'g2', 'g3', 'g4', 'riko', 'g56', 'g89', 'g10', 'g12', 'fix'].forEach(id => {
     const el = document.getElementById('preview_' + id);
     if (el) el.innerHTML = buildPrompt(id).html;
   });
@@ -922,6 +1081,10 @@ function resetForNewEpisode() {
   if (!confirm('Start a new Main Series episode? This clears session fields and Gates 1–12 checkboxes.')) return;
   state.folderManual = false;
   state.sync = { ep_id: '', topic: '', folder: '', dur: '', script: '' };
+  state.fields.s0a_theme = '';
+  state.fields.s0a_avoid = '';
+  state.fields.s0b_idea = '';
+  state.fields.s0c_winner = '';
   state.fields.g1_brief = '';
   state.fields.g3_guardrail = '';
   state.fields.g12_url = '';
