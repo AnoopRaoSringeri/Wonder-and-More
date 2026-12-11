@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Hook-First Quick Facts &amp; 9:16 Shorts Cheat Sheet (v6.5 • Colab v3.8)</title>
+<title>Wonder &amp; More — Hook-First Quick Facts &amp; 9:16 Shorts Cheat Sheet (v6.6 • Colab v3.8)</title>
 <style>
   :root {
     --navy: #122857;
@@ -74,7 +74,7 @@
   main { max-width: 860px; margin: 16px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
   .session-card { background: var(--navy); color: var(--cream); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
   .session-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gold); margin: 0 0 8px; }
-  .session-grid { display: grid; grid-template-columns: 105px 1fr; gap: 10px; }
+  .session-grid { display: grid; grid-template-columns: 115px 1fr; gap: 10px; }
   @media (max-width: 560px) { .session-grid { grid-template-columns: 1fr; } }
   .session-card label { display: block; font-size: 11px; font-weight: 700; color: rgba(253, 243, 231, 0.8); margin-bottom: 3px; text-transform: uppercase; }
   .session-card input {
@@ -218,7 +218,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; v6.5 &bull; Colab v3.8 &bull; SOP v5.5</span>
+        <span class="brand-badge">Wonder &amp; More &bull; v6.6 &bull; Colab v3.8 &bull; Beat-First SOP v5.5</span>
         <h1>Quick Facts &amp; 9:16 Shorts Cheat Sheet</h1>
       </div>
       <div class="header-actions">
@@ -233,11 +233,11 @@
     </div>
     <nav class="nav-pills">
       <a class="nav-pill" href="#checklistHub" onclick="document.getElementById('checklistHub').open=true">&#9745; Progress</a>
-      <a class="nav-pill" href="#phase0">0. Kit &amp; Config</a>
+      <a class="nav-pill" href="#phase0">0. Kit &amp; Beat-First Rules</a>
       <a class="nav-pill" href="#phase1">1. Audit</a>
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
-      <a class="nav-pill" href="#phase3">3. Visuals</a>
-      <a class="nav-pill" href="#phase4">4. Colab v3.8</a>
+      <a class="nav-pill" href="#phase3">3. beats_plan &amp; Visuals</a>
+      <a class="nav-pill" href="#phase4">4. episode.json &amp; Colab v3.8</a>
       <a class="nav-pill" href="#phase5">5. Thumb &amp; Publish</a>
       <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
     </nav>
@@ -250,7 +250,7 @@
     <div class="session-grid">
       <div>
         <label for="global_qf_id">Episode / QF ID</label>
-        <input type="text" id="global_qf_id" data-sync="qf_id" placeholder="e.g., QF09 or S02_EP03">
+        <input type="text" id="global_qf_id" data-sync="qf_id" placeholder="e.g., QF10 or S02_EP03">
       </div>
       <div>
         <label for="global_topic">Approved Topic / Title</label>
@@ -281,18 +281,18 @@
       </details>
 
       <details class="chk-group" data-group="g3" open>
-        <summary><span>Phase 3 &mdash; Flow 2D Stills &amp; Hero Animations</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
+        <summary><span>Phase 3 &mdash; Beat-First <code>beats_plan.json</code>, Flow Stills &amp; Hero Clips</span><span class="grp-count" id="cnt_g3">0/3</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Generated clean 9:16 2D stills (Shorts safe zones, no text) &amp; uploaded to Drive <code>assets/</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p3_1" data-grp="g3"><span class="check-text">Mapped script beats to audio duration (<code>round(D/4)</code> QF / <code>round(D/5)</code> Main 9:16), generated <code>beats_plan.json</code> + text-free 9:16 2D stills (Shorts safe zones), &amp; uploaded to Drive <code>assets/</code>.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_2" data-grp="g3"><span class="check-text">Animated selected Hero Clips via <strong>Video &rarr; Frames</strong> (or 0 Hero Clips pure 2D stills default).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p3_3" data-grp="g3"><span class="check-text"><strong>&#9889; Visual Hook Check (0:00&ndash;0:03):</strong> Hero #1 (or SH01 brisk zoom) has <strong>immediate movement on Frame 1</strong>.</span></label>
         </div>
       </details>
 
       <details class="chk-group" data-group="g4" open>
-        <summary><span>Phase 4 &mdash; Python / Colab v3.8 Auto-Assembly (assemble_short.py v3.8)</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
+        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; Colab v3.8 Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> is saved inside <code>episodes/&lt;quick_facts|main_series&gt;/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> (compiled from <code>beats_plan.json</code>) is saved inside <code>episodes/&lt;quick_facts|main_series&gt;/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Confirmed all visual filenames in <code>assets/</code> match <code>episode.json</code> (auto-matched even with Flow hash suffix).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Colab Renderer v3.8</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
@@ -332,7 +332,7 @@
     <summary>
       <div class="phase-title-wrap">
         <span class="phase-num">PHASE 0</span>
-        <span class="ref-title">Asset Attachment, Shared Config &amp; Drive Architecture (SOP v5.5)</span>
+        <span class="ref-title">Beat-First Shot Sizing, Asset Locks &amp; Drive Architecture (SOP v5.5)</span>
       </div>
       <span class="summary-right"><span class="phase-meta">Reference</span> <span class="chevron">&#9660;</span></span>
     </summary>
@@ -340,19 +340,19 @@
       <div class="att-table-wrap">
         <table class="att-table">
           <thead>
-            <tr><th>Asset / Component</th><th>Where to Use</th><th>Purpose</th></tr>
+            <tr><th>Rule / Component</th><th>9:16 Standard</th><th>Purpose (Anti-Slideshow)</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Main Series Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>figure_1c</code> in Flow.</td></tr>
-            <tr><td><code>figure_3</code></td><td>Google Flow / AI Studio</td><td>Attach for <strong>Option A (Full Branded CTR Thumbnail / Outro)</strong>; omit for <strong>Option B (Text-Free)</strong>.</td></tr>
-            <tr><td><code>figure_2</code></td><td>Google Flow / AI Studio</td><td>Attach ONLY if supporting <strong>Stickmen</strong> appear in the scene/thumbnail.</td></tr>
-            <tr><td><code>Colab v3.8</code> + <code>shared.py</code> (v1.3)</td><td>Google Drive / iPhone Safari</td><td>Default renderer for Quick Facts &amp; Main Series 9:16 via <code>assemble_short.py</code> (v3.8): <code>AUTO_LATEST</code>, 2x supersampled Static Fredoka Bold (700) captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; <code>production_registry.json</code> upsert.</td></tr>
+            <tr><td><strong>Beat-First Shot Sizing</strong></td><td>QF: <code>round(D / 4)</code> (~6&ndash;10 shots, ~3.5&ndash;4.5s dwell)<br>Main 9:16: <code>round(D / 5)</code> (~28&ndash;36 shots, ~4.5&ndash;5.5s dwell)</td><td>Create shots on narrative/visual beats (new idea, subject shift, or retention pivot) calibrated to locked Riko audio duration <code>D</code>&mdash;never filler.</td></tr>
+            <tr><td><strong>Two-Stage JSON</strong></td><td><code>beats_plan.json</code> &rarr; <code>episode.json</code></td><td><code>beats_plan.json</code> routes beats to Batch 1/2/3 with locks; <code>episode.json</code> feeds Colab v3.8 with alternating motion, BGM shift, SFX &amp; <code>outro_fade</code>.</td></tr>
+            <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>figure_1c</code> in Flow.</td></tr>
+            <tr><td><code>figure_3</code> &amp; <code>figure_2</code></td><td>Google Flow / AI Studio</td><td><code>figure_3</code> ONLY for Option A Full Branded Thumbnail/Outro; <code>figure_2</code> ONLY when supporting Stickmen appear.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="steps-card">
-        <h4>Shared Drive Folder Architecture (Seamless Flow v1 • SOP v5.5)</h4>
+        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON • SOP v5.5)</h4>
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; live episode registry
@@ -368,8 +368,8 @@
 │       ├── watermark_mask/ &larr; Shared OpenCV Telea Inpaint corner masks
 │       └── shared_audio/ &larr; Optional bgm/ &amp; sfx/ tracks
 ├── <span class="hl">episodes/</span>
-│   ├── <span class="hl">quick_facts/&lt;FOLDER&gt;/</span> &larr; episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
-│   └── <span class="hl">main_series/&lt;FOLDER&gt;/</span> &larr; episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
+│   ├── <span class="hl">quick_facts/&lt;FOLDER&gt;/</span> &larr; beats_plan.json + episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
+│   └── <span class="hl">main_series/&lt;FOLDER&gt;/</span> &larr; beats_plan.json + episode.json + meta.json + assets/ &rarr; outputs/*_FINAL.mp4 + *_meta.json
 └── archive/&lt;subfolder&gt;/ &larr; Centralized Archive root (separate from base/ and episodes/)</pre>
       </div>
     </div>
@@ -450,7 +450,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p2a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p2a_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p2a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p2a_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
             <div class="field-group"><div class="field-label-row"><label for="p2a_folder">Drive Episode Folder <span class="sync-badge">Auto from ID + Title</span></label><button type="button" class="mini-btn" onclick="clearField('p2a_folder')">Auto</button></div><input type="text" id="p2a_folder" data-sync="folder" placeholder="Auto-derived from ID + Topic"></div>
           </div>
           <div class="field-group">
@@ -463,8 +463,8 @@
               <option value='DEFAULT (LOCKED) — Option 4 Flexible / Topic-Tailored (Tight Zero-Gap Transition): Write a custom 10–14 word subscribe closer tailored to this topic that always names "Wonder and More" (no "&" symbol).'>Option 4 (DEFAULT LOCKED): Flexible / Topic-Tailored &mdash; custom line naming Wonder and More</option>
               <option value='Option 1 — Fact-Focused (Tight Zero-Gap Transition): "Subscribe to Wonder and More for hidden facts you walk past every day."'>Option 1: Fact-Focused &mdash; "hidden facts you walk past every day"</option>
               <option value='Option 2 — Story-Focused (Tight Zero-Gap Transition): "Subscribe to Wonder and More for the hidden stories behind everyday things."'>Option 2: Story-Focused &mdash; "hidden stories behind everyday things"</option>
-              <option value='Option 3 — Shortest & Punchiest (Tight Zero-Gap Transition): "Subscribe to Wonder and More—there’s a hidden story behind almost everything."'>Option 3: Shortest &amp; Punchiest &mdash; "hidden story behind almost everything"</option>
-              <option value='Option 5 — Pure Seamless Loop (RECOMMENDED FOR PUNCHY <30s FACTS): NO spoken subscribe line and NO visual outro card — end on a crisp grammatical lead-in that loops straight back into the 0:00 hook so replays drive algorithm reach.'>Option 5: Pure Seamless Loop (Best for punchy &lt;30s facts &mdash; zero swipe trigger)</option>
+              <option value='Option 3 — Shortest &amp; Punchiest (Tight Zero-Gap Transition): "Subscribe to Wonder and More—there’s a hidden story behind almost everything."'>Option 3: Shortest &amp; Punchiest &mdash; "hidden story behind almost everything"</option>
+              <option value='Option 5 — Pure Seamless Loop (RECOMMENDED FOR PUNCHY &lt;30s FACTS): NO spoken subscribe line and NO visual outro card — end on a crisp grammatical lead-in that loops straight back into the 0:00 hook so replays drive algorithm reach.'>Option 5: Pure Seamless Loop (Best for punchy &lt;30s facts &mdash; zero swipe trigger)</option>
             </select>
           </div>
           <div class="field-group">
@@ -493,32 +493,32 @@
 
   <section class="phase-card" id="phase3">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Auto-Upload Riko .wav + 2D Stills &amp; Hero Animations</h2></div>
-      <span class="phase-meta">~6&ndash;8 mins &bull; Drop .wav in Gemini + Google Flow</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Auto-Upload Riko .wav + Beat-First <code>beats_plan.json</code> &amp; Flow Prompts</h2></div>
+      <span class="phase-meta">~6&ndash;8 mins &bull; Beat-Calibrated to Audio Duration</span>
     </div>
     <div class="phase-body">
       <div class="hook-check-line">
-        <strong>&#9889; Visual Hook Check (0:00&ndash;0:03):</strong> Hero Clip #1 MUST have <strong>immediate movement on Frame 1</strong> (never a slow fade-in or static hold). <em>Option C Fallback: 0 Hero Clips (Pure 2D Stills) works great with Colab v3.8's silky sub-pixel zoom.</em>
+        <strong>&#9889; Beat-First Visual Hook Rule:</strong> Only generate a shot when a narrative/visual beat shifts (calibrated to locked audio duration: <code>round(D/4)</code> for Quick Facts, <code>round(D/5)</code> for Main 9:16). Hero Clip #1 MUST have <strong>immediate movement on Frame 1</strong>.
       </div>
 
       <div class="prompt-box highlight-new" id="box_p3a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 3A</span> Upload Raw .wav + 1-Batch 2D Stills &amp; Hero Prompts</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 3A</span> Upload Raw .wav + Generate <code>beats_plan.json</code> &amp; Flow Prompts</div>
           <span class="prompt-where">Attach raw Riko .wav + Paste in Gemini</span>
         </div>
         <div class="att-strip">
-          <strong>Attach in Gemini Chat:</strong> Raw Riko <code>.wav</code> downloaded from AI Studio (no renaming needed) &mdash; <em>Gemini auto-renames it to <code>&lt;EPISODE_ID&gt;_Narration_v1_APPROVED.wav</code>, uploads it to Drive <code>assets/</code>, and reads exact duration automatically.</em>
+          <strong>Attach in Gemini Chat:</strong> Raw Riko <code>.wav</code> downloaded from AI Studio (no renaming needed) &mdash; <em>Gemini auto-renames it to <code>&lt;EPISODE_ID&gt;_Narration_v1_APPROVED.wav</code>, uploads it to Drive <code>assets/</code>, reads exact duration <code>D</code>, and builds <code>beats_plan.json</code> + Flow batch prompts.</em>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p3a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p3a_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
-            <div class="field-group"><div class="field-label-row"><label for="p3a_dur">Audio Duration (Optional if .wav attached) <span class="sync-badge">Synced</span></label></div><input type="text" id="p3a_dur" data-sync="dur" placeholder="Auto-read from .wav, or e.g., 0:45"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p3a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p3a_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p3a_dur">Audio Duration (Optional if .wav attached) <span class="sync-badge">Synced</span></label></div><input type="text" id="p3a_dur" data-sync="dur" placeholder="Auto-read from .wav, or e.g., 0:38"></div>
             <div class="field-group">
               <div class="field-label-row"><label for="p3a_hero_count">Hero Animation Count <span class="sync-badge">Synced</span></label></div>
               <select id="p3a_hero_count" data-sync="hero_count">
                 <option value="0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)">0 Hero Clips (Pure 2D Stills Only &mdash; Fast &amp; Smooth)</option>
                 <option value="Auto — Match Narration Beats (Recommend 1–4 Hero Clips based on script pacing & visual complexity; always include Hero #1 at 0:00–0:03)">Auto &mdash; Match Narration Beats (1&ndash;4 Hero Clips)</option>
-                <option value="1 Hero Clip ONLY (0:00–0:03 Instant Scroll-Stopper — ultra-fast <30s Short)">1 Hero Clip (0:00&ndash;0:03 Hook Only)</option>
+                <option value="1 Hero Clip ONLY (0:00–0:03 Instant Scroll-Stopper — ultra-fast &lt;30s Short)">1 Hero Clip (0:00&ndash;0:03 Hook Only)</option>
                 <option value="2 Hero Clips (0:00–0:03 Scroll-Stopper + Mid-Mechanism / Twist)">2 Hero Clips (Hook + Mid-Twist)</option>
                 <option value="3 Hero Clips (0:00–0:03 Hook + Key Mechanism + Payoff Reveal)">3 Hero Clips (Hook + Mechanism + Payoff)</option>
                 <option value="4+ Hero Clips (High-motion visual explainer matched to major narration beats)">4+ Hero Clips (High-Motion Explainer)</option>
@@ -540,7 +540,7 @@
         </div>
         <div class="preview-wrap">
           <pre class="prompt-preview" id="preview_p3a"></pre>
-          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3a', this)">&#128203; Copy Full Prompt 3A</button></div>
+          <div class="copy-bar"><button type="button" class="btn-copy" onclick="copyPrompt('p3a', this)">&#128203; Copy Full Prompt 3A (beats_plan.json + Flow)</button></div>
         </div>
       </div>
 
@@ -565,8 +565,8 @@
 
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Python / Colab v3.8 Auto-Assembly (assemble_short.py v3.8)</h2></div>
-      <span class="phase-meta">~2 mins &bull; Google Drive + Colab v3.8 (AUTO_LATEST)</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode.json</code> &amp; Colab v3.8 Auto-Assembly</h2></div>
+      <span class="phase-meta">~2 mins &bull; beats_plan.json &rarr; episode.json &rarr; Colab v3.8</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
@@ -578,25 +578,23 @@
       </div>
 
       <div class="steps-card">
-        <h4>Step-by-Step: How to Render &amp; Configure in Colab v3.8</h4>
+        <h4>Step-by-Step: Two-Stage JSON &amp; Colab v3.8 Render</h4>
         <ol class="steps-list">
-          <li><strong>Prepare Episode Assets:</strong> Run <strong>Prompt 2A</strong> (scaffolds Drive folder via <code>scaffold_episode.py</code>), attach raw Riko <code>.wav</code> in <strong>Prompt 3A</strong> (auto-uploads to <code>assets/</code>), upload your Google Flow visuals into <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> (auto-saves <code>episode.json</code>).</li>
-          <li><strong>Launch Colab v3.8:</strong> Tap <strong>Open Colab v3.8</strong> above (<code>colab_shorts.ipynb</code>). Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code> to automatically pick your newest episode.</li>
-          <li><strong>Verify Default Switches (Cell 2):</strong> Keep <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code> (<code>small.en</code>), and <code>SYNC_SHOT_CUTS = True</code> checked. 2x supersampled Static <strong>Fredoka Bold (700)</strong> is applied automatically.</li>
-          <li><strong>Customize Settings (Optional):</strong> Expand <em>Shared Typography, Captions &amp; Audio Overrides</em> in Cell 2 to adjust <code>FONT_SIZE</code> (default <code>64</code>), <code>MARGIN_V</code> (<code>470</code>), <code>MAX_WORDS</code> (<code>4</code>), colors, <code>BGM_VOLUME</code> (<code>0.12</code>), <code>SFX_VOLUME</code> (<code>0.25</code>), or <code>TARGET_LUFS</code> (<code>-16.0</code>). Check <code>SAVE_AS_SHARED_DEFAULT = True</code> only if saving permanently to <code>config.json</code>.</li>
-          <li><strong>Collect Final Output:</strong> Colab exports <code>outputs/&lt;EPISODE_ID&gt;_FINAL.mp4</code> + <code>outputs/&lt;EPISODE_ID&gt;_meta.json</code> sidecar and upserts <code>production_registry.json</code> automatically.</li>
+          <li><strong>Stage A (<code>beats_plan.json</code>):</strong> Run <strong>Prompt 3A</strong> with your raw Riko <code>.wav</code> attached so Gemini creates <code>beats_plan.json</code> and generates your beat-driven Flow stills into <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/assets/</code>.</li>
+          <li><strong>Stage B (<code>episode.json</code>):</strong> Run <strong>Prompt 4A</strong> to compile <code>beats_plan.json</code> + approved assets into <code>episode.json</code> in Drive.</li>
+          <li><strong>Launch Colab v3.8:</strong> Open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_FINAL.mp4</code>.</li>
         </ol>
       </div>
 
       <div class="prompt-box highlight-new" id="box_p4a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Generate <code>episode.json</code> for Colab Auto-Assembler v3.8</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode.json</code> for Colab v3.8</div>
           <span class="prompt-where">Paste in Gemini &rarr; Auto-Saves to Drive</span>
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p4a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p4a_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
-            <div class="field-group"><div class="field-label-row"><label for="p4a_dur">Audio Duration <span class="sync-badge">Synced</span></label></div><input type="text" id="p4a_dur" data-sync="dur" placeholder="e.g., 0:45"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p4a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p4a_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p4a_dur">Audio Duration <span class="sync-badge">Synced</span></label></div><input type="text" id="p4a_dur" data-sync="dur" placeholder="e.g., 0:38"></div>
             <div class="field-group"><div class="field-label-row"><label for="p4a_folder">Drive Episode Folder <span class="sync-badge">Auto from ID + Title</span></label><button type="button" class="mini-btn" onclick="clearField('p4a_folder')">Auto</button></div><input type="text" id="p4a_folder" data-sync="folder" placeholder="Auto-derived from ID + Topic"></div>
           </div>
           <div class="inputs-row">
@@ -604,12 +602,12 @@
               <div class="field-label-row"><label for="p4a_outro">Ending Mode (<code>ending_mode</code>)</label></div>
               <select id="p4a_outro" data-field="p4a_outro">
                 <option value="outro_fade (Spoken Subscribe-First Closer + auto +0.5s audio-end padding + 0.4s Fade to Black) [DEFAULT]">outro_fade &mdash; Subscribe Closer + 0.4s Fade (DEFAULT)</option>
-                <option value="seamless_loop (Best for punchy <30s facts — exact audio-length hard cut looping back to 0:00)">seamless_loop &mdash; Pure Seamless Loop (&lt;30s)</option>
+                <option value="seamless_loop (Best for punchy &lt;30s facts — exact audio-length hard cut looping back to 0:00)">seamless_loop &mdash; Pure Seamless Loop (&lt;30s)</option>
               </select>
             </div>
             <div class="field-group">
               <div class="field-label-row"><label for="p4a_assets">Visual Assets Ready (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p4a_assets')">Clear</button></div>
-              <input type="text" id="p4a_assets" data-field="p4a_assets" placeholder="e.g., 10 stills (0 Hero clips) — leave blank to sync Ph 3">
+              <input type="text" id="p4a_assets" data-field="p4a_assets" placeholder="e.g., 8 stills from beats_plan.json — leave blank to sync Ph 3">
             </div>
           </div>
         </div>
@@ -635,7 +633,7 @@
         <div class="att-strip" id="att_strip_5a"></div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p5a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p5a_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p5a_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p5a_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
             <div class="field-group">
               <div class="field-label-row"><label for="p5a_mode">Branding Mode</label></div>
               <select id="p5a_mode" data-field="p5b_mode">
@@ -682,7 +680,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p5b_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p5b_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p5b_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p5b_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
             <div class="field-group"><div class="field-label-row"><label for="p5b_topic">Approved Topic <span class="sync-badge">Synced</span></label></div><input type="text" id="p5b_topic" data-sync="topic" placeholder="Auto-filled from Session Bar"></div>
             <div class="field-group">
               <div class="field-label-row"><label for="p5b_related">Flagship Related Video (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p5b_related')">Auto</button></div>
@@ -715,7 +713,7 @@
         </div>
         <div class="inputs-panel">
           <div class="inputs-row">
-            <div class="field-group"><div class="field-label-row"><label for="p6_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p6_qf_id" data-sync="qf_id" placeholder="e.g., QF09"></div>
+            <div class="field-group"><div class="field-label-row"><label for="p6_qf_id">Episode / QF ID <span class="sync-badge">Synced</span></label></div><input type="text" id="p6_qf_id" data-sync="qf_id" placeholder="e.g., QF10"></div>
             <div class="field-group"><div class="field-label-row"><label for="p6_date">Publish Date</label></div><input type="date" id="p6_date" data-field="p6_date"></div>
             <div class="field-group">
               <div class="field-label-row"><label for="p6_mode">Visual Mode Used</label></div>
@@ -749,8 +747,8 @@
 <div id="toast">Copied to clipboard!</div>
 
 <script>
-const STORAGE_KEY = 'wm_quickfacts_v6_5_state';
-const LEGACY_KEYS = ['wm_quickfacts_v6_4_state', 'wm_quickfacts_v6_3_state', 'wm_quickfacts_v6_2_state', 'wm_quickfacts_v6_1_state', 'wm_quickfacts_v6_state', 'wm_quickfacts_v5_state', 'wm_quickfacts_v4_1_state', 'wm_quickfacts_v4_state'];
+const STORAGE_KEY = 'wm_quickfacts_v6_6_state';
+const LEGACY_KEYS = ['wm_quickfacts_v6_5_state', 'wm_quickfacts_v6_4_state', 'wm_quickfacts_v6_3_state', 'wm_quickfacts_v6_2_state', 'wm_quickfacts_v6_1_state', 'wm_quickfacts_v6_state', 'wm_quickfacts_v5_state'];
 
 const DEFAULT_CLOSER = 'DEFAULT (LOCKED) — Option 4 Flexible / Topic-Tailored (Tight Zero-Gap Transition): Write a custom 10–14 word subscribe closer tailored to this topic that always names "Wonder and More" (no "&" symbol).';
 const DEFAULT_OUTRO = 'outro_fade (Spoken Subscribe-First Closer + auto +0.5s audio-end padding + 0.4s Fade to Black) [DEFAULT]';
@@ -769,7 +767,7 @@ Do not redesign or reinterpret his identity. Change only the expression, pose, c
 
 const STICKMAN_IDENTITY_LOCK = `"Use the attached Wonder & More supporting-stickman design reference (figure_2_stickmen_reference.png). Keep every supporting character recognisably a stickman, preserving the same simple rounded head, minimal facial features, thin arms and legs, body proportions, hand-drawn ink outline treatment, and cohesive 2D illustration finish. Match the costume-detail level of the reference. Adapt clothing, colours, headwear, accessories, and props to the specific story’s period, setting, and role. Strictly DO NOT turn supporting characters into ordinary cartoon people with full faces or realistic humans."`;
 
-const ANTI_REPEAT_RULE = `Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and root production_registry.json to STRICTLY EXCLUDE all previously published or planned Long-Form, Main Series, Funnel, and Quick Facts topics.`;
+const ANTI_REPEAT_RULE = `Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned Long-Form, Main Series, Funnel, and Quick Facts topics.`;
 
 let state = {
   sync: { qf_id: '', topic: '', folder: '', script: '', dur: '', hero_count: DEFAULT_HERO_COUNT },
@@ -788,12 +786,12 @@ let state = {
 };
 
 function deriveShortCategory(qfRaw) {
-  const id = (qfRaw || 'QF09').trim().toUpperCase();
+  const id = (qfRaw || 'QF10').trim().toUpperCase();
   return (/^S\d+_EP\d+/.test(id) || id.startsWith('MAIN')) ? 'main_series' : 'quick_facts';
 }
 
 function deriveFolderFallback(qfRaw, topicRaw) {
-  const qf = (qfRaw || 'QF09').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'QF09';
+  const qf = (qfRaw || 'QF10').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'QF10';
   const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'and', 'with', 'from', 'by', 'that', 'this', 'how', 'why']);
   const rawWords = (topicRaw || '').replace(/['’]/g, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
   const significant = rawWords.filter(w => !stopWords.has(w.toLowerCase()));
@@ -813,25 +811,21 @@ function autoSyncDerivedFolder() {
 function loadState() {
   try {
     let raw = localStorage.getItem(STORAGE_KEY);
-    let migrated = false;
     if (!raw) {
       for (const k of LEGACY_KEYS) {
         const v = localStorage.getItem(k);
-        if (v) { raw = v; migrated = true; break; }
+        if (v) { raw = v; break; }
       }
     }
     const saved = raw ? JSON.parse(raw) : null;
     if (saved) {
       state.sync = { ...state.sync, ...(saved.sync || {}) };
       state.folderManual = !!saved.folderManual;
-      if (!state.sync.folder && saved.fields && saved.fields.p4a_folder) state.sync.folder = saved.fields.p4a_folder;
       if (!state.folderManual && ((state.sync.qf_id || '').trim() || (state.sync.topic || '').trim())) {
         state.sync.folder = deriveFolderFallback(state.sync.qf_id, state.sync.topic);
       }
       if (!state.sync.hero_count) state.sync.hero_count = DEFAULT_HERO_COUNT;
       state.fields = { ...state.fields, ...(saved.fields || {}) };
-      if (migrated || !state.fields.p4a_outro || !state.fields.p4a_outro.includes('outro_fade')) state.fields.p4a_outro = DEFAULT_OUTRO;
-      if (state.fields.p6_mode && state.fields.p6_mode.includes('v3.4')) state.fields.p6_mode = state.fields.p6_mode.replace(/v3\.4/g, 'v3.8');
       state.checks = { ...(saved.checks || {}) };
     }
   } catch (e) {}
@@ -929,7 +923,7 @@ MANDATORY CHECKS:
     };
   }
   if (id === 'p2a') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
     const catDir = deriveShortCategory(s.qf_id);
@@ -948,7 +942,7 @@ OUTPUT REQUIRED:
 1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns).
 2. Word count & estimated runtime at ~145 WPM.
 3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes.
-4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`,
+4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + beat-first beats_plan.json & Flow visuals.`,
       html: `WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK (SOP v5.5)
 
 Quick Fact ID: ${qf.html}
@@ -961,26 +955,29 @@ OUTPUT REQUIRED:
 1. Fact-Check Verification (Evidence Level A/B + verified numbers/proper nouns).
 2. Word count &amp; estimated runtime at ~145 WPM.
 3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&amp;", plus phonetic notes.
-4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.html}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + Flow visuals and AUTO_LATEST in Colab v3.8.`
+4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.html}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + beat-first beats_plan.json &amp; Flow visuals.`
     };
   }
   if (id === 'p2b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
   if (id === 'p3a') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
     const catDir = deriveShortCategory(s.qf_id);
+    const isMain = catDir === 'main_series';
+    const dwellRule = isMain ? 'round(D / 5) (~28–36 purposeful shots, ~4.5–5.5s avg dwell)' : 'round(D / 4) (~6–10 purposeful shots, ~3.5–4.5s avg dwell; brisk 2–3.5s cuts in first 10s)';
     const dur = fmtVal(s.dur, 'Auto-detect from attached raw Riko .wav');
     const heroCount = fmtVal(s.hero_count, DEFAULT_HERO_COUNT);
     const stick = fmtVal(f.p3a_stickmen, 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact');
     const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
     return {
-      raw: `GENERATE 1-BATCH 2D STILLS + CONFIGURABLE HERO ANIMATION PROMPTS (Hook-First Quick Fact Short)
+      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS & HERO PROMPTS (SOP v5.5)
 
-Quick Fact ID: ${qf.raw}
+Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
 Drive Episode Folder: ${folder.raw}
-Locked Riko Audio Duration: ${dur.raw}
+Locked Riko Audio Duration (D): ${dur.raw}
+Shot Sizing Rule: ${dwellRule} — only create a shot on a narrative/visual beat shift (new visual idea, subject/perspective shift, or retention pivot); zero slideshow padding.
 Hero Animation Setting: ${heroCount.raw}
 Supporting Stickmen Setting: ${stick.raw}
 
@@ -988,16 +985,17 @@ Locked Script / Verbatim Transcript:
 ${script.raw}
 
 DELIVERABLES REQUIRED:
-0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.raw}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.raw}/assets/, and read exact duration.
-1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
-2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
+0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.raw}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.raw}/assets/, and read exact duration D.
+1. Stage A — Write beats_plan.json into episodes/${catDir}/${folder.raw}/: Map each visual beat (shot_id, beat_role, narration_span, visual_need, batch, attachments, target_filename, estimated_dwell_sec, visual_prompt_spec) with Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true.
+2. Copy-Pasteable Google Flow Batch Prompt(s) for all beat-driven 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}").`,
-      html: `GENERATE 1-BATCH 2D STILLS + CONFIGURABLE HERO ANIMATION PROMPTS (Hook-First Quick Fact Short)
+      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS &amp; HERO PROMPTS (SOP v5.5)
 
-Quick Fact ID: ${qf.html}
+Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
 Drive Episode Folder: ${folder.html}
-Locked Riko Audio Duration: ${dur.html}
+Locked Riko Audio Duration (D): ${dur.html}
+Shot Sizing Rule: <span class="filled-val">${escHtml(dwellRule)}</span> — only create a shot on a narrative/visual beat shift (new visual idea, subject/perspective shift, or retention pivot); zero slideshow padding.
 Hero Animation Setting: ${heroCount.html}
 Supporting Stickmen Setting: ${stick.html}
 
@@ -1005,9 +1003,9 @@ Locked Script / Verbatim Transcript:
 ${script.html}
 
 DELIVERABLES REQUIRED:
-0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.html}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.html}/assets/, and read exact duration.
-1. Compact 6–10 Shot Beat Sheet synced to the locked audio duration (include verbatim narration per shot for Colab v3.8 Whisper sync + 2–3 SFX spots).
-2. ONE Single Copy-Pasteable Google Flow Batch Prompt for all 6–10 cohesive 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; clear of top 15%, right 18%, bottom 25% safe zones; "No text, no watermarks"; exact target filenames ${qf.html}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
+0. Auto-Handle Attached Raw Riko .wav: Rename to ${qf.html}_Narration_v1_APPROVED.wav, upload into episodes/${catDir}/${folder.html}/assets/, and read exact duration D.
+1. Stage A — Write beats_plan.json into episodes/${catDir}/${folder.html}/: Map each visual beat (shot_id, beat_role, narration_span, visual_need, batch, attachments, target_filename, estimated_dwell_sec, visual_prompt_spec) with Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true.
+2. Copy-Pasteable Google Flow Batch Prompt(s) for all beat-driven 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"; exact target filenames ${qf.html}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video &rarr; Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${escHtml(FLOW_2D_LOCK)}").`
     };
   }
@@ -1016,19 +1014,25 @@ DELIVERABLES REQUIRED:
     return motion ? { raw: `${motion} ${FLOW_2D_LOCK}`, html: `<span class="filled-val">${escHtml(motion)}</span> ${escHtml(FLOW_2D_LOCK)}` } : { raw: FLOW_2D_LOCK, html: escHtml(FLOW_2D_LOCK) };
   }
   if (id === 'p4a') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const topic = fmtVal(s.topic, '[APPROVED TOPIC]');
-    const dur = fmtVal(s.dur, '0:45');
+    const dur = fmtVal(s.dur, '0:38');
     const folder = fmtVal(s.folder, deriveFolderFallback(s.qf_id, s.topic));
     const catDir = deriveShortCategory(s.qf_id);
-    const defaultAssets = `Stills + Hero Clips matching Phase 3 (${s.hero_count || DEFAULT_HERO_COUNT})`;
+    const defaultAssets = `Approved stills/Hero clips from beats_plan.json (${s.hero_count || DEFAULT_HERO_COUNT})`;
     const assets = fmtVal(f.p4a_assets, defaultAssets);
     const outro = fmtVal(f.p4a_outro, DEFAULT_OUTRO);
     const script = (s.script || '').trim();
-    const scriptBlockRaw = script ? `\nLocked Script:\n${script}\n` : '';
-    const scriptBlockHtml = script ? `\nLocked Script:\n<span class="filled-val">${escHtml(script)}</span>\n` : '';
+    const scriptBlockRaw = script ? `
+Locked Script:
+${script}
+` : '';
+    const scriptBlockHtml = script ? `
+Locked Script:
+<span class="filled-val">${escHtml(script)}</span>
+` : '';
     return {
-      raw: `GENERATE episode.json FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
+      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
 
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
@@ -1037,12 +1041,12 @@ Locked Riko Audio Duration: ${dur.raw}
 Visual Assets Ready: ${assets.raw}
 Ending Mode: ${outro.raw}${scriptBlockRaw}
 REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
-1. Write episode.json directly into episodes/${catDir}/${folder.raw}/ in Google Drive.
-2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.raw}_Narration_v1_APPROVED.wav).
+1. Read beats_plan.json (if present in episodes/${catDir}/${folder.raw}/) and write episode.json directly into episodes/${catDir}/${folder.raw}/ in Google Drive.
+2. Exact filenames matching approved stills/Hero clips in assets/ and voiceover (${qf.raw}_Narration_v1_APPROVED.wav).
 3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder & More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
 4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder & More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
-5. Include optional shared_audio BGM + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`,
-      html: `GENERATE episode.json FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
+5. Include BGM (base volume 0.12; add 1:00–1:15 mood shift for Main Series 9:16) + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`,
+      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1051,15 +1055,15 @@ Locked Riko Audio Duration: ${dur.html}
 Visual Assets Ready: ${assets.html}
 Ending Mode: ${outro.html}${scriptBlockHtml}
 REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
-1. Write episode.json directly into episodes/${catDir}/${folder.html}/ in Google Drive.
-2. Exact filenames matching Phase 3 stills/Hero clips and voiceover (${qf.html}_Narration_v1_APPROVED.wav).
+1. Read beats_plan.json (if present in episodes/${catDir}/${folder.html}/) and write episode.json directly into episodes/${catDir}/${folder.html}/ in Google Drive.
+2. Exact filenames matching approved stills/Hero clips in assets/ and voiceover (${qf.html}_Narration_v1_APPROVED.wav).
 3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder &amp; More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
 4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder &amp; More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
-5. Include optional shared_audio BGM + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`
+5. Include BGM (base volume 0.12; add 1:00–1:15 mood shift for Main Series 9:16) + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`
     };
   }
   if (id === 'p5a') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const topicName = fmtVal(s.topic, '[PASTE TOPIC NAME / HEADLINE ABOVE]', true);
     const isOptionB = (f.p5b_mode || '').startsWith('Option B');
     const hasStickmen = (f.p5b_stickmen || '').startsWith('Yes');
@@ -1067,14 +1071,30 @@ REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble
     const aspect = fmtVal(f.p5b_aspect, '9:16');
     const stick = fmtVal(f.p5b_stickmen, 'No stickmen needed (Wonder + scene/diagram only)');
     const hook = fmtVal(f.p5b_hook, 'Create a high-CTR visual paradox / dramatic scale or curiosity contrast around Wonder and the topic');
-    const stickBlockRaw = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):\n${STICKMAN_IDENTITY_LOCK}` : '';
-    const stickBlockHtml = hasStickmen ? `\n\nPERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):\n${escHtml(STICKMAN_IDENTITY_LOCK)}` : '';
+    const stickBlockRaw = hasStickmen ? `
+
+PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):
+${STICKMAN_IDENTITY_LOCK}` : '';
+    const stickBlockHtml = hasStickmen ? `
+
+PERMANENT SUPPORTING-STICKMAN DESIGN RULE (Attach figure_2_stickmen_reference.png):
+${escHtml(STICKMAN_IDENTITY_LOCK)}` : '';
     const brandingBlockRaw = isOptionB
-      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder & More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.raw}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
-      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):
+- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder & More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.raw}").
+- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.
+- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder & More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
+- TOPIC NAME / HEADLINE: Display "${topicName.raw}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
     const brandingBlockHtml = isOptionB
-      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):\n- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder &amp; More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.html}").\n- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.\n- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
-      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):\n- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.\n- TOPIC NAME / HEADLINE: Display "${topicName.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
+      ? `TEXT-FREE BASE-ART MODE (NO figure_3 — For Canva/Figma Layer 1 Template):
+- Reserve clean, uncluttered negative space in the TOP-LEFT corner (for Wonder &amp; More logo + "Discover • Learn • Explore") and in the UPPER-MIDDLE area (for "${topicName.html}").
+- Keep Wonder and the key visual hook centered and clear of top 15%, right 18%, and bottom 25% safe zones, with the bottom-right timestamp area clear.
+- Strictly NO text, NO logos, NO badges, NO letters, NO numbers, NO watermarks in the generated image.`
+      : `FULL BRANDED HIGH-CTR MODE (Attach figure_3_typography_reference.png):
+- TOP-LEFT CORNER (clear of top status margin): Place the official stacked Deep Navy (#122857) "Wonder &amp; More" handwritten brush logo with its Golden Yellow (#FFBC3D) brush swoosh directly underneath, followed directly below the swoosh by "Discover • Learn • Explore" in Deep Navy (#122857) rounded italic with Golden Yellow (#FFBC3D) dots, set over a soft Warm Cream (#FDF3E7) mist backing.
+- TOPIC NAME / HEADLINE: Display "${topicName.html}" prominently in bold Fredoka Bold Warm Cream (#FDF3E7) and 1–2 Golden Yellow (#FFBC3D) emphasis words with a thick Deep Navy (#122857) outline and subtle drop shadow. Do NOT add duplicate episode tags.`;
     return {
       raw: `GENERATE STRUCTURED GOOGLE FLOW CTR THUMBNAIL PROMPT
 
@@ -1109,12 +1129,18 @@ ${escHtml(WONDER_IDENTITY_LOCK)}${stickBlockHtml}
     };
   }
   if (id === 'p5b') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const topic = fmtVal(s.topic, '[PASTE APPROVED TOPIC ABOVE]', true);
     const related = fmtVal(f.p5_related, DEFAULT_RELATED);
     const script = (s.script || '').trim();
-    const scriptBlockRaw = script ? `\nFinal Script:\n${script}\n` : '';
-    const scriptBlockHtml = script ? `\nFinal Script:\n<span class="filled-val">${escHtml(script)}</span>\n` : '';
+    const scriptBlockRaw = script ? `
+Final Script:
+${script}
+` : '';
+    const scriptBlockHtml = script ? `
+Final Script:
+<span class="filled-val">${escHtml(script)}</span>
+` : '';
     return {
       raw: `GENERATE YOUTUBE PUBLISHING PACKAGE & FLAGSHIP FUNNEL
 
@@ -1123,7 +1149,7 @@ Topic: ${topic.raw}
 Target Flagship Related Video: ${related.raw}${scriptBlockRaw}
 DELIVERABLES REQUIRED:
 1. 5 standalone, curiosity-driven YouTube Shorts titles (NO "${qf.raw}" or "Ep." clutter) + highlight #1 best pick.
-2. Concise YouTube Description (2–3 lines) + 3–5 relevant Hashtags (#Shorts + #WonderAndMore + topic tags).
+2. Concise YouTube Description (2–3 lines) + 3–5 relevant 3-Tier Hashtags (#Shorts + #WonderAndMore + topic tags).
 3. Engaging Pinned Comment designed to spark post-watch replies and funnel viewers to our flagship episodes/documentaries.
 4. Best Flagship Related Video recommendation (with 1-line reason, checked live against Wonder And More Notebook / production_registry.json).
 5. Upload Settings: Playlist = "Interesting Facts | Wonder & More" (or Series Playlist) | Category = Education (sub-fields: None) | Made for Kids = No.`,
@@ -1134,14 +1160,14 @@ Topic: ${topic.html}
 Target Flagship Related Video: ${related.html}${scriptBlockHtml}
 DELIVERABLES REQUIRED:
 1. 5 standalone, curiosity-driven YouTube Shorts titles (NO "${qf.html}" or "Ep." clutter) + highlight #1 best pick.
-2. Concise YouTube Description (2–3 lines) + 3–5 relevant Hashtags (#Shorts + #WonderAndMore + topic tags).
+2. Concise YouTube Description (2–3 lines) + 3–5 relevant 3-Tier Hashtags (#Shorts + #WonderAndMore + topic tags).
 3. Engaging Pinned Comment designed to spark post-watch replies and funnel viewers to our flagship episodes/documentaries.
 4. Best Flagship Related Video recommendation (with 1-line reason, checked live against Wonder And More Notebook / production_registry.json).
 5. Upload Settings: Playlist = "Interesting Facts | Wonder &amp; More" (or Series Playlist) | Category = Education (sub-fields: None) | Made for Kids = No.`
     };
   }
   if (id === 'p6') {
-    const qf = fmtVal(s.qf_id, 'QF09');
+    const qf = fmtVal(s.qf_id, 'QF10');
     const title = fmtVal(f.p6_title, '[PASTE PUBLISHED YOUTUBE TITLE ABOVE]', true);
     const keywords = fmtVal(s.topic, '[PASTE CORE TOPIC & KEYWORDS ABOVE]', true);
     const url = fmtVal(f.p6_url, '[PASTE LIVE YOUTUBE URL ABOVE]', true);
