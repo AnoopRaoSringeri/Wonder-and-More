@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Long-Form 16:9 Cheat Sheet (v1.10 • Beat-First + Colab v1.10)</title>
+<title>Wonder &amp; More — Long-Form 16:9 Cheat Sheet (Seamless Flow v1)</title>
 <style>
   :root {
     --navy: #122857;
@@ -193,12 +193,12 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; 16:9 Long-Form v1.10 &bull; Beat-First + Colab v1.10</span>
+        <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; 16:9 Long-Form &bull; Seamless Flow v1</span>
         <h1 id="mainTitle">Long-Form 16:9 Cheat Sheet (3.5&ndash;4 min)</h1>
       </div>
       <div class="header-actions">
         <a class="btn-hdr" href="./index.html">&larr; Hub</a>
-        <a class="btn-hdr" href="./shorts-funnel.html">Funnel v1.6 &rarr;</a>
+        <a class="btn-hdr" id="funnelNavBtn" href="./shorts-funnel.html">Funnel &rarr;</a>
         <button class="btn-hdr gold-btn" onclick="openChecklistHub()">&#9745; Checklist</button>
         <button class="btn-hdr" onclick="resetForNewEpisode()">&#8635; New Long-Form</button>
       </div>
@@ -213,7 +213,7 @@
       <a class="nav-pill" href="#phase1">1. Audit &amp; Arc</a>
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase3">3. beats_plan &amp; 16:9 Visuals</a>
-      <a class="nav-pill" href="#phase4">4. episode_16x9 &amp; Colab v1.10</a>
+      <a class="nav-pill" href="#phase4">4. episode_16x9 &amp; Colab</a>
       <a class="nav-pill" href="#phase5">5. Thumb &amp; SEO</a>
       <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
     </nav>
@@ -285,7 +285,7 @@
       </details>
 
       <details class="chk-group" data-group="g4" open>
-        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; Colab v1.10 Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
+        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode_16x9.json</code>) &amp; LongForm Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/4</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed Gemini compiled <code>beats_plan.json</code> &rarr; <code>episode_16x9.json</code> (with <code>narration</code> anchors) to Drive episode folder.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Ran <strong>Colab Cell 3 &rarr; AUDIT_MISSING_ASSETS</strong> (<code>--check</code>) to verify 0 missing files &amp; narration anchors before rendering.</span></label>
@@ -314,8 +314,8 @@
         <summary><span>Phase 0 &mdash; One-Time 16:9 Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/4</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">5-Asset Reference Kit ready: <code>figure_1a</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>shared.py</code> (v1.3), &amp; <code>assemble_longform.py</code> (v1.10).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer v1.10</strong> (<code>colab_longform.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>shared.py</code>, &amp; <code>assemble_longform.py</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Long-Form Colab Renderer</strong> (<code>colab_longform.ipynb</code>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Uploaded 1&ndash;2 copyright-safe documentary BGM tracks to <code>base/longform_assembler/shared_audio/bgm/</code>.</span></label>
         </div>
       </details>
@@ -324,7 +324,7 @@
 
   <details class="ref-card" id="phase0">
     <summary>
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 0</span><span class="ref-title">Beat-Calibrated 16:9 Presets &amp; Shared Drive Config (SOP v5.5)</span></div>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 0</span><span class="ref-title">Beat-Calibrated 16:9 Presets &amp; Shared Drive Config</span></div>
       <span class="summary-right"><span class="phase-meta">Specs</span> <span class="chevron">&#9660;</span></span>
     </summary>
     <div class="ref-body">
@@ -341,7 +341,7 @@
       </div>
 
       <div class="steps-card">
-        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON • SOP v5.5)</h4>
+        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON)</h4>
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; unified registry
@@ -484,28 +484,28 @@
   </section>
 
   <section class="phase-card" id="phase4">
-    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode_16x9.json</code> &amp; Colab v1.10 Auto-Assembly</h2></div><span class="phase-meta">1920&times;1080 HD &bull; beats_plan.json &rarr; episode_16x9.json</span></div>
+    <div class="phase-header"><div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode_16x9.json</code> &amp; LongForm Auto-Assembly</h2></div><span class="phase-meta">1920&times;1080 HD &bull; beats_plan.json &rarr; episode_16x9.json</span></div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Long-Form Colab v1.10 (Shared Config + Seamless Chapter Splits + Registry)</strong>
-          Reads <code>versions.json</code>, <code>config.json</code> &amp; <code>shared.py</code> (v1.3) &bull; <code>assemble_longform.py</code> (v1.10) with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions, &amp; root <code>production_registry.json</code> upsert.
+          <strong id="colabBannerTitle">&#128640; Long-Form Colab (Shared Config + Seamless Chapter Splits + Registry)</strong>
+          Reads <code>versions.json</code>, <code>config.json</code> &amp; <code>shared.py</code> &bull; <code>assemble_longform.py</code> with seamless chapter audio splits, 35ms micro-fades, Whisper word sync, Static Fredoka Bold (700) captions, &amp; root <code>production_registry.json</code> upsert.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab v1.10</a>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1c56zxrSuDHOMBJevyucSYWnZN8tvV2lS?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Long-Form Colab</a>
       </div>
 
       <div class="steps-card">
-        <h4>Step-by-Step: Two-Stage JSON &amp; Long-Form Colab v1.10 Render</h4>
+        <h4>Step-by-Step: Two-Stage JSON &amp; Long-Form Colab Render</h4>
         <ol class="steps-list">
           <li><strong>Upload Assets &amp; Compile JSON:</strong> Ensure your Riko <code>.wav</code> file(s) and all 16:9 visuals from <code>beats_plan.json</code> (plus any Hero <code>.mp4</code> clips) are inside <code>episodes/long_form/&lt;FOLDER&gt;/assets/</code>, and run <strong>Prompt 4A</strong> so <code>episode_16x9.json</code> (with <code>narration</code> anchors) is in the episode folder.</li>
-          <li><strong>Preflight Audit (Cell 3):</strong> Open <strong>Long-Form Colab v1.10</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
+          <li><strong>Preflight Audit (Cell 3):</strong> Open <strong>Long-Form Colab</strong> (<code>colab_longform.ipynb</code>), run <strong>Cell 1</strong>, then run <strong>Cell 3</strong> with <code>ACTION = "AUDIT_MISSING_ASSETS"</code> (<code>--check</code>) to verify 0 missing files before rendering.</li>
           <li><strong>Configure &amp; Render (Cell 2):</strong> Leave <code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>WHISPER_WORD_SYNC = True</code>, and <code>REMOVE_WATERMARKS = True</code>.</li>
           <li><strong>Collect Outputs:</strong> Colab exports <code>outputs/&lt;LF_ID&gt;_16x9_FINAL.mp4</code>, <code>outputs/&lt;LF_ID&gt;_SUBTITLES.srt</code>, <code>outputs/&lt;LF_ID&gt;_CHAPTERS.txt</code>, and <code>outputs/&lt;LF_ID&gt;_meta.json</code>, and upserts root <code>production_registry.json</code> + <code>logs/</code>.</li>
         </ol>
       </div>
 
       <div class="prompt-box highlight-new" id="box_p4a">
-        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode_16x9.json</code> for Long-Form Colab v1.10</div><span class="prompt-where">Paste in Gemini &rarr; Auto-Uploads to Drive</span></div>
+        <div class="prompt-header"><div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode_16x9.json</code> for Long-Form Colab</div><span class="prompt-where">Paste in Gemini &rarr; Auto-Uploads to Drive</span></div>
         <div class="inputs-panel">
           <div class="inputs-row">
             <div class="field-group"><label for="p4a_lf_id">Long-Form ID <span class="sync-badge">Synced</span></label><input type="text" id="p4a_lf_id" data-sync="lf_id" placeholder="LF03"></div>
@@ -590,6 +590,40 @@
 
 <script>
 const STORAGE_KEY = 'wm_longform_v1_10_state';
+const VERSIONS_PATHS = ['./versions.json', '../versions.json'];
+let loadedVersions = null;
+
+async function loadVersionsFromJson() {
+  for (const p of VERSIONS_PATHS) {
+    try {
+      const res = await fetch(p, { cache: 'no-store' });
+      if (res.ok) {
+        loadedVersions = await res.json();
+        const hub = loadedVersions.github_pages_hub || {};
+        const colabs = loadedVersions.colabs || {};
+        const vStr = hub['longform.html'] ? `v${hub['longform.html']}` : 'Seamless Flow v1';
+        const colabObj = colabs.longform_16x9 || {};
+        const colabStr = colabObj.version ? `Colab v${colabObj.version}` : 'Colab';
+        const fnStr = hub['shorts-funnel.html'] ? `Funnel v${hub['shorts-funnel.html']} \u2192` : 'Funnel \u2192';
+
+        document.title = `Wonder & More — Long-Form 16:9 Cheat Sheet (${vStr} • Beat-First + ${colabStr})`;
+        const hb = document.getElementById('hdrBadge');
+        if (hb) hb.textContent = `Wonder & More • 16:9 Long-Form ${vStr} • Beat-First + ${colabStr}`;
+        const fnb = document.getElementById('funnelNavBtn');
+        if (fnb) fnb.textContent = fnStr;
+        const bt = document.getElementById('colabBannerTitle');
+        if (bt) bt.textContent = `\ud83d\ude80 Long-Form ${colabStr} (Shared Config + Seamless Chapter Splits + Registry)`;
+        const bb = document.getElementById('colabBannerBtn');
+        if (bb) {
+          if (colabObj.url) bb.href = colabObj.url;
+          bb.textContent = `\u25b6 Open Long-Form ${colabStr}`;
+        }
+        return loadedVersions;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
@@ -632,7 +666,7 @@ const DURATION_PRESETS = {
 - Chapter 2 (~3:00–6:15): Escalation + payoff + perspective-shift reflection + warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
     ttsRule: 'Clean Riko TTS Blocks split into 2 Chapters for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&".',
     storyboardPacing: 'Beat-calibrated 16:9 shots using round(D / 7.5) (~40–56 shots, ~6.5–8.5s avg dwell; alternating zoom_in / zoom_out / pan_left / pan_right; mark 3–4 Hero Img2Vid shots).',
-    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each chapter so assemble_longform.py v1.10 snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
     funnelCount: '2 Funnel Short suggestions (35–45s)',
     p2Callout: '<strong>&#127919; 5–7 Min Mini-Doc Rule:</strong> Place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:00) when curiosity peaks, plus a warm closing CTA.',
     defaultScope: 'Full Episode (All Shots in 1 Pass)', durPlaceholder: 'e.g., 6:15'
@@ -648,9 +682,9 @@ const DURATION_PRESETS = {
 - Chapter 3 (~6:30–9:30): Climax, payoff, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
     ttsRule: 'Clean Riko TTS Blocks split by Chapter for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&".',
     storyboardPacing: 'Beat-calibrated 16:9 shots using round(D / 7.5) (~65–85 shots, ~6.5–8.5s avg dwell; alternating zoom_in / zoom_out / pan_left / pan_right; mark 2 Hero Img2Vid shots per chapter).',
-    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py v1.10 snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries (with "chapter_num" and "chapter_title") before each major chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
     funnelCount: '2 Funnel Short suggestions (35–45s)',
-    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1's climax (~3:15–3:45) when viewer trust peaks.',
+    p2Callout: '<strong>&#127919; 8–10.5 Min Subscribe Rule:</strong> Place a <strong>1-sentence earned Subscribe Trigger</strong> right after Chapter 1\'s climax (~3:15–3:45) when viewer trust peaks.',
     defaultScope: 'Chapter 1 + Cold Hook (Shots 01–30)', durPlaceholder: 'e.g., 9:24'
   },
   '10_12': {
@@ -664,7 +698,7 @@ const DURATION_PRESETS = {
 - Chapter 3–4 (~7:00–11:30): Climax, aftermath, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
     ttsRule: 'Clean Riko TTS Blocks split by Chapter for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&".',
     storyboardPacing: 'Beat-calibrated 16:9 shots using round(D / 7.5) (~80–96 shots, ~6.5–8.5s avg dwell; alternating zoom_in / zoom_out / pan_left / pan_right; mark 5–6 Hero Img2Vid shots).',
-    chapterCardRule: 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py v1.10 snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
+    chapterCardRule: 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py snaps chapter audio splits cleanly and exports *_CHAPTERS.txt.',
     funnelCount: '2 Funnel Short suggestions (35–45s)',
     p2Callout: '<strong>&#127919; 10–12 Min Deep-Dive Rule:</strong> Reset curiosity every ~2 minutes with a mini-cliffhanger and place a 1-sentence earned Subscribe Trigger at the end of Chapter 1 (~3:30).',
     defaultScope: 'Chapter 1 + Cold Hook (Shots 01–30)', durPlaceholder: 'e.g., 11:10'
@@ -704,7 +738,7 @@ function getActiveDurationProfile() {
 - Finale: Concrete payoff, perspective-shift reflection, and warm closing CTA ("Thank you for watching. Like and subscribe to Wonder and More.").`,
     ttsRule: `${passes} for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell "Wonder and More" without "&".`,
     storyboardPacing: `Beat-calibrated 16:9 shots using round(D / 7.5) (~${sLow}–${sHigh} shots, ~6.5–8.5s avg dwell; alternating zoom_in / zoom_out / pan_left / pan_right; mark ${hero} Hero Img2Vid shots).`,
-    chapterCardRule: mins <= 4.5 ? 'Optional 0–1 clean chapter card after the Cold Hook, plus "narration" anchor phrases on every shot for Whisper word sync.' : 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py v1.10 auto-renders Chapter Cards AND exports *_CHAPTERS.txt.',
+    chapterCardRule: mins <= 4.5 ? 'Optional 0–1 clean chapter card after the Cold Hook, plus "narration" anchor phrases on every shot for Whisper word sync.' : 'Include 3-second "type": "chapter_card" entries before each major chapter so assemble_longform.py auto-renders Chapter Cards AND exports *_CHAPTERS.txt.',
     funnelCount: mins <= 4.5 ? '1–2 Funnel Short suggestions (35–45s)' : '2 Funnel Short suggestions (35–45s)',
     p2Callout: `<strong>&#127919; Custom ~${mins} Min Rule:</strong> Target ~${wLow}–${wHigh} spoken words (${passes}) with zero filler lead-ins and beat-calibrated visual shifts (~6.5–8.5s avg dwell).`,
     defaultScope: mins <= 6 ? 'Full Episode (All Shots in 1 Pass)' : 'Chapter 1 + Cold Hook (Shots 01–30)',
@@ -875,7 +909,7 @@ DELIVERABLES:
   if (id === 'p2a') {
     const notes = fmtVal(f.p2a_notes, 'None');
     return {
-      raw: `WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK & RIKO TTS BLOCK(S) (${dp.label} • SOP v5.5)
+      raw: `WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK & RIKO TTS BLOCK(S) (${dp.label})
 
 Long-Form ID: ${lf.raw}
 Approved Topic: ${topic.raw}
@@ -892,7 +926,7 @@ DELIVERABLES REQUIRED:
 2. Word count & estimated runtime at ~145 WPM (strictly aligned with ${dp.label}).
 3. ${dp.ttsRule}
 4. Scaffold Drive Folder: Scaffold episodes/long_form/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py --format lf) in Google Drive.`,
-      html: `WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK &amp; RIKO TTS BLOCK(S) (<span class="filled-val">${escHtml(dp.label)}</span> • SOP v5.5)
+      html: `WRITE LONG-FORM 16:9 SCRIPT, FACT-CHECK &amp; RIKO TTS BLOCK(S) (<span class="filled-val">${escHtml(dp.label)}</span>)
 
 Long-Form ID: ${lf.html}
 Approved Topic: ${topic.html}
@@ -917,7 +951,7 @@ DELIVERABLES REQUIRED:
     const scope = fmtVal(f.p3a_scope, dp.defaultScope);
     const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT / CHAPTER ABOVE]', true);
     return {
-      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD & 3-BATCH FLOW PROMPTS (SOP v5.5)
+      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD & 3-BATCH FLOW PROMPTS
 
 Long-Form ID: ${lf.raw}
 Topic: ${topic.raw}
@@ -933,11 +967,11 @@ DELIVERABLES REQUIRED:
 1. Beat-First 16:9 Storyboard: ${dp.storyboardPacing} — only create a shot on a narrative/visual beat shift (new visual idea, subject shift, or retention pivot); zero slideshow filler.
 2. Stage A — Write beats_plan.json into episodes/long_form/${folder.raw}/: Map each visual beat (shot_id, beat_role, narration_span, visual_need, batch, attachments, target_filename, estimated_dwell_sec, visual_prompt_spec) with Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true.
 3. 3 Single Copy-Pasteable Google Flow Batch Prompts (Aspect Ratio: 16:9 | 1920x1080):
-   - BATCH 1 (Wonder & Combined — Attach figure_1a + figure_1b + figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
-   - BATCH 2 (Supporting Stickmen ONLY — Attach figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
-   - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
+ - BATCH 1 (Wonder & Combined — Attach figure_1a + figure_1b + figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
+ - BATCH 2 (Supporting Stickmen ONLY — Attach figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
+ - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
 4. All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony, exact target filenames (${lf.raw}_SH01_16x9_..._APPROVED.png).`,
-      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD &amp; 3-BATCH FLOW PROMPTS (SOP v5.5)
+      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON, 16:9 STORYBOARD &amp; 3-BATCH FLOW PROMPTS
 
 Long-Form ID: ${lf.html}
 Topic: ${topic.html}
@@ -953,9 +987,9 @@ DELIVERABLES REQUIRED:
 1. Beat-First 16:9 Storyboard: ${escHtml(dp.storyboardPacing)} — only create a shot on a narrative/visual beat shift (new visual idea, subject shift, or retention pivot); zero slideshow filler.
 2. Stage A — Write beats_plan.json into episodes/long_form/${folder.html}/: Map each visual beat (shot_id, beat_role, narration_span, visual_need, batch, attachments, target_filename, estimated_dwell_sec, visual_prompt_spec) with Episode Costume Anchor, Prop Lock, and no_text_or_watermarks: true.
 3. 3 Single Copy-Pasteable Google Flow Batch Prompts (Aspect Ratio: 16:9 | 1920x1080):
-   - BATCH 1 (Wonder &amp; Combined — Attach figure_1a + figure_1b + figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
-   - BATCH 2 (Supporting Stickmen ONLY — Attach figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
-   - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
+ - BATCH 1 (Wonder &amp; Combined — Attach figure_1a + figure_1b + figure_2 if Combined): Include verbatim Facial Hair Lock, Costume Override (story-adaptive EPISODE COSTUME LOCK — clothing only in header, no props in header), and Prop Lock (no default magnifying glass; specify varied hand poses or story-relevant props shot-by-shot).
+ - BATCH 2 (Supporting Stickmen ONLY — Attach figure_2 ONLY): Include verbatim Stickman Lock + Recurring Visual Anchors.
+ - BATCH 3 (Environments, Vintage Maps, 2D Cutaway Diagrams ONLY — NO attachments).
 4. All narrative stills strictly text-free ("No text, no watermarks"), Deep Navy (#122857), Golden Yellow (#FFBC3D), Warm Cream (#FDF3E7) harmony, exact target filenames (${lf.html}_SH01_16x9_..._APPROVED.png).`
     };
   }
@@ -968,7 +1002,7 @@ DELIVERABLES REQUIRED:
     const ch = fmtVal(f.p4a_chapters, dp.shortLabel === '3.5–4 min' ? 'Single-arc (optional 1 title card)' : 'Chapter 1, Chapter 2, Chapter 3');
     const bgm = fmtVal(f.p4a_bgm, 'Auto-pick first track in base/longform_assembler/shared_audio/bgm/');
     return {
-      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE_16X9.JSON FOR LONG-FORM COLAB v1.10 (Phase 4)
+      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE_16X9.JSON FOR LONG-FORM COLAB (Phase 4)
 
 Long-Form ID: ${lf.raw}
 Topic / Title: ${topic.raw}
@@ -979,13 +1013,13 @@ Total Riko Audio Duration: ${dur.raw}
 Chapter / Section Titles: ${ch.raw}
 BGM Setting: ${bgm.raw}
 
-REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.10 + shared.py v1.3 + config.json):
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py + shared.py + config.json):
 1. Read beats_plan.json (if present in episodes/long_form/${folder.raw}/) and upload episode_16x9.json directly into episodes/long_form/${folder.raw}/ in Google Drive.
 2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
 3. Chapter Cards: ${dp.chapterCardRule}
-4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.10 snaps every cut to Riko's exact spoken words via Whisper.
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
 5. Set smooth alternating 16:9 motions ("zoom_in", "zoom_out", "pan_left", "pan_right") and exact filenames matching Phase 3 approved assets.`,
-      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE_16X9.JSON FOR LONG-FORM COLAB v1.10 (Phase 4)
+      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE_16X9.JSON FOR LONG-FORM COLAB (Phase 4)
 
 Long-Form ID: ${lf.html}
 Topic / Title: ${topic.html}
@@ -996,11 +1030,11 @@ Total Riko Audio Duration: ${dur.html}
 Chapter / Section Titles: ${ch.html}
 BGM Setting: ${bgm.html}
 
-REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py v1.10 + shared.py v1.3 + config.json):
+REQUIREMENTS FOR episode_16x9.json (Compatible with assemble_longform.py + shared.py + config.json):
 1. Read beats_plan.json (if present in episodes/long_form/${folder.html}/) and upload episode_16x9.json directly into episodes/long_form/${folder.html}/ in Google Drive.
 2. Include "episode_id", "title", "pillar", "voiceovers" (list of .wav file(s) in order), "bgm_volume": 0.12, "end_pad_sec": 0.6, "fade_to_black_sec": 0.6.
 3. Chapter Cards: ${escHtml(dp.chapterCardRule)}
-4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py v1.10 snaps every cut to Riko's exact spoken words via Whisper.
+4. Include a concise "narration" anchor phrase (first ~8-12 spoken words matching that shot) on every visual shot so assemble_longform.py snaps every cut to Riko's exact spoken words via Whisper.
 5. Set smooth alternating 16:9 motions ("zoom_in", "zoom_out", "pan_left", "pan_right") and exact filenames matching Phase 3 approved assets.`
     };
   }
@@ -1050,7 +1084,7 @@ COMPOSITION &amp; BRANDING:
     const funnelNestedDir = `episodes/long_form/${folder.raw}/funnel_shorts`;
     const manifestPath = `episodes/long_form/${folder.raw}/funnel_shorts/funnels.json`;
     return {
-      raw: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL & SAVE PACKAGE (SOP v5.5)
+      raw: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL & SAVE PACKAGE
 
 Long-Form ID: ${lf.raw}
 Topic: ${topic.raw}
@@ -1064,9 +1098,9 @@ DELIVERABLES REQUIRED:
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources + 3–5 3-Tier Hashtags incl. #WonderAndMore).
 3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula).
 4. Pinned Comment (sparks debate/curiosity) + End-Screen recommendation (best existing playlist/video).
-5. ${dp.funnelCount} cut from this video to link back via Shorts Related Video (beat-driven ~6–10 shots each using round(D/4), ready for Shorts-Funnel Colab v1.5 & Funnel Cheat Sheet v1.6): write machine-readable ${manifestPath} (validated by parse_funnel_suggestions.py) AND persist suggestions under ${funnelNestedDir}/${lf.raw}_Funnel_Suggestions.md (with nested subfolders ${lf.raw}_FN01/ and ${lf.raw}_FN02/) AND inside the "Wonder And More" Notebook.
+5. ${dp.funnelCount} cut from this video to link back via Shorts Related Video (beat-driven ~6–10 shots each using round(D/4), ready for Shorts-Funnel Colab & Funnel Cheat Sheet): write machine-readable ${manifestPath} (validated by parse_funnel_suggestions.py) AND persist suggestions under ${funnelNestedDir}/${lf.raw}_Funnel_Suggestions.md (with nested subfolders ${lf.raw}_FN01/ and ${lf.raw}_FN02/) AND inside the "Wonder And More" Notebook.
 6. Upload Settings: Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`,
-      html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL &amp; SAVE PACKAGE (SOP v5.5)
+      html: `GENERATE LONG-FORM 16:9 YOUTUBE PUBLISHING, FUNNEL &amp; SAVE PACKAGE
 
 Long-Form ID: ${lf.html}
 Topic: ${topic.html}
@@ -1080,7 +1114,7 @@ DELIVERABLES REQUIRED:
 2. Full SEO YouTube Description (2-sentence hook above the fold + Chapters placeholder from *_CHAPTERS.txt + verified historical/scientific sources + 3–5 3-Tier Hashtags incl. #WonderAndMore).
 3. 15 YouTube Studio Tags (comma-separated, 3-Tier formula).
 4. Pinned Comment (sparks debate/curiosity) + End-Screen recommendation (best existing playlist/video).
-5. ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (beat-driven ~6–10 shots each using round(D/4), ready for Shorts-Funnel Colab v1.5 &amp; Funnel Cheat Sheet v1.6): write machine-readable <span class="filled-val">${escHtml(manifestPath)}</span> (validated by parse_funnel_suggestions.py) AND persist suggestions under <span class="filled-val">${escHtml(funnelNestedDir)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> (with nested subfolders ${escHtml(lf.raw)}_FN01/ and ${escHtml(lf.raw)}_FN02/) AND inside the "Wonder And More" Notebook.
+5. ${escHtml(dp.funnelCount)} cut from this video to link back via Shorts Related Video (beat-driven ~6–10 shots each using round(D/4), ready for Shorts-Funnel Colab &amp; Funnel Cheat Sheet): write machine-readable <span class="filled-val">${escHtml(manifestPath)}</span> (validated by parse_funnel_suggestions.py) AND persist suggestions under <span class="filled-val">${escHtml(funnelNestedDir)}/${escHtml(lf.raw)}_Funnel_Suggestions.md</span> (with nested subfolders ${escHtml(lf.raw)}_FN01/ and ${escHtml(lf.raw)}_FN02/) AND inside the "Wonder And More" Notebook.
 6. Upload Settings: Category = Education (sub-fields None) | Made for Kids = No | Upload *_SUBTITLES.srt.`
     };
   }
@@ -1101,7 +1135,7 @@ Please update base/production_registry.json + episode meta.json to PUBLISHED and
 - Final Runtime: ${dur.raw}
 - Live YouTube URL: ${url.raw}
 - Publish Date: ${dt.raw}
-- Renderer: Long-Form Colab v1.10 (assemble_longform.py v1.10 + shared.py v1.3 | 1920x1080 HD)
+- Renderer: Long-Form Colab (assemble_longform.py + shared.py | 1920x1080 HD)
 
 Confirm once saved to Drive registry and Notebook.`,
       html: `LOG LONG-FORM VIDEO TO REGISTRY &amp; WONDER AND MORE TRACKER
@@ -1115,7 +1149,7 @@ Please update base/production_registry.json + episode meta.json to PUBLISHED and
 - Final Runtime: ${dur.html}
 - Live YouTube URL: ${url.html}
 - Publish Date: ${dt.html}
-- Renderer: Long-Form Colab v1.10 (assemble_longform.py v1.10 + shared.py v1.3 | 1920x1080 HD)
+- Renderer: Long-Form Colab (assemble_longform.py + shared.py | 1920x1080 HD)
 
 Confirm once saved to Drive registry and Notebook.`
     };
@@ -1216,6 +1250,7 @@ function resetForNewEpisode() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadVersionsFromJson();
   loadState();
   document.querySelectorAll('[data-sync]').forEach(el => {
     const h = () => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Hook-First Quick Facts &amp; 9:16 Shorts Cheat Sheet (v6.6 • Colab v3.8)</title>
+<title>Wonder &amp; More — Hook-First Quick Facts &amp; 9:16 Shorts Cheat Sheet (Seamless Flow v1)</title>
 <style>
   :root {
     --navy: #122857;
@@ -218,7 +218,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; v6.6 &bull; Colab v3.8 &bull; Beat-First SOP v5.5</span>
+        <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Seamless Flow v1</span>
         <h1>Quick Facts &amp; 9:16 Shorts Cheat Sheet</h1>
       </div>
       <div class="header-actions">
@@ -237,7 +237,7 @@
       <a class="nav-pill" href="#phase1">1. Audit</a>
       <a class="nav-pill" href="#phase2">2. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase3">3. beats_plan &amp; Visuals</a>
-      <a class="nav-pill" href="#phase4">4. episode.json &amp; Colab v3.8</a>
+      <a class="nav-pill" href="#phase4">4. episode.json &amp; Colab</a>
       <a class="nav-pill" href="#phase5">5. Thumb &amp; Publish</a>
       <a class="nav-pill" href="#phase6">6. Log &amp; Registry</a>
     </nav>
@@ -290,11 +290,11 @@
       </details>
 
       <details class="chk-group" data-group="g4" open>
-        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; Colab v3.8 Auto-Assembly</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
+        <summary><span>Phase 4 &mdash; Two-Stage JSON (<code>episode.json</code>) &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_g4">0/5</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p4_1" data-grp="g4"><span class="check-text">Ran <strong>Prompt 4A</strong> &amp; confirmed <code>episode.json</code> (compiled from <code>beats_plan.json</code>) is saved inside <code>episodes/&lt;quick_facts|main_series&gt;/&lt;EPISODE_FOLDER&gt;/</code> in Google Drive.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_2" data-grp="g4"><span class="check-text">Confirmed all visual filenames in <code>assets/</code> match <code>episode.json</code> (auto-matched even with Flow hash suffix).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Colab Renderer v3.8</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p4_3" data-grp="g4"><span class="check-text">Opened <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>, <code>AUTO_LATEST</code>) &amp; ran with watermark removal, Whisper <code>small.en</code> sync, &amp; shot-cut sync ON.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_4" data-grp="g4"><span class="check-text">Verified 2x supersampled Static Fredoka Bold (700) captions, clean corners, &amp; unclipped 0.4s Fade to Black.</span></label>
           <label class="check-item"><input type="checkbox" data-check="p4_5" data-grp="g4"><span class="check-text">Saved <code>*_FINAL.mp4</code> from Drive (<code>outputs/</code>) to device &amp; verified <code>production_registry.json</code> upsert.</span></label>
         </div>
@@ -319,8 +319,8 @@
         <summary><span>Phase 0 &mdash; One-Time Drive &amp; Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/5</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Reference Kit ready: <code>figure_1a</code>, <code>1B</code>, <code>1C</code>, <code>2</code>, <code>3</code> + <code>fredoka_bold.ttf</code>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>shared.py</code> (v1.3), <code>scaffold_episode.py</code>, &amp; <code>assemble_short.py</code> (v3.8).</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Colab Renderer v3.8</strong> (<code>colab_shorts.ipynb</code>).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Drive has <code>versions.json</code>, <code>production_registry.json</code>, <code>config.json</code>, <code>shared.py</code>, <code>scaffold_episode.py</code>, &amp; <code>assemble_short.py</code>.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_3" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts Colab Renderer</strong> (<code>colab_shorts.ipynb</code>).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_4" data-keep="1" data-grp="g0"><span class="check-text">Optional BGM/SFX uploaded to <code>base/shorts_assembler/shared_audio/bgm/</code> &amp; <code>sfx/</code> (safely skipped if empty).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p0_5" data-keep="1" data-grp="g0"><span class="check-text">Verified Google AI Studio preset: <code>gemini-3.8-flash-tts</code> | Voice: <strong>Riko</strong> | Temp: <strong>0.3</strong>.</span></label>
         </div>
@@ -332,7 +332,7 @@
     <summary>
       <div class="phase-title-wrap">
         <span class="phase-num">PHASE 0</span>
-        <span class="ref-title">Beat-First Shot Sizing, Asset Locks &amp; Drive Architecture (SOP v5.5)</span>
+        <span class="ref-title">Beat-First Shot Sizing, Asset Locks &amp; Drive Architecture</span>
       </div>
       <span class="summary-right"><span class="phase-meta">Reference</span> <span class="chevron">&#9660;</span></span>
     </summary>
@@ -344,7 +344,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Beat-First Shot Sizing</strong></td><td>QF: <code>round(D / 4)</code> (~6&ndash;10 shots, ~3.5&ndash;4.5s dwell)<br>Main 9:16: <code>round(D / 5)</code> (~28&ndash;36 shots, ~4.5&ndash;5.5s dwell)</td><td>Create shots on narrative/visual beats (new idea, subject shift, or retention pivot) calibrated to locked Riko audio duration <code>D</code>&mdash;never filler.</td></tr>
-            <tr><td><strong>Two-Stage JSON</strong></td><td><code>beats_plan.json</code> &rarr; <code>episode.json</code></td><td><code>beats_plan.json</code> routes beats to Batch 1/2/3 with locks; <code>episode.json</code> feeds Colab v3.8 with alternating motion, BGM shift, SFX &amp; <code>outro_fade</code>.</td></tr>
+            <tr><td><strong>Two-Stage JSON</strong></td><td><code>beats_plan.json</code> &rarr; <code>episode.json</code></td><td><code>beats_plan.json</code> routes beats to Batch 1/2/3 with locks; <code>episode.json</code> feeds Colab AutoAssembler with alternating motion, BGM shift, SFX &amp; <code>outro_fade</code>.</td></tr>
             <tr><td><code>figure_1a</code> + <code>figure_1b</code></td><td>Google Flow / AI Studio</td><td><strong>Mandatory</strong> whenever <strong>Wonder</strong> appears (Batch 1 &amp; CTR Thumbnails). Enforces Facial Hair Lock, story-adaptive Costume Override, and Prop Lock (no default magnifying glass). Never attach <code>figure_1c</code> in Flow.</td></tr>
             <tr><td><code>figure_3</code> &amp; <code>figure_2</code></td><td>Google Flow / AI Studio</td><td><code>figure_3</code> ONLY for Option A Full Branded Thumbnail/Outro; <code>figure_2</code> ONLY when supporting Stickmen appear.</td></tr>
           </tbody>
@@ -352,7 +352,7 @@
       </div>
 
       <div class="steps-card">
-        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON • SOP v5.5)</h4>
+        <h4>Shared Drive Folder Architecture (Seamless Flow v1 + Beat-to-Shot JSON)</h4>
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Canonical manifest &amp; live episode registry
@@ -390,7 +390,7 @@
           <div class="inputs-row">
             <div class="field-group">
               <div class="field-label-row"><label for="p1a_theme">Theme / Focus (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p1a_theme')">Clear</button></div>
-              <input type="text" id="p1a_theme" data-field="p1a_theme" placeholder="Default: Balanced Indian + Global high-retention mix">
+              <input type="text" id="p1a_theme" data-field="p1a_theme" placeholder="Default: Balanced Indian + Global high-retention facts">
             </div>
             <div class="field-group">
               <div class="field-label-row"><label for="p1a_avoid">Extra Topics to Avoid (Optional)</label><button type="button" class="mini-btn" onclick="clearField('p1a_avoid')">Clear</button></div>
@@ -565,30 +565,30 @@
 
   <section class="phase-card" id="phase4">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode.json</code> &amp; Colab v3.8 Auto-Assembly</h2></div>
-      <span class="phase-meta">~2 mins &bull; beats_plan.json &rarr; episode.json &rarr; Colab v3.8</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 4</span><h2>Compile <code>episode.json</code> &amp; AutoAssembler Render</h2></div>
+      <span class="phase-meta">~2 mins &bull; beats_plan.json &rarr; episode.json &rarr; Colab</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Quick Facts &amp; Main 9:16 Colab v3.8 (Shared Config + Static Fredoka Bold 700)</strong>
-          Reads <code>versions.json</code>, <code>config.json</code> &amp; <code>shared.py</code> (v1.3) &bull; <code>assemble_short.py</code> (v3.8) with 2x supersampled captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert.
+          <strong id="colabBannerTitle">&#128640; Quick Facts &amp; Main 9:16 Colab (Shared Config + Static Fredoka Bold 700)</strong>
+          Reads <code>versions.json</code>, <code>config.json</code> &amp; <code>shared.py</code> &bull; <code>assemble_short.py</code> with 2x supersampled captions, Whisper <code>small.en</code> sync, multi-mask watermark removal, &amp; automatic <code>production_registry.json</code> upsert.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Colab v3.8</a>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
       </div>
 
       <div class="steps-card">
-        <h4>Step-by-Step: Two-Stage JSON &amp; Colab v3.8 Render</h4>
+        <h4>Step-by-Step: Two-Stage JSON &amp; Colab AutoAssembler Render</h4>
         <ol class="steps-list">
           <li><strong>Stage A (<code>beats_plan.json</code>):</strong> Run <strong>Prompt 3A</strong> with your raw Riko <code>.wav</code> attached so Gemini creates <code>beats_plan.json</code> and generates your beat-driven Flow stills into <code>episodes/&lt;quick_facts|main_series&gt;/&lt;FOLDER&gt;/assets/</code>.</li>
           <li><strong>Stage B (<code>episode.json</code>):</strong> Run <strong>Prompt 4A</strong> to compile <code>beats_plan.json</code> + approved assets into <code>episode.json</code> in Drive.</li>
-          <li><strong>Launch Colab v3.8:</strong> Open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_FINAL.mp4</code>.</li>
+          <li><strong>Launch Shorts Colab:</strong> Open <code>colab_shorts.ipynb</code> (<code>EPISODE_FOLDER = "AUTO_LATEST"</code>, <code>REMOVE_WATERMARKS = True</code>, <code>AUTO_SYNC_WITH_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>) and export <code>outputs/&lt;EPISODE_ID&gt;_FINAL.mp4</code>.</li>
         </ol>
       </div>
 
       <div class="prompt-box highlight-new" id="box_p4a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode.json</code> for Colab v3.8</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 4A</span> Compile <code>beats_plan.json</code> &rarr; <code>episode.json</code> for AutoAssembler</div>
           <span class="prompt-where">Paste in Gemini &rarr; Auto-Saves to Drive</span>
         </div>
         <div class="inputs-panel">
@@ -718,8 +718,8 @@
             <div class="field-group">
               <div class="field-label-row"><label for="p6_mode">Visual Mode Used</label></div>
               <select id="p6_mode" data-field="p6_mode">
-                <option value="Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)">Option C (Pure 2D Stills &mdash; Colab v3.8)</option>
-                <option value="Hybrid Hero (Narration-Matched Veo Clips + 2D Stills — Colab v3.8)">Hybrid Hero (Veo Clips + Stills &mdash; Colab v3.8)</option>
+                <option value="Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)">Option C (Pure 2D Stills &mdash; Colab Sub-Pixel Zoom)</option>
+                <option value="Hybrid Hero (Narration-Matched Veo Clips + 2D Stills)">Hybrid Hero (Veo Clips + Stills)</option>
                 <option value="Hybrid Hero (1 Veo Clip + 2D Stills)">Hybrid Hero (1 Veo Clip + Stills)</option>
                 <option value="Hybrid Hero (2 Veo Clips + 2D Stills)">Hybrid Hero (2 Veo Clips + Stills)</option>
                 <option value="Hybrid Hero (3+ Veo Clips + 2D Stills)">Hybrid Hero (3+ Veo Clips + Stills)</option>
@@ -749,6 +749,38 @@
 <script>
 const STORAGE_KEY = 'wm_quickfacts_v6_6_state';
 const LEGACY_KEYS = ['wm_quickfacts_v6_5_state', 'wm_quickfacts_v6_4_state', 'wm_quickfacts_v6_3_state', 'wm_quickfacts_v6_2_state', 'wm_quickfacts_v6_1_state', 'wm_quickfacts_v6_state', 'wm_quickfacts_v5_state'];
+const VERSIONS_PATHS = ['./versions.json', '../versions.json'];
+let loadedVersions = null;
+
+async function loadVersionsFromJson() {
+  for (const p of VERSIONS_PATHS) {
+    try {
+      const res = await fetch(p, { cache: 'no-store' });
+      if (res.ok) {
+        loadedVersions = await res.json();
+        const hub = loadedVersions.github_pages_hub || {};
+        const colabs = loadedVersions.colabs || {};
+        const vStr = hub['quick-facts.html'] ? `v${hub['quick-facts.html']}` : 'Seamless Flow v1';
+        const sopStr = loadedVersions.sop_version ? `SOP v${loadedVersions.sop_version}` : 'SOP';
+        const colabObj = colabs.quick_facts_and_main_9x16 || {};
+        const colabStr = colabObj.version ? `Colab v${colabObj.version}` : 'Colab';
+
+        document.title = `Wonder & More — Hook-First Quick Facts & 9:16 Shorts Cheat Sheet (${vStr} • ${colabStr})`;
+        const hb = document.getElementById('hdrBadge');
+        if (hb) hb.textContent = `Wonder & More • ${vStr} • ${colabStr} • Beat-First ${sopStr}`;
+        const bt = document.getElementById('colabBannerTitle');
+        if (bt) bt.textContent = `\ud83d\ude80 Quick Facts & Main 9:16 ${colabStr} (Shared Config + Static Fredoka Bold 700)`;
+        const bb = document.getElementById('colabBannerBtn');
+        if (bb) {
+          if (colabObj.url) bb.href = colabObj.url;
+          bb.textContent = `\u25b6 Open ${colabStr}`;
+        }
+        return loadedVersions;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
 
 const DEFAULT_CLOSER = 'DEFAULT (LOCKED) — Option 4 Flexible / Topic-Tailored (Tight Zero-Gap Transition): Write a custom 10–14 word subscribe closer tailored to this topic that always names "Wonder and More" (no "&" symbol).';
 const DEFAULT_OUTRO = 'outro_fade (Spoken Subscribe-First Closer + auto +0.5s audio-end padding + 0.4s Fade to Black) [DEFAULT]';
@@ -779,7 +811,7 @@ let state = {
     p5b_mode: 'Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)',
     p5b_aspect: '9:16', p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)', p5b_hook: '',
     p6_date: new Date().toISOString().slice(0, 10),
-    p6_mode: 'Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)', p6_title: '', p6_url: ''
+    p6_mode: 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)', p6_title: '', p6_url: ''
   },
   folderManual: false,
   checks: {}
@@ -930,7 +962,7 @@ MANDATORY CHECKS:
     const closer = fmtVal(f.p2a_closer, DEFAULT_CLOSER);
     const notes = fmtVal(f.p2a_notes, 'None');
     return {
-      raw: `WRITE HOOK-FIRST QUICK FACT SCRIPT & RIKO TTS BLOCK (SOP v5.5)
+      raw: `WRITE HOOK-FIRST QUICK FACT SCRIPT & RIKO TTS BLOCK
 
 Quick Fact ID: ${qf.raw}
 Approved Topic: ${topic.raw}
@@ -943,7 +975,7 @@ OUTPUT REQUIRED:
 2. Word count & estimated runtime at ~145 WPM.
 3. Clean Single-Pass TTS Block for Google AI Studio (gemini-3.8-flash-tts, Voice: Riko, Temp: 0.3) — spell out symbols/numbers naturally, zero stage directions, spell "Wonder and More" without "&", plus phonetic notes.
 4. Scaffold Drive Folder: Scaffold episodes/${catDir}/${folder.raw}/{assets,outputs}/ + meta.json (via scaffold_episode.py) so it is ready for Riko .wav + beat-first beats_plan.json & Flow visuals.`,
-      html: `WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK (SOP v5.5)
+      html: `WRITE HOOK-FIRST QUICK FACT SCRIPT &amp; RIKO TTS BLOCK
 
 Quick Fact ID: ${qf.html}
 Approved Topic: ${topic.html}
@@ -971,7 +1003,7 @@ OUTPUT REQUIRED:
     const stick = fmtVal(f.p3a_stickmen, 'Optional — include simple Stickmen (Figure 2) only if they clarify the fact');
     const script = fmtVal(s.script, '[PASTE LOCKED SCRIPT ABOVE]', true);
     return {
-      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS & HERO PROMPTS (SOP v5.5)
+      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS & HERO PROMPTS
 
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
@@ -989,7 +1021,7 @@ DELIVERABLES REQUIRED:
 1. Stage A — Write beats_plan.json into episodes/${catDir}/${folder.raw}/: Map each visual beat (shot_id, beat_role, narration_span, visual_need, batch, attachments, target_filename, estimated_dwell_sec, visual_prompt_spec) with Episode Costume Anchor, Prop Lock, Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), and no_text_or_watermarks: true.
 2. Copy-Pasteable Google Flow Batch Prompt(s) for all beat-driven 9:16 2D storybook-documentary stills (Deep Navy #122857, Golden Yellow #FFBC3D, Warm Cream #FDF3E7; "No text, no watermarks"; exact target filenames ${qf.raw}_SH01_9x16_..._APPROVED.png). If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
 3. Google Flow "Video → Frames" Animation Prompts (4s or 6s) matching the Hero Animation Setting (skip if 0 Hero Clips selected; Hero #1 must start with immediate Frame-1 motion; append "${FLOW_2D_LOCK}").`,
-      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS &amp; HERO PROMPTS (SOP v5.5)
+      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + FLOW 2D STILLS &amp; HERO PROMPTS
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1032,7 +1064,7 @@ Locked Script:
 <span class="filled-val">${escHtml(script)}</span>
 ` : '';
     return {
-      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
+      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER (Phase 4)
 
 Episode / QF ID: ${qf.raw}
 Topic: ${topic.raw}
@@ -1040,13 +1072,13 @@ Drive Episode Folder: ${folder.raw}
 Locked Riko Audio Duration: ${dur.raw}
 Visual Assets Ready: ${assets.raw}
 Ending Mode: ${outro.raw}${scriptBlockRaw}
-REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
+REQUIREMENTS FOR episode.json (Compatible with colab_shorts.ipynb AUTO_LATEST + assemble_short.py + shared.py + config.json):
 1. Read beats_plan.json (if present in episodes/${catDir}/${folder.raw}/) and write episode.json directly into episodes/${catDir}/${folder.raw}/ in Google Drive.
 2. Exact filenames matching approved stills/Hero clips in assets/ and voiceover (${qf.raw}_Narration_v1_APPROVED.wav).
-3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder & More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
-4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder & More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
+3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder & More" in captions) so Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
+4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks), and key multi-word "highlight_words" including "Wonder & More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
 5. Include BGM (base volume 0.12; add 1:00–1:15 mood shift for Main Series 9:16) + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`,
-      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER v3.8 (Phase 4)
+      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON FOR PYTHON / COLAB AUTO-ASSEMBLER (Phase 4)
 
 Episode / QF ID: ${qf.html}
 Topic: ${topic.html}
@@ -1054,11 +1086,11 @@ Drive Episode Folder: ${folder.html}
 Locked Riko Audio Duration: ${dur.html}
 Visual Assets Ready: ${assets.html}
 Ending Mode: ${outro.html}${scriptBlockHtml}
-REQUIREMENTS FOR episode.json (Compatible with Colab v3.8 AUTO_LATEST + assemble_short.py v3.8 + shared.py v1.3 + config.json):
+REQUIREMENTS FOR episode.json (Compatible with colab_shorts.ipynb AUTO_LATEST + assemble_short.py + shared.py + config.json):
 1. Read beats_plan.json (if present in episodes/${catDir}/${folder.html}/) and write episode.json directly into episodes/${catDir}/${folder.html}/ in Google Drive.
 2. Exact filenames matching approved stills/Hero clips in assets/ and voiceover (${qf.html}_Narration_v1_APPROVED.wav).
-3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder &amp; More" in captions) so Colab v3.8 Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
-4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks in Colab v3.8), and key multi-word "highlight_words" including "Wonder &amp; More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
+3. Include verbatim spoken "narration" on every shot (matching Riko's audio word-for-word, spelling "Wonder &amp; More" in captions) so Whisper small.en Word-Level Sync locks every caption chunk and shot cut automatically.
+4. Set alternating "zoom_in" / "zoom_out" motion, "crop_watermark": false on stills (cleaned via shared OpenCV Telea Inpaint masks), and key multi-word "highlight_words" including "Wonder &amp; More" (Static Fredoka Bold 700, 2x supersampled, Warm Cream #FDF3E7, Deep Navy #122857, Golden Yellow #FFBC3D loaded from config.json).
 5. Include BGM (base volume 0.12; add 1:00–1:15 mood shift for Main Series 9:16) + 2–3 Spot SFX cues and "end_pad_sec": 0.5 + "fade_to_black_sec": 0.4 so the final word is never clipped.`
     };
   }
@@ -1172,7 +1204,7 @@ DELIVERABLES REQUIRED:
     const keywords = fmtVal(s.topic, '[PASTE CORE TOPIC & KEYWORDS ABOVE]', true);
     const url = fmtVal(f.p6_url, '[PASTE LIVE YOUTUBE URL ABOVE]', true);
     const dt = fmtVal(f.p6_date, new Date().toISOString().slice(0, 10));
-    const mode = fmtVal(f.p6_mode, 'Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)');
+    const mode = fmtVal(f.p6_mode, 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)');
     return {
       raw: `LOG PUBLISHED SHORT TO REGISTRY & WONDER AND MORE TRACKER
 
@@ -1184,7 +1216,7 @@ Please update production_registry.json + episode meta.json to PUBLISHED and log 
 - Live YouTube URL / Video ID: ${url.raw}
 - Publish Date: ${dt.raw}
 - Visual Mode Used: ${mode.raw}
-- Renderer: Colab v3.8 (assemble_short.py v3.8 + shared.py v1.3)
+- Renderer: AutoAssembler (assemble_short.py + shared.py)
 
 Confirm once saved to Drive registry and Notebook.`,
       html: `LOG PUBLISHED SHORT TO REGISTRY &amp; WONDER AND MORE TRACKER
@@ -1197,7 +1229,7 @@ Please update production_registry.json + episode meta.json to PUBLISHED and log 
 - Live YouTube URL / Video ID: ${url.html}
 - Publish Date: ${dt.html}
 - Visual Mode Used: ${mode.html}
-- Renderer: Colab v3.8 (assemble_short.py v3.8 + shared.py v1.3)
+- Renderer: AutoAssembler (assemble_short.py + shared.py)
 
 Confirm once saved to Drive registry and Notebook.`
     };
@@ -1287,7 +1319,7 @@ function resetForNewShort() {
     p5_related: '',
     p5b_mode: 'Option A — Full Branded High-CTR (Attach figure_1a + figure_1b + figure_3; + figure_2 if Stickmen)',
     p5b_aspect: '9:16', p5b_stickmen: 'No stickmen needed (Wonder + scene/diagram only)', p5b_hook: '',
-    p6_date: new Date().toISOString().slice(0, 10), p6_mode: 'Option C (Pure 2D Stills — Colab v3.8 Sub-Pixel Zoom)', p6_title: '', p6_url: ''
+    p6_date: new Date().toISOString().slice(0, 10), p6_mode: 'Option C (Pure 2D Stills — Colab Sub-Pixel Zoom)', p6_title: '', p6_url: ''
   };
   document.querySelectorAll('[data-check]:not([data-keep="1"])').forEach(cb => delete state.checks[cb.getAttribute('data-check')]);
   saveState(); syncUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1295,6 +1327,7 @@ function resetForNewShort() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadVersionsFromJson();
   loadState();
   document.querySelectorAll('[data-sync]').forEach(el => {
     const handler = () => {

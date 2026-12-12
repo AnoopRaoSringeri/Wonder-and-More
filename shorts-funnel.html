@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (v1.6 • Beat-First + Colab v1.5)</title>
+<title>Wonder &amp; More — LF-to-Shorts Funnel Cheat Sheet (Seamless Flow v1)</title>
 <style>
   :root {
     --navy: #122857;
@@ -175,7 +175,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; Funnel v1.6 &bull; Colab v1.5 &bull; Beat-First SOP v5.5</span>
+        <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Funnel &bull; Beat-First Seamless Flow v1</span>
         <h1>Long-Form to Shorts Funnel Cheat Sheet (35&ndash;45s)</h1>
       </div>
       <div class="header-actions">
@@ -193,7 +193,7 @@
       <a class="nav-pill" href="#phase0">0. Folder Tree &amp; Manifest</a>
       <a class="nav-pill" href="#phase1">1. Script &amp; Riko</a>
       <a class="nav-pill" href="#phase2">2. beats_plan &amp; 9:16 Visuals</a>
-      <a class="nav-pill" href="#phase3">3. Colab v1.5 Render</a>
+      <a class="nav-pill" href="#phase3">3. Colab Render</a>
       <a class="nav-pill" href="#phase4">4. Thumbnails, SEO &amp; Log</a>
     </nav>
   </div>
@@ -225,11 +225,11 @@
       </details>
 
       <details class="chk-group" data-group="g2" open>
-        <summary><span>Phase 2 &amp; 3 &mdash; Beat-First 9:16 Visuals &amp; Shared Auto-Render (Colab v1.5)</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
+        <summary><span>Phase 2 &amp; 3 &mdash; Beat-First 9:16 Visuals &amp; Shared Auto-Render</span><span class="grp-count" id="cnt_g2">0/3</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="p2_1" data-grp="g2"><span class="check-text">Generated beat-driven <code>9:16</code> vertical stills in Google Flow (<code>round(D/4)</code>, ~3.5&ndash;4.5s dwell, <code>No text, no watermarks</code>; attach <code>Figure 2</code> only when stickmen appear).</span></label>
           <label class="check-item"><input type="checkbox" data-check="p2_2" data-grp="g2"><span class="check-text">Saved approved 9:16 PNGs into each funnel's <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/</code> folder.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Colab v1.5 Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> v3.8 directly).</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p2_3" data-grp="g2"><span class="check-text">Ran Shorts-Funnel Colab Cells 4&ndash;5 (with <code>RUN_WHISPER = True</code>, <code>SYNC_SHOT_CUTS = True</code>, <code>REMOVE_WATERMARK = True</code>, calling <code>assemble_short.py</code> directly).</span></label>
         </div>
       </details>
 
@@ -247,8 +247,8 @@
       <details class="chk-group" data-group="g0">
         <summary><span>Phase 0 &mdash; One-Time Colab Kit (Stays Checked)</span><span class="grp-count" id="cnt_g0">0/2</span></summary>
         <div class="chk-group-list">
-          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab v1.5</strong> (<code>colab_shorts_funnel.ipynb</code>) in Drive.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>shared.py</code> (v1.3), <code>config.json</code>, <code>parse_funnel_suggestions.py</code>, <code>assemble_short.py</code> (v3.8) &amp; <code>fredoka_bold.ttf</code> exist in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_1" data-keep="1" data-grp="g0"><span class="check-text">Bookmarked <strong>Shorts-Funnel Colab</strong> (<code>colab_shorts_funnel.ipynb</code>) in Drive.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="p0_2" data-keep="1" data-grp="g0"><span class="check-text">Confirmed <code>versions.json</code>, <code>production_registry.json</code>, <code>shared.py</code>, <code>config.json</code>, <code>parse_funnel_suggestions.py</code>, <code>assemble_short.py</code> &amp; <code>fredoka_bold.ttf</code> exist in Drive.</span></label>
         </div>
       </details>
     </div>
@@ -261,7 +261,7 @@
     </summary>
     <div class="ref-body">
       <div class="steps-card">
-        <h4>Nested Episode Folder Layout &amp; Funnel Manifest (Auto-Scanned in Colab v1.5)</h4>
+        <h4>Nested Episode Folder Layout &amp; Funnel Manifest (Auto-Scanned in Shorts-Funnel Colab)</h4>
         <pre class="tree-box">Wonder And More/
 ├── <span class="hl">base/</span>
 │   ├── <span class="hl">versions.json</span> &amp; <span class="hl">production_registry.json</span> &larr; Seamless Flow v1 + Beat-to-Shot JSON manifest &amp; registry
@@ -315,7 +315,7 @@
     <div class="phase-body">
       <div class="prompt-box highlight-new" id="box_p2a">
         <div class="prompt-header">
-          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Beat-First 9:16 Flow Prompts + <code>funnels.json</code> (Colab v1.5)</div>
+          <div class="prompt-label"><span class="prompt-tag">PROMPT 2A</span> Generate Beat-First 9:16 Flow Prompts + <code>funnels.json</code></div>
           <span class="prompt-where">Paste in Gemini</span>
         </div>
         <div class="inputs-panel">
@@ -325,7 +325,7 @@
           </div>
           <div class="field-group">
             <div class="field-label-row"><label for="p2a_angles">Funnel Angles &amp; Riko Scripts (FN01 &amp; FN02)</label><button type="button" class="mini-btn" onclick="clearField('p2a_angles')">Clear</button></div>
-            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets beat-calibrated shots (round(D/4), ~3.5–4.5s dwell), 9:16 Google Flow prompts inside episodes/long_form/<LF_FOLDER>/funnel_shorts/<LF_ID>_FN0X/assets/, and funnels.json..."></textarea>
+            <textarea id="p2a_angles" data-field="p2a_angles" placeholder="Paste your 2 funnel scripts/angles so each funnel gets beat-calibrated shots (round(D/4), ~3.5–4.5s dwell), 9:16 Google Flow prompts inside episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/assets/, and funnels.json..."></textarea>
           </div>
         </div>
         <div class="preview-wrap">
@@ -338,22 +338,22 @@
 
   <section class="phase-card" id="phase3">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab v1.5 (Whisper Shot-Cut Sync + Watermark Removal)</h2></div>
-      <span class="phase-meta">Inherits shared.py v1.3</span>
+      <div class="phase-title-wrap"><span class="phase-num">PHASE 3</span><h2>Shorts-Funnel Colab (Whisper Shot-Cut Sync + Watermark Removal)</h2></div>
+      <span class="phase-meta">Inherits shared.py</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Shorts-Funnel Colab v1.5 (Whisper Shot-Cut Sync + Watermark Fix Active)</strong>
-          Compiles beat-driven shots + verbatim per-shot <code>narration</code> inside <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/episode.json</code>, cleans watermarks via <code>shared.py</code> (v1.3), and runs <code>assemble_short.py</code> (v3.8) with <code>SYNC_SHOT_CUTS = True</code>.
+          <strong id="colabBannerTitle">&#128640; Shorts-Funnel Colab (Whisper Shot-Cut Sync + Watermark Fix Active)</strong>
+          Compiles beat-driven shots + verbatim per-shot <code>narration</code> inside <code>episodes/long_form/&lt;LF_FOLDER&gt;/funnel_shorts/&lt;LF_ID&gt;_FN0X/episode.json</code>, cleans watermarks via <code>shared.py</code>, and runs <code>assemble_short.py</code> with <code>SYNC_SHOT_CUTS = True</code>.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab v1.5</a>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1POShRuZAJPEoBYgGgDj1Nyim_EfNNMcK?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts-Funnel Colab</a>
       </div>
 
       <div class="steps-card">
         <h4>Automated 5-Cell Run</h4>
         <ol class="steps-list">
-          <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>shared.py</code> (v1.3) + <code>assemble_short.py</code> (v3.8), and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
+          <li><strong>Run Cells 1 &amp; 2:</strong> Mounts Google Drive, verifies <code>shared.py</code> + <code>assemble_short.py</code>, and installs <code>faster-whisper</code> + OpenCV dependencies.</li>
           <li><strong>Review Cell 3 (Synced Narration Specs):</strong> Confirm <code>LF_ID</code>, <code>LF_FOLDER</code>, and each funnel's beat-driven spoken shots and proper-noun fixes.</li>
           <li><strong>Run Cells 4 &amp; 5:</strong> Stages assets, writes verbatim per-shot narration into <code>episode.json</code> + <code>script.txt</code>, aligns shot cuts to Riko's audio via Whisper <code>small.en</code>, removes watermarks, renders 2x Fredoka Bold captions, and writes <code>*_9x16_FINAL.mp4</code> + <code>&lt;LF_ID&gt;_FN0X_meta.json</code> into <code>outputs/</code>.</li>
         </ol>
@@ -446,6 +446,39 @@
 <script>
 const STORAGE_KEY = 'wm_shorts_funnel_v1_6_state';
 const LEGACY_FUNNEL_KEYS = ['wm_shorts_funnel_v1_5_state', 'wm_shorts_funnel_v1_6_state', 'wm_shorts_funnel_v2_0_state', 'wm_shorts_funnel_v1_4_state'];
+const VERSIONS_PATHS = ['./versions.json', '../versions.json'];
+let loadedVersions = null;
+
+async function loadVersionsFromJson() {
+  for (const p of VERSIONS_PATHS) {
+    try {
+      const res = await fetch(p, { cache: 'no-store' });
+      if (res.ok) {
+        loadedVersions = await res.json();
+        const hub = loadedVersions.github_pages_hub || {};
+        const colabs = loadedVersions.colabs || {};
+        const vStr = hub['shorts-funnel.html'] ? `v${hub['shorts-funnel.html']}` : 'Seamless Flow v1';
+        const sopStr = loadedVersions.sop_version ? `SOP v${loadedVersions.sop_version}` : 'SOP';
+        const colabObj = colabs.shorts_funnel || {};
+        const colabStr = colabObj.version ? `Colab v${colabObj.version}` : 'Colab';
+
+        document.title = `Wonder & More — LF-to-Shorts Funnel Cheat Sheet (${vStr} • Beat-First + ${colabStr})`;
+        const hb = document.getElementById('hdrBadge');
+        if (hb) hb.textContent = `Wonder & More • Funnel ${vStr} • ${colabStr} • Beat-First ${sopStr}`;
+        const bt = document.getElementById('colabBannerTitle');
+        if (bt) bt.textContent = `\ud83d\ude80 Shorts-Funnel ${colabStr} (Whisper Shot-Cut Sync + Watermark Fix Active)`;
+        const bb = document.getElementById('colabBannerBtn');
+        if (bb) {
+          if (colabObj.url) bb.href = colabObj.url;
+          bb.textContent = `\u25b6 Open Shorts-Funnel ${colabStr}`;
+        }
+        return loadedVersions;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
 let state = {
@@ -498,7 +531,7 @@ function buildPrompt(id) {
   if (id === 'p2a') {
     const angles = fmtVal(f.p2a_angles, '[PASTE 2 FUNNEL SCRIPTS / ANGLES ABOVE]', true);
     return {
-      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json (COLAB v1.5 • SOP v5.5)
+      raw: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
 
 Source Long-Form ID: ${lf.raw}
 Source Long-Form Folder: ${folder.raw}
@@ -510,8 +543,8 @@ ${angles.raw}
 
 DELIVERABLES REQUIRED:
 1. Beat-driven shot breakdown (beats_plan.json structure) + separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.raw}_FN01, ${lf.raw}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
-2. Machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting shared.py v1.3 & config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`,
-      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json (COLAB v1.5 • SOP v5.5)
+2. Machine-readable episodes/long_form/${folder.raw}/funnel_shorts/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting shared.py & config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly.`,
+      html: `GENERATE BEAT-FIRST BEATS_PLAN.JSON + 9:16 FUNNEL FLOW PROMPTS + funnels.json
 
 Source Long-Form ID: ${lf.html}
 Source Long-Form Folder: ${folder.html}
@@ -523,7 +556,7 @@ ${angles.html}
 
 DELIVERABLES REQUIRED:
 1. Beat-driven shot breakdown (beats_plan.json structure) + separate 9:16 (1080x1920) Google Flow image prompt blocks for each funnel (${lf.html}_FN01, ${lf.html}_FN02, etc.) using Deep Navy (#122857), Golden Yellow (#FFBC3D), and Warm Cream (#FDF3E7), Shorts UI safe zones (top 15%, right 18%, bottom 25% clear), strictly NO text/watermarks, and Figure 2 Stickmen reference ONLY when stickmen appear. If Wonder appears, enforce Facial Hair Lock, story-adaptive Costume Override (clothing only in batch header), and Prop Lock (no default magnifying glass; empty hands or shot-specific prop only).
-2. Machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab v1.5 (inheriting shared.py v1.3 &amp; config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py v3.8 directly.`
+2. Machine-readable episodes/long_form/${folder.html}/funnel_shorts/funnels.json manifest + per-shot verbatim "narration" entries compatible with Shorts-Funnel Colab (inheriting shared.py &amp; config.json) so Cells 4–5 align every shot cut via Whisper small.en and call assemble_short.py directly.`
     };
   }
   if (id === 'p1b') return { raw: RIKO_STYLE_PROMPT, html: escHtml(RIKO_STYLE_PROMPT) };
@@ -617,7 +650,7 @@ For BOTH Funnel Shorts (${lf.html}_FN01 and ${lf.html}_FN02), provide:
 Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.raw} in "Wonder & More — Series & Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.raw}_FN01 Live URL: ${u1.raw} (Related Video -> ${lf.raw})
 - ${lf.raw}_FN02 Live URL: ${u2.raw} (Related Video -> ${lf.raw})
-- Renderer: Shorts-Funnel Colab v1.5 (episodes/long_form/${folder.raw}/funnel_shorts/funnels.json + episodes/long_form/${folder.raw}/funnel_shorts/ + assemble_short.py v3.8)
+- Renderer: Shorts-Funnel Colab (episodes/long_form/${folder.raw}/funnel_shorts/funnels.json + episodes/long_form/${folder.raw}/funnel_shorts/ + assemble_short.py)
 
 Confirm once permanently saved to Drive registry and Notebook.`,
       html: `UPDATE REGISTRY &amp; TRACKER — LOG PUBLISHED SHORTS FUNNELS FOR ${lf.html}
@@ -625,7 +658,7 @@ Confirm once permanently saved to Drive registry and Notebook.`,
 Please update production_registry.json + meta.json to PUBLISHED and log these two published Shorts-Funnel clips under ${lf.html} in "Wonder &amp; More — Series &amp; Episode Tracker" inside my Wonder And More Notebook:
 - ${lf.html}_FN01 Live URL: ${u1.html} (Related Video -&gt; ${lf.html})
 - ${lf.html}_FN02 Live URL: ${u2.html} (Related Video -&gt; ${lf.html})
-- Renderer: Shorts-Funnel Colab v1.5 (episodes/long_form/${folder.html}/funnel_shorts/funnels.json + episodes/long_form/${folder.html}/funnel_shorts/ + assemble_short.py v3.8)
+- Renderer: Shorts-Funnel Colab (episodes/long_form/${folder.html}/funnel_shorts/funnels.json + episodes/long_form/${folder.html}/funnel_shorts/ + assemble_short.py)
 
 Confirm once permanently saved to Drive registry and Notebook.`
     };
@@ -696,6 +729,7 @@ function resetForNewFunnel() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadVersionsFromJson();
   loadState();
   document.querySelectorAll('[data-sync]').forEach(el => {
     const h = () => {

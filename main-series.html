@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (v1.1 • SOP v5.5 • Colab v3.8)</title>
+<title>Wonder &amp; More — Main Series 9:16 Shorts Cheat Sheet (Seamless Flow v1)</title>
 <style>
   :root {
     --navy: #122857;
@@ -207,7 +207,7 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <span class="brand-badge">Wonder &amp; More &bull; v1.1 &bull; SOP v5.5 &bull; Colab v3.8</span>
+        <span class="brand-badge" id="hdrBadge">Wonder &amp; More &bull; Seamless Flow v1</span>
         <h1>Main Series 9:16 Shorts Cheat Sheet (Gates 1&ndash;12)</h1>
       </div>
       <div class="header-actions">
@@ -227,7 +227,7 @@
       <a class="nav-pill" href="#gates12">Gates 1&ndash;2: Handover &amp; Brief</a>
       <a class="nav-pill" href="#gates34">Gates 3&ndash;4: Script &amp; TTS</a>
       <a class="nav-pill" href="#gates57">Gates 5&ndash;7: Riko, Beats &amp; Flow</a>
-      <a class="nav-pill" href="#gates89">Gates 8&ndash;9: JSON &amp; Colab v3.8</a>
+      <a class="nav-pill" href="#gates89">Gates 8&ndash;9: JSON &amp; Colab</a>
       <a class="nav-pill" href="#gates1012">Gates 10&ndash;12: Publish, Track &amp; Compile</a>
       <a class="nav-pill" href="#repairs">On-Demand Repairs</a>
     </nav>
@@ -281,10 +281,10 @@
       </details>
 
       <details class="chk-group" data-group="gd" open>
-        <summary><span>Gates 8&ndash;9 &mdash; Audio Mix, episode.json &amp; Colab v3.8 Automated Render</span><span class="grp-count" id="cnt_gd">0/2</span></summary>
+        <summary><span>Gates 8&ndash;9 &mdash; Audio Mix, episode.json &amp; AutoAssembler Render</span><span class="grp-count" id="cnt_gd">0/2</span></summary>
         <div class="chk-group-list">
           <label class="check-item"><input type="checkbox" data-check="g8" data-grp="gd"><span class="check-text"><strong>Gate 8:</strong> Compiled Stage 2 <code>episode.json</code> with BGM (10&ndash;15% / -22 dB + 1:00&ndash;1:15 mood shift), spot SFX cues, and passed the <strong>4-Line Pre-Export Micro-Check</strong>.</span></label>
-          <label class="check-item"><input type="checkbox" data-check="g9" data-grp="gd"><span class="check-text"><strong>Gate 9:</strong> Rendered via <code>base/colab_shorts.ipynb</code> (<code>assemble_short.py v3.8</code> + <code>shared.py v1.3</code>, OpenCV Telea WM removal, Whisper <code>small.en</code>, <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black) into <code>outputs/</code> &amp; passed Step 7 Video Audit.</span></label>
+          <label class="check-item"><input type="checkbox" data-check="g9" data-grp="gd"><span class="check-text"><strong>Gate 9:</strong> Rendered via <code>base/colab_shorts.ipynb</code> (<code>assemble_short.py</code> + <code>shared.py</code>, OpenCV Telea WM removal, Whisper <code>small.en</code>, <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black) into <code>outputs/</code> &amp; passed Step 7 Video Audit.</span></label>
         </div>
       </details>
 
@@ -303,7 +303,7 @@
     <summary>
       <div class="phase-title-wrap">
         <span class="phase-num">SPECS &amp; LOCKS</span>
-        <span class="ref-title">Main Series 9:16 Standards, 3-Batch Matrix &amp; Drive Layout (SOP v5.5)</span>
+        <span class="ref-title">Main Series 9:16 Standards, 3-Batch Matrix &amp; Drive Layout</span>
       </div>
       <span class="summary-right"><span class="phase-meta">Reference</span> <span class="chevron">&#9660;</span></span>
     </summary>
@@ -315,7 +315,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Runtime &amp; Pacing</strong></td><td><code>2:00&ndash;2:50</code> | <code>300&ndash;400 spoken words</code> | 0:00&ndash;0:08 Cold Hook + 3 Re-Hooks</td><td>Zero recap of Ep 1/2 in Ep 2/3; end with 10&ndash;14w spoken outro naming <code>Wonder and More</code>.</td></tr>
-            <tr><td><strong>Beat-First Shot Sizing</strong></td><td><code>round(D / 5)</code> (~28&ndash;36 purposeful shots, ~4.5&ndash;5.5s avg dwell)</td><td>Img2Vid OFF by default (Option C Pure 2D Stills + Colab v3.8 Sub-Pixel Zoom).</td></tr>
+            <tr><td><strong>Beat-First Shot Sizing</strong></td><td><code>round(D / 5)</code> (~28&ndash;36 purposeful shots, ~4.5&ndash;5.5s avg dwell)</td><td>Img2Vid OFF by default (Option C Pure 2D Stills + Colab Sub-Pixel Zoom).</td></tr>
             <tr><td><strong>Batch 1 (Wonder &amp; Combined)</strong></td><td>Attach <code>figure_1a</code> + <code>figure_1b</code> (+ <code>figure_2</code> if Stickmen appear)</td><td>Enforce Facial Hair Lock, Costume Override (clothing only in header), and Prop Lock (no default magnifying glass).</td></tr>
             <tr><td><strong>Batch 2 &amp; Batch 3</strong></td><td>Batch 2: <code>figure_2</code> ONLY (Stickmen)<br>Batch 3: Zero attachments (Maps / 2D Diagrams)</td><td>Never turn stickmen into full-face humans; keep all shots clear of top 15%, right 18%, bottom 25%.</td></tr>
           </tbody>
@@ -325,13 +325,13 @@
       <div class="steps-card">
         <h4>Canonical Drive Folder Structure (Main Series 9:16)</h4>
         <pre class="tree-box">Wonder And More/
-├── base/ (versions.json, config.json, production_registry.json, shared.py v1.3, colab_shorts.ipynb, shorts_assembler/assemble_short.py v3.8)
+├── base/ (versions.json, config.json, production_registry.json, shared.py, colab_shorts.ipynb, shorts_assembler/assemble_short.py)
 └── <span class="hl">episodes/main_series/&lt;EPISODE_FOLDER&gt;/</span>
-    ├── <span class="hl">meta.json</span>               &larr; Episode metadata &amp; status
-    ├── <span class="hl">beats_plan.json</span>         &larr; Stage 1 beat-by-beat storyboard (round(D / 5))
-    ├── <span class="hl">episode.json</span>            &larr; Stage 2 render manifest for Colab v3.8
-    ├── <span class="hl">assets/</span>                 &larr; &lt;EP_ID&gt;_Narration_v1_APPROVED.wav + approved 9:16 PNGs
-    └── <span class="hl">outputs/</span>                &larr; &lt;EP_ID&gt;_9x16_FINAL.mp4 + &lt;EP_ID&gt;_meta.json</pre>
+    ├── <span class="hl">meta.json</span> &larr; Episode metadata &amp; status
+    ├── <span class="hl">beats_plan.json</span> &larr; Stage 1 beat-by-beat storyboard (round(D / 5))
+    ├── <span class="hl">episode.json</span> &larr; Stage 2 render manifest for Colab AutoAssembler
+    ├── <span class="hl">assets/</span> &larr; &lt;EP_ID&gt;_Narration_v1_APPROVED.wav + approved 9:16 PNGs
+    └── <span class="hl">outputs/</span> &larr; &lt;EP_ID&gt;_9x16_FINAL.mp4 + &lt;EP_ID&gt;_meta.json</pre>
       </div>
     </div>
   </details>
@@ -339,7 +339,7 @@
   <section class="phase-card" id="seriesStart">
     <div class="phase-header">
       <div class="phase-title-wrap"><span class="phase-num">START NEW SERIES</span><h2>Discover, Audit &amp; Generate 13-Item Series Handover Brief</h2></div>
-      <span class="phase-meta">@wonder-more-topic-intelligence-audit (v5.1) + Notebook</span>
+      <span class="phase-meta">@wonder-more-topic-intelligence-audit + Notebook</span>
     </div>
     <div class="phase-body">
       <div class="hook-check-line">
@@ -583,16 +583,16 @@
 
   <section class="phase-card" id="gates89">
     <div class="phase-header">
-      <div class="phase-title-wrap"><span class="phase-num">GATES 8&ndash;9</span><h2>Compile episode.json, Micro-Check &amp; Colab v3.8 Assembly</h2></div>
-      <span class="phase-meta">AutoAssembler v3.8 &bull; OpenCV Telea &bull; Whisper small.en</span>
+      <div class="phase-title-wrap"><span class="phase-num">GATES 8&ndash;9</span><h2>Compile episode.json, Micro-Check &amp; AutoAssembler Render</h2></div>
+      <span class="phase-meta">AutoAssembler &bull; OpenCV Telea &bull; Whisper small.en</span>
     </div>
     <div class="phase-body">
       <div class="colab-banner">
         <div class="colab-banner-text">
-          <strong>&#128640; Main Series &amp; Quick Facts Colab v3.8 (assemble_short.py v3.8 + shared.py v1.3)</strong>
+          <strong id="colabBannerTitle">&#128640; Main Series &amp; Quick Facts Colab (assemble_short.py + shared.py)</strong>
           Reads <code>episodes/main_series/&lt;FOLDER&gt;/episode.json</code> &bull; OpenCV Telea watermark removal ON, Whisper <code>small.en</code> + shot-cut sync ON, Static <code>fredoka_bold.ttf</code> (700), <code>outro_fade</code> + 0.5s end pad + 0.4s Fade to Black &rarr; <code>outputs/</code>.
         </div>
-        <a class="btn-colab" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Colab v3.8</a>
+        <a class="btn-colab" id="colabBannerBtn" href="https://colab.research.google.com/drive/1it4NDvDkaMy8bDv7_6caz-G3opt4UIRv?ouid=107554365776648332414" target="_blank" rel="noopener">&#9654; Open Shorts Colab</a>
       </div>
 
       <div class="prompt-box highlight-new" id="box_g89">
@@ -689,6 +689,38 @@
 <script>
 const STORAGE_KEY = 'wm_main_series_v1_1_state';
 const LEGACY_KEYS = ['wm_main_series_v1_0_state'];
+const VERSIONS_PATHS = ['./versions.json', '../versions.json'];
+let loadedVersions = null;
+
+async function loadVersionsFromJson() {
+  for (const p of VERSIONS_PATHS) {
+    try {
+      const res = await fetch(p, { cache: 'no-store' });
+      if (res.ok) {
+        loadedVersions = await res.json();
+        const hub = loadedVersions.github_pages_hub || {};
+        const colabs = loadedVersions.colabs || {};
+        const vStr = hub['main-series.html'] ? `v${hub['main-series.html']}` : 'Seamless Flow v1';
+        const sopStr = loadedVersions.sop_version ? `SOP v${loadedVersions.sop_version}` : 'SOP';
+        const colabObj = colabs.quick_facts_and_main_9x16 || {};
+        const colabStr = colabObj.version ? `Colab v${colabObj.version}` : 'Colab';
+
+        document.title = `Wonder & More — Main Series 9:16 Shorts Cheat Sheet (${vStr} • ${sopStr} • ${colabStr})`;
+        const hb = document.getElementById('hdrBadge');
+        if (hb) hb.textContent = `Wonder & More • ${vStr} • ${sopStr} • ${colabStr}`;
+        const bt = document.getElementById('colabBannerTitle');
+        if (bt) bt.textContent = `\ud83d\ude80 Main Series & Quick Facts ${colabStr} (assemble_short.py + shared.py)`;
+        const bb = document.getElementById('colabBannerBtn');
+        if (bb) {
+          if (colabObj.url) bb.href = colabObj.url;
+          bb.textContent = `\u25b6 Open ${colabStr}`;
+        }
+        return loadedVersions;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
 
 const RIKO_STYLE_PROMPT = `Neutral international English accent with clean, crisp consonants. Medium-low pitch register, steady conversational documentary cadence at roughly 145 words per minute. Calm, grounded, consistent studio tone with restrained modulation—avoid theatrical shifts, sudden accent changes, or overly dramatic swells. Keep vocal energy flat and uniform across paragraphs. Pronounce 'Wonder and More' smoothly as one connected phrase with no pause.`;
 
@@ -792,11 +824,11 @@ function buildPrompt(id) {
 Focus / Pillar: ${pillar.raw}
 Theme / Angle Direction: ${theme.raw}
 Extra Exclusions: ${avoid.raw}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler v3.8)
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler)
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT & QUALITY CHECKS:
-1. Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts (including TOPIC_S01, TOPIC_S02, LF01, LF02, and QF01–QF09).
+1. Check my Wonder And More Notebook ("Wonder & More — Series & Episode Tracker" and "Wonder & More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts.
 2. Propose 5 distinct 3-episode series concepts. Every candidate MUST pass all 6 Mandatory Quality Gates, have Evidence Level A or B (with authoritative source URLs), and pass the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (Setup -> Complication -> Twist/Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`,
       html: `DISCOVER TOPICS
@@ -804,11 +836,11 @@ MANDATORY ANTI-REPEAT & QUALITY CHECKS:
 Focus / Pillar: ${pillar.html}
 Theme / Angle Direction: ${theme.html}
 Extra Exclusions: ${avoid.html}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler v3.8)
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 spoken words per episode | ~28–36 beat-driven shots via round(D / 5) | AutoAssembler)
 Audience: Both Indian and international English-speaking general audiences (India, US, UK, Canada, Australia, global)
 
 MANDATORY ANTI-REPEAT &amp; QUALITY CHECKS:
-1. Check my Wonder And More Notebook ("Wonder &amp; More — Series &amp; Episode Tracker" and "Wonder &amp; More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts (including TOPIC_S01, TOPIC_S02, LF01, LF02, and QF01–QF09).
+1. Check my Wonder And More Notebook ("Wonder &amp; More — Series &amp; Episode Tracker" and "Wonder &amp; More — Interesting Facts Log") and base/production_registry.json to STRICTLY EXCLUDE all previously published or planned series, documentaries, and Quick Facts.
 2. Propose 5 distinct 3-episode series concepts. Every candidate MUST pass all 6 Mandatory Quality Gates, have Evidence Level A or B (with authoritative source URLs), and pass the 2-Minute Substance Test for Ep 1, Ep 2, and Ep 3 (Setup -&gt; Complication -&gt; Twist/Payoff with zero padding).
 3. Score and rank all 5 series candidates on the 100-point model, highlight the #1 strongest pick, and ask which series I want to run PRODUCTION HANDOVER on.`
     };
@@ -820,13 +852,13 @@ MANDATORY ANTI-REPEAT &amp; QUALITY CHECKS:
       raw: `AUDIT SERIES: ${idea.raw}
 
 Target Pillar: ${pillar.raw}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler v3.8)
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler)
 Anti-Repeat Check: Verify zero overlap with Wonder And More Notebook ("Series & Episode Tracker" + "Interesting Facts Log") and base/production_registry.json.
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`,
       html: `AUDIT SERIES: ${idea.html}
 
 Target Pillar: ${pillar.html}
-Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler v3.8)
+Format Target: 3-Episode Main Series Shorts (9:16 | 2:00–2:50 | 300–400 words | ~28–36 shots via round(D / 5) | AutoAssembler)
 Anti-Repeat Check: Verify zero overlap with Wonder And More Notebook ("Series &amp; Episode Tracker" + "Interesting Facts Log") and base/production_registry.json.
 Deliver: Full Sections A–J Topic Audit Report, 100-point scorecard, Evidence Level (A–D), 6 Mandatory Quality Gates check, and 3-episode breakdown (Ep 1–3).`
     };
@@ -858,13 +890,13 @@ ${brief.html}`
 Drive Folder: episodes/main_series/${folder.raw}/{assets,outputs}/
 Episode Costume Anchor (Wonder — clothing only): ${costume.raw}
 Prop Lock: No default brass magnifying glass; hands empty or shot-specific prop only.
-Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | round(D/5) ~28–36 shots | Img2Vid OFF | AutoAssembler v3.8).`,
+Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | round(D/5) ~28–36 shots | Img2Vid OFF | AutoAssembler).`,
       html: `${step.html} for ${ep.html} — "${topic.html}"
 
 Drive Folder: episodes/main_series/${folder.html}/{assets,outputs}/
 Episode Costume Anchor (Wonder — clothing only): ${costume.html}
 Prop Lock: No default brass magnifying glass; hands empty or shot-specific prop only.
-Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | round(D/5) ~28–36 shots | Img2Vid OFF | AutoAssembler v3.8).`
+Pipeline: Main Series 9:16 (2:00–2:50 | 300–400w | round(D/5) ~28–36 shots | Img2Vid OFF | AutoAssembler).`
     };
   }
   if (id === 'g3') {
@@ -877,7 +909,7 @@ Requirements: 300–400 spoken words | 0:00–0:08 Cold Hook (ZERO recap of earl
 Fact-Check Guardrail: ${guard}` : ''}`,
       html: `${stage.html} for ${ep.html} ("${topic.html}")
 
-Requirements: 300–400 spoken words | 0:00–0:08 Cold Hook (ZERO recap of earlier episodes) | 3 Re-Hooks | Series Bridge | 10–14w spoken outro naming "Wonder and More" (no "&").${guard ? `
+Requirements: 300–400 spoken words | 0:00–0:08 Cold Hook (ZERO recap of earlier episodes) | 3 Re-Hooks | Series Bridge | 10–14w spoken outro naming "Wonder and More" (no "&amp;").${guard ? `
 Fact-Check Guardrail: <span class="filled-val">${escHtml(guard)}</span>` : ''}`
     };
   }
@@ -907,7 +939,7 @@ Episode ID: ${ep.raw}
 Topic: ${topic.raw}
 Drive Episode Folder: episodes/main_series/${folder.raw}
 Shot Sizing Rule: round(D / 5) (~28–36 purposeful shots, ~4.5–5.5s avg dwell; zero slideshow padding)
-Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab v3.8 Sub-Pixel Zoom)
+Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)
 Supporting Stickmen Setting: ${stick.raw}
 Episode Costume Anchor (Wonder): ${costume.raw}
 
@@ -924,7 +956,7 @@ Episode ID: ${ep.html}
 Topic: ${topic.html}
 Drive Episode Folder: episodes/main_series/${folder.html}
 Shot Sizing Rule: round(D / 5) (~28–36 purposeful shots, ~4.5–5.5s avg dwell; zero slideshow padding)
-Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab v3.8 Sub-Pixel Zoom)
+Hero Animation Setting: 0 Hero Clips — Pure 2D Stills Only (Option C Fallback with Colab Sub-Pixel Zoom)
 Supporting Stickmen Setting: ${stick.html}
 Episode Costume Anchor (Wonder): ${costume.html}
 
@@ -939,26 +971,26 @@ DELIVERABLES:
   }
   if (id === 'g89') {
     return {
-      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK (SOP v5.5)
+      raw: `COMPILE BEATS_PLAN.JSON -> EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
 
 Episode ID: ${ep.raw}
 Topic: ${topic.raw}
 Drive Episode Folder: episodes/main_series/${folder.raw}
 Locked Riko Audio Duration: ${dur.raw}
 
-1. Read beats_plan.json and compile Stage 2 episode.json into episodes/main_series/${folder.raw}/ compatible with base/colab_shorts.ipynb (assemble_short.py v3.8 + shared.py v1.3).
+1. Read beats_plan.json and compile Stage 2 episode.json into episodes/main_series/${folder.raw}/ compatible with base/colab_shorts.ipynb (assemble_short.py + shared.py + config.json).
 2. Enforce verbatim captions ("Wonder & More" proofread), alternating zoom_in/zoom_out, crop_watermark: false (OpenCV Telea multi-mask removal ON), BGM (0.12 + 1:00–1:15 mood shift) + spot SFX, and outro_fade + 0.5s end pad + 0.4s Fade to Black after Riko's final word.
-3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.raw}_9x16_FINAL.mp4 in Colab v3.8 and run Step 7 (Complete Video Audit).`,
-      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK (SOP v5.5)
+3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.raw}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`,
+      html: `COMPILE BEATS_PLAN.JSON -&gt; EPISODE.JSON + RUN PRE-EXPORT MICRO-CHECK
 
 Episode ID: ${ep.html}
 Topic: ${topic.html}
 Drive Episode Folder: episodes/main_series/${folder.html}
 Locked Riko Audio Duration: ${dur.html}
 
-1. Read beats_plan.json and compile Stage 2 episode.json into episodes/main_series/${folder.html}/ compatible with base/colab_shorts.ipynb (assemble_short.py v3.8 + shared.py v1.3).
+1. Read beats_plan.json and compile Stage 2 episode.json into episodes/main_series/${folder.html}/ compatible with base/colab_shorts.ipynb (assemble_short.py + shared.py + config.json).
 2. Enforce verbatim captions ("Wonder &amp; More" proofread), alternating zoom_in/zoom_out, crop_watermark: false (OpenCV Telea multi-mask removal ON), BGM (0.12 + 1:00–1:15 mood shift) + spot SFX, and outro_fade + 0.5s end pad + 0.4s Fade to Black after Riko's final word.
-3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.html}_9x16_FINAL.mp4 in Colab v3.8 and run Step 7 (Complete Video Audit).`
+3. Run the 4-Line Pre-Export Micro-Check so I can render outputs/${ep.html}_9x16_FINAL.mp4 in Colab and run Step 7 (Complete Video Audit).`
     };
   }
   if (id === 'g10') {
@@ -987,14 +1019,14 @@ Deliver:
 Mark ${ep.raw} ("${topic.raw}") as PUBLISHED in base/production_registry.json, episodes/main_series/${folder.raw}/meta.json, and my Wonder And More Notebook:
 - Live URL / Video ID: ${url.raw}
 - Publish Date: ${dt.raw}
-- Renderer: AutoAssembler v3.8 (assemble_short.py v3.8 + shared.py v1.3)
+- Renderer: AutoAssembler (assemble_short.py + shared.py)
 - Schedule Gate 12 Analytics Checkpoints (48h / 7d / 28d).`,
       html: `Update Tracker
 
 Mark ${ep.html} ("${topic.html}") as PUBLISHED in base/production_registry.json, episodes/main_series/${folder.html}/meta.json, and my Wonder And More Notebook:
 - Live URL / Video ID: ${url.html}
 - Publish Date: ${dt.html}
-- Renderer: AutoAssembler v3.8 (assemble_short.py v3.8 + shared.py v1.3)
+- Renderer: AutoAssembler (assemble_short.py + shared.py)
 - Schedule Gate 12 Analytics Checkpoints (48h / 7d / 28d).`
     };
   }
@@ -1096,6 +1128,7 @@ function resetForNewEpisode() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadVersionsFromJson();
   loadState();
   document.querySelectorAll('[data-sync]').forEach(el => {
     const handler = () => {
